@@ -101,7 +101,11 @@ class Simulado:
             if diaria_unid > teto * (fam if tipo == "casa_grupo" else 1):
                 continue
             diaria = round(diaria_unid * unidades, 0)
-            nome = {"hotel": "Resort", "apartamento": "Apartamentos", "casa_grupo": "Villa"}.get(tipo, tipo)
+            ai = h.get("regime") == "all_inclusive"
+            nome = {"hotel": "Resort All Inclusive" if ai else "Resort", "apartamento": "Apartamentos",
+                    "casa_grupo": "Villa"}.get(tipo, tipo)
+            comod = [c for c in ["Kids' club", "Kids' pool", "Beach access", "Pool", "Free Wi-Fi"]
+                     if rnd.random() < 0.6]
             out.append({
                 "nome": f"{nome} Simulado {chr(65 + i)}",
                 "tipo": tipo,
@@ -113,5 +117,7 @@ class Simulado:
                 "lat": round(lat, 5),
                 "lon": round(lon, 5),
                 "link": None,
+                "preco_ai_confirmado": False if ai and tipo == "hotel" else None,
+                "comodidades": comod + (["All-inclusive available"] if ai and tipo == "hotel" else []),
             })
         return [x for x in out if not h.get("nota_minima") or x["nota"] >= h["nota_minima"]]

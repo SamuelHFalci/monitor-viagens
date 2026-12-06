@@ -41,9 +41,38 @@ def custo_efetivo(hosp: dict, viagem: dict, noites: int) -> dict:
             "custo_efetivo": round(hosp["preco_total"] + custo_transp, 0)}
 
 
+def pontuar(h: dict, viagem: dict) -> dict:
+    """Custo ajustado = custo efetivo com desconto por qualidade.
+
+    - nota: cada 0,1 acima de 4,0 vale 1% de desconto (abaixo, acréscimo)
+    - cada preferência atendida (kids club, piscina infantil...) vale 3%
+    O desconto é só para ordenar; o preço mostrado continua o real.
+    """
+    hosp = viagem.get("hospedagem") or {}
+    prefs = [p.lower() for p in hosp.get("preferencias") or []]
+    texto = " ".join(h.get("comodidades") or []).lower()
+    atendidas = [p for p in prefs if any(t in texto for t in SINONIMOS.get(p, [p]))]
+    ajuste = 0.0
+    if h.get("nota") is not None:
+        ajuste += (h["nota"] - 4.0) * 0.10
+    ajuste += 0.03 * len(atendidas)
+    ajuste = max(-0.25, min(0.25, ajuste))
+    return {**h, "preferencias_atendidas": atendidas,
+            "custo_ajustado": round(h["custo_efetivo"] * (1 - ajuste), 0)}
+
+
+# termos que o Google usa nas comodidades (inglês e português)
+SINONIMOS = {
+    "kids club": ["kids' club", "kids club", "clube infantil", "clube para crianças", "kid-friendly"],
+    "piscina infantil": ["kids' pool", "children's pool", "piscina infantil", "piscina para crianças", "wading pool"],
+    "praia": ["beach access", "beachfront", "acesso à praia", "beira-mar", "pé na areia"],
+    "piscina": ["pool", "piscina"],
+}
+
+
 def ranquear_hospedagens(lista: list[dict], viagem: dict, noites: int, top: int = 8) -> list[dict]:
-    avaliadas = [custo_efetivo(h, viagem, noites) for h in lista]
-    avaliadas.sort(key=lambda h: h["custo_efetivo"])
+    avaliadas = [pontuar(custo_efetivo(h, viagem, noites), viagem) for h in lista]
+    avaliadas.sort(key=lambda h: h["custo_ajustado"])
     return avaliadas[:top]
 
 

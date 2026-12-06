@@ -9,11 +9,43 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import yaml
+
 from coletar import ler_snapshots
 from monitor import analise, config
 
 
-def montar_viagem(viagem: dict) -> dict | None:
+def carregar_cotacoes(caminho="cotacoes.yaml") -> list[dict]:
+    f = Path(caminho)
+    if not f.exists():
+        return []
+    dados = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    return dados.get("cotacoes") or []
+
+
+def comparar_cotacoes(viagem: dict, snaps: list[dict], cotacoes: list[dict]) -> list[dict]:
+    """Para cada cotação, o valor equivalente que o monitor achou (mesmas datas, se houver)."""
+    ultimo = snaps[-1] if snaps else None
+    out = []
+    for c in cotacoes:
+        if c.get("viagem") != viagem["id"]:
+            continue
+        inclui = set(c.get("inclui") or ["voo", "hospedagem"])
+        equivalente, base = None, None
+        if ultimo:
+            combos = [x for x in ultimo["combinacoes"] if x.get("total")]
+            mesmas = [x for x in combos if x["ida"] == str(c.get("ida")) and x["volta"] == str(c.get("volta"))]
+            alvo = min(mesmas or combos, key=lambda x: x["total"], default=None)
+            if alvo:
+                partes = {"voo": alvo["voo"]["preco"], "hospedagem": alvo["hospedagens"][0]["custo_efetivo"]}
+                equivalente = round(sum(v for k, v in partes.items() if k in inclui), 0)
+                base = "mesmas datas" if mesmas else f"melhor datas ({alvo['ida']})"
+        out.append({**{k: (str(v) if k in ("data", "ida", "volta") else v) for k, v in c.items()},
+                    "inclui": sorted(inclui), "monitor": equivalente, "monitor_base": base})
+    return out
+
+
+def montar_viagem(viagem: dict, cotacoes: list[dict]) -> dict | None:
     snaps = ler_snapshots(viagem["id"])
     base = {
         "id": viagem["id"], "nome": viagem["nome"],
@@ -26,6 +58,9 @@ def montar_viagem(viagem: dict) -> dict | None:
         "inicio_coleta": config.inicio_da_coleta(viagem).isoformat(),
         "pontos_de_interesse": viagem.get("pontos_de_interesse", []),
     }
+    base["cotacoes"] = comparar_cotacoes(viagem, snaps, cotacoes)
+    base["regime"] = viagem["hospedagem"].get("regime")
+    base["preferencias"] = viagem["hospedagem"].get("preferencias") or []
     if not snaps:
         return {**base, "sem_dados": True}
     rec = analise.recomendar(viagem, snaps)
@@ -57,6 +92,10 @@ def montar_viagem(viagem: dict) -> dict | None:
     hosp = []
     if melhor:
         mais_barata = min(melhor["hospedagens"], key=lambda h: h["preco_total"])["nome"]
+        # compatibilidade com coletas antigas, feitas antes do custo ajustado
+        for h in melhor["hospedagens"]:
+            h.setdefault("custo_ajustado", h["custo_efetivo"])
+            h.setdefault("preferencias_atendidas", [])
         for h in melhor["hospedagens"]:
             hosp.append({**h, "mais_barata_no_papel": h["nome"] == mais_barata})
 
@@ -81,7 +120,8 @@ def montar_viagem(viagem: dict) -> dict | None:
 
 def main():
     cfg = config.carregar()
-    viagens = [montar_viagem(v) for v in cfg["viagens"] if v.get("ativo", True)]
+    cot = carregar_cotacoes()
+    viagens = [montar_viagem(v, cot) for v in cfg["viagens"] if v.get("ativo", True)]
     payload = {"gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                "moeda": cfg["moeda"], "viagens": viagens}
     js = json.dumps(payload, ensure_ascii=False, default=str).replace("</", "<\\/")

@@ -44,16 +44,17 @@ viagens:
       custo_bagagem_estimado: 0      # total do grupo, se a tarifa não incluir mala
 
     hospedagem:
-      # hotel        = 1 quarto por família (×3)
-      # apartamento  = 1 apartamento por família (×3)
-      # casa_grupo   = 1 casa/villa para todo mundo
-      tipos: [hotel, apartamento, casa_grupo]
-      quartos_casa_grupo: 3
+      regime: all_inclusive          # só resorts all inclusive (e que aceitam crianças)
+      tipos: [hotel]                 # 1 quarto família por família (×3)
       nota_minima: 4.0               # escala 0–5 do Google
-      diaria_maxima: 2500            # POR FAMÍLIA, por noite (a casa do grupo pode ir até 3×)
+      diaria_maxima: 6000            # POR FAMÍLIA, por noite, já com all inclusive (estimativa)
       quantas_combinacoes: 2         # busca hospedagem nas 2 combinações de data com voo mais barato
+      # Contam a favor no ranking (cada uma vale ~3% de desconto no "custo ajustado"):
+      preferencias: [kids club, piscina infantil, praia]
+      excluir: []                    # nomes de hotéis para ignorar, ex.: ["Riu Palace Antillas"]
 
-    # Onde o grupo vai passar o tempo (coordenadas aproximadas).
+    # Onde o grupo vai passar o tempo fora do resort (coordenadas aproximadas).
+    # Em all inclusive pesa pouco no ranking, mas desempata resorts bem localizados.
     # peso = importância (quantas vezes vão lá, aprox.)
     pontos_de_interesse:
       - { nome: "Palm Beach",               lat: 12.5770, lon: -70.0440, peso: 4 }
@@ -65,12 +66,13 @@ viagens:
     deslocamento:
       raio_a_pe_km: 0.8              # com crianças de 2 a 6 anos, pouca caminhada
       custo_por_km: 2.5              # combustível dos 3 carros alugados, por km (estimativa)
-      viagens_por_dia: 2
+      viagens_por_dia: 1             # all inclusive: saem pouco do resort
 
-    # Estimativa para o grupo, em R$ por dia (dólar a ~R$ 5,50):
-    #   aluguel de 3 carros com cadeirinha ~ R$ 1.000
-    #   alimentação das 3 famílias       ~ R$ 2.700
-    custos_extras_diarios: 3700
+    # Estimativa para o grupo, em R$ por dia (dólar a ~R$ 5,50).
+    # Com all inclusive a alimentação já está paga; sobram passeios e transporte:
+    #   2 carros/vans alugados em parte dos dias + táxis ~ R$ 600
+    #   passeios e extras                               ~ R$ 400
+    custos_extras_diarios: 1000
     orcamento_alvo:                  # A DEFINIR: total do grupo em R$; ativa o alerta de orçamento
 
     observacoes:
@@ -79,4 +81,6 @@ viagens:
       - "São 12 lugares no mesmo voo, e a tarifa mais barata pode não ter 12 assentos. Na hora de comprar, as 3 famílias devem comprar juntas, no mesmo momento."
       - "Crianças a partir de 2 anos ocupam assento e pagam tarifa próxima à de adulto."
       - "Conferir as exigências de entrada perto da viagem: formulário ED card online, passaporte válido para todos (inclusive crianças) e vacina de febre amarela."
+      - "Alguns resorts all inclusive de Aruba são só para adultos. O monitor descarta os que o Google marca assim, mas confira antes de reservar."
+      - "O Google às vezes mostra a tarifa só do quarto, mesmo em resort all inclusive. Antes de reservar, confirme que o preço inclui o all inclusive para os 4 de cada família."
       - "Hotéis em Aruba cobram impostos e taxa ambiental que nem sempre aparecem no preço do Google. Confira o valor final antes de reservar."

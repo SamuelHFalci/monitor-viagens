@@ -26,6 +26,17 @@ ESCALAS = {0: 1, 1: 2, 2: 3}
 # SerpApi google_hotels: 7 = 3.5+, 8 = 4.0+, 9 = 4.5+
 NOTAS = [(4.5, 9), (4.0, 8), (3.5, 7)]
 
+TERMOS_AI = ("all-inclusive", "all inclusive", "tudo incluído", "tudo incluido")
+TERMOS_SO_ADULTOS = ("adults only", "adults-only", "adult only", "somente adultos", "apenas adultos",
+                     "só adultos", "adults-only resort")
+
+
+def _texto(p: dict) -> str:
+    partes = [p.get("name") or "", p.get("description") or "", p.get("type") or ""]
+    partes += p.get("amenities") or []
+    partes += [e.get("name", "") if isinstance(e, dict) else str(e) for e in p.get("essential_info") or []]
+    return " | ".join(partes).lower()
+
 
 class SerpApi:
     nome = "serpapi"
@@ -125,6 +136,9 @@ class SerpApi:
     def buscar_hospedagens(self, viagem, combo, cfg, agora=None):
         h = viagem["hospedagem"]
         tipos = list(h.get("tipos", ["hotel"]))
+        ai = h.get("regime") == "all_inclusive"
+        com_criancas = viagem["por_familia"]["criancas"] > 0
+        excluir = [x.lower() for x in h.get("excluir") or []]
         fam = viagem["familias"]
         pf, tot = viagem["por_familia"], viagem["passageiros"]
 
@@ -141,7 +155,8 @@ class SerpApi:
         for rotulo, temporada, pessoas, unidades in buscas:
             params = {
                 "engine": "google_hotels",
-                "q": viagem["cidade_hospedagem"],
+                "q": (f"resorts all inclusive {viagem['cidade_hospedagem']}" if ai and not temporada
+                      else viagem["cidade_hospedagem"]),
                 "check_in_date": combo["ida"],
                 "check_out_date": combo["volta"],
                 "adults": pessoas["adultos"],
@@ -173,6 +188,13 @@ class SerpApi:
                 gps = p.get("gps_coordinates") or {}
                 if not (total or diaria) or not gps:
                     continue
+                txt = _texto(p)
+                if any(x in (p.get("name") or "").lower() for x in excluir):
+                    continue
+                if ai and not any(t in txt for t in TERMOS_AI):
+                    continue
+                if com_criancas and any(t in txt for t in TERMOS_SO_ADULTOS):
+                    continue
                 total = float(total) if total else float(diaria) * combo["noites"]
                 diaria = float(diaria) if diaria else total / combo["noites"]
                 resultado.append({
@@ -186,5 +208,9 @@ class SerpApi:
                     "lat": gps.get("latitude"),
                     "lon": gps.get("longitude"),
                     "link": p.get("link"),
+                    "comodidades": p.get("amenities") or [],
+                    "property_token": p.get("property_token"),
+                    # o Google pode mostrar a tarifa só do quarto mesmo em resort all inclusive
+                    "preco_ai_confirmado": False if ai else None,
                 })
         return resultado

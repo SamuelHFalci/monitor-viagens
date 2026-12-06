@@ -1,0 +1,14 @@
+# =============================================================
+#  Cotações manuais: pacotes de agência, CVC, Decolar, site do resort...
+#  O dashboard compara cada cotação com o que o monitor encontrou.
+#  Valores sempre para o GRUPO TODO, em R$.
+# =============================================================
+cotacoes:
+  # - viagem: aruba-2028
+  #   data: 2027-04-10                 # quando você recebeu a cotação
+  #   fonte: "Agência X"
+  #   descricao: "Pacote Copa + Riu Palace Aruba all inclusive, 3 quartos família"
+  #   ida: 2028-02-08
+  #   volta: 2028-02-15
+  #   inclui: [voo, hospedagem]        # voo | hospedagem
+  #   valor: 98000

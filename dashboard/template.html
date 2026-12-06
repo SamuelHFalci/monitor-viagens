@@ -89,6 +89,8 @@ tr.destaque td { background: var(--hl); }
 .tabela-wrap { overflow-x: auto; }
 .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border);
   color: var(--text-secondary); }
+td .tag { margin: 1px 4px 1px 0; }
+td.wrap { white-space: normal; min-width: 180px; }
 .tag.low { border-color: var(--good); color: var(--good-ink); }
 .tag.high { border-color: var(--critical); color: var(--critical); }
 a { color: var(--series-1); }
@@ -223,7 +225,7 @@ function tabela(colunas, linhas, destaque) {
   return el("div", {class: "tabela-wrap"}, el("table", {},
     el("thead", {}, el("tr", {}, colunas.map(c => el("th", {class: c.n ? "n" : null, text: c.t})))),
     el("tbody", {}, linhas.map((l, i) => el("tr", {class: destaque && destaque(l, i) ? "destaque" : null},
-      colunas.map(c => { const v = c.f(l, i); return el("td", {class: c.n ? "n" : null}, v instanceof Node ? v : (v ?? "—")); }))))));
+      colunas.map(c => { const v = c.f(l, i); return el("td", {class: c.n ? "n" : c.w ? "wrap" : null}, v instanceof Node ? v : (v ?? "—")); }))))));
 }
 
 function cardGrafico(titulo, sub, cfg, linhasTabela) {
@@ -280,6 +282,17 @@ function render(v) {
   const cardObs = () => v.observacoes && v.observacoes.length ? el("section", {class: "card span-12"},
     el("h2", {text: "Pontos de atenção"}), el("ul", {class: "obs"}, v.observacoes.map(t => el("li", {text: t})))) : null;
 
+  const cardCot = () => !(v.cotacoes && v.cotacoes.length) ? null : (el("section", {class: "card span-12"},
+      el("h2", {text: "Cotações manuais"}),
+      el("div", {class: "sub", text: "Orçamentos que vocês cadastraram em cotacoes.yaml, comparados com o que o monitor achou na coleta mais recente."}),
+      el("div", {style: "margin-top:10px"}, tabela([
+        {t: "Recebida", f: c => c.data ? dataBR(c.data) : "—"}, {t: "Fonte", f: c => c.fonte},
+        {t: "Descrição", w: 1, f: c => c.descricao}, {t: "Datas", f: c => c.ida ? `${dataCurta(c.ida)} → ${dataCurta(c.volta)}` : "—"},
+        {t: "Inclui", f: c => ["voo", "hospedagem"].filter(x => c.inclui.includes(x)).join(" + ")}, {t: "Cotação", n: 1, f: c => el("b", {text: brl(c.valor)})},
+        {t: "Monitor", n: 1, f: c => brl(c.monitor)},
+        {t: "Cotação − monitor", n: 1, f: c => c.monitor == null ? "—" : el("span", {class: c.valor < c.monitor ? "delta-down" : "delta-up",
+          text: (c.valor < c.monitor ? "▼ " : "▲ ") + brl(Math.abs(c.valor - c.monitor)), title: c.valor < c.monitor ? "cotação mais barata que o monitor" : "cotação mais cara que o monitor"})}],
+        v.cotacoes))));;
   if (v.sem_dados) {
     const ini = v.inicio_coleta, futuro = ini > new Date().toISOString().slice(0, 10);
     grid.append(el("section", {class: "card span-12"},
@@ -287,6 +300,7 @@ function render(v) {
       el("p", {}, futuro
         ? ["As companhias aéreas abrem a venda cerca de 330 dias antes do voo. A coleta começa sozinha em ", el("b", {text: dataBR(ini)}), ". Até lá, nenhuma busca de API é gasta."]
         : "Rode python coletar.py (ou aguarde a próxima execução agendada).")));
+    const c = cardCot(); if (c) grid.append(c);
     const o = cardObs(); if (o) grid.append(o);
     kids.push(el("footer", {text: `Gerado em ${new Date(DADOS.gerado_em).toLocaleString("pt-BR")}.`}));
     app.replaceChildren(...kids);
@@ -361,21 +375,27 @@ function render(v) {
 
   // --- onde ficar
   if (v.hospedagens.length) {
+    const ai = v.regime === "all_inclusive";
     grid.append(el("section", {class: "card span-12"},
-      el("h2", {text: "Onde ficar"}),
-      el("div", {class: "sub", text: `Ordenado pelo custo efetivo: preço da estadia + deslocamento estimado até ${v.pontos_de_interesse.map(p => p.nome).join(", ") || "os pontos de interesse"}.`}),
+      el("h2", {text: ai ? "Onde ficar: resorts all inclusive" : "Onde ficar"}),
+      el("div", {class: "sub", text: "Ordenado pelo custo-benefício: preço da estadia + deslocamento, com desconto para nota alta e para o que vocês pediram (" + (v.preferencias || []).join(", ") + "). Os valores mostrados são os preços reais."}),
       el("div", {style: "margin-top:10px"}, tabela([
         {t: "#", n: 1, f: (_, i) => i + 1},
         {t: "Hospedagem", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
-        {t: "Acomodação", f: h => ACOMOD[h.tipo] ? ACOMOD[h.tipo](h.unidades || 1) : h.tipo}, {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") : "—"},
-        {t: fam > 1 ? "Diária (grupo)" : "Diária", n: 1, f: h => brl(h.diaria)}, {t: "Estadia", n: 1, f: h => brl(h.preco_total)},
-        {t: "Distância média", n: 1, f: h => h.dist_km.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " km"},
+        {t: "Acomodação", f: h => ACOMOD[h.tipo] ? ACOMOD[h.tipo](h.unidades || 1) : h.tipo},
+        {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") + (h.avaliacoes ? ` (${h.avaliacoes.toLocaleString("pt-BR")})` : "") : "—"},
+        {t: fam > 1 ? "Diária (grupo)" : "Diária", n: 1, f: h => brl(h.diaria)},
         {t: "Deslocamento", n: 1, f: h => brl(h.custo_deslocamento)},
-        {t: "Custo efetivo", n: 1, f: h => el("b", {text: brl(h.custo_efetivo)})},
-        {t: "", f: h => h.mais_barata_no_papel ? el("span", {class: "tag", text: "diária mais barata"}) : ""}],
+        {t: "Custo total", n: 1, f: h => el("b", {text: brl(h.custo_efetivo)})},
+        {t: "Destaques", w: 1, f: h => el("span", {},
+          (h.preferencias_atendidas || []).map(p => el("span", {class: "tag low", text: p})), " ",
+          h.mais_barata_no_papel ? el("span", {class: "tag", text: "mais barato"}) : null, " ",
+          h.preco_ai_confirmado === false ? el("span", {class: "tag high", text: "confirmar preço AI"}) : null)}],
         v.hospedagens, (_, i) => i === 0)),
-      el("div", {class: "nota", text: (fam > 1 ? "Hotel e apartamento são cotados para uma família e multiplicados; a casa é cotada para o grupo inteiro. " : "") + "Dica: reserve com cancelamento grátis assim que achar um bom preço e continue monitorando; se cair, você cancela e reserva de novo."})));
+      el("div", {class: "nota", text: (fam > 1 ? "Quartos cotados para uma família (2 adultos + 2 crianças com as idades informadas) e multiplicados. " : "") + (ai ? "\"Confirmar preço AI\": o Google às vezes mostra a tarifa só do quarto; confira se o valor inclui o all inclusive. " : "") + "Reserve com cancelamento grátis e continue monitorando; se o preço cair, cancele e reserve de novo."})));
   }
+
+  { const c = cardCot(); if (c) grid.append(c); }
   { const o = cardObs(); if (o) grid.append(o); }
 
   kids.push(el("footer", {text: `Gerado em ${new Date(DADOS.gerado_em).toLocaleString("pt-BR")}. A recomendação é uma estimativa baseada em histórico de preços, não uma garantia.`}));
