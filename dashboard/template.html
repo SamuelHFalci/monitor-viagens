@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de Viagens</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --border: #e2e2e2; --band: #ececec;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --good: #0aac23; --good-ink: #006c10; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  --hl: #f0f6fe;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --border: #2c2c2c; --band: #2a2a2a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --good-ink: #0aac23; --hl: #1c2633;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --border: #2c2c2c; --band: #2a2a2a;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+  --good-ink: #0aac23; --hl: #1c2633;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; margin-bottom: 16px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.filtros { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+select, button { font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.banner { border: 1px dashed var(--serious); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
+  background: var(--surface-1); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0; }
+.span-12 { grid-column: span 12; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
+@media (max-width: 860px) { .span-5, .span-7 { grid-column: span 12; } }
+.rec-top { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+.selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px;
+  font-weight: 700; font-size: 16px; color: #0b0b0b; }
+.selo .ic { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.55);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.selo.comprar { background: var(--good); color: #fff; }
+.selo.acompanhar { background: var(--warning); }
+.selo.esperar { background: var(--serious); }
+.rec ul { margin: 8px 0 0; padding-left: 18px; } .rec li { margin: 3px 0; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.kpi { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.kpi .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.kpi .d { font-size: 12px; color: var(--text-secondary); }
+.delta-down { color: var(--good-ink); } .delta-up { color: var(--critical); }
+.card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.card-head .acoes { margin-left: auto; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); margin: 4px 0 6px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+.legenda i.faixa { height: 10px; border: 0; background: var(--band); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .lbl { fill: var(--text-primary); font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  min-width: 150px; display: none; z-index: 2; }
+.tip .t { color: var(--text-secondary); margin-bottom: 4px; }
+.tip .row { display: flex; align-items: center; gap: 8px; }
+.tip .row b { font-variant-numeric: tabular-nums; } .tip .row span { color: var(--text-secondary); }
+.tip .row i { width: 12px; border-top: 2px solid; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+td.n, th.n { text-align: right; }
+tr.destaque td { background: var(--hl); }
+.tabela-wrap { overflow-x: auto; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border);
+  color: var(--text-secondary); }
+.tag.low { border-color: var(--good); color: var(--good-ink); }
+.tag.high { border-color: var(--critical); color: var(--critical); }
+a { color: var(--series-1); }
+.nota { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.oculto { display: none; }
+footer { margin-top: 24px; font-size: 12px; color: var(--text-secondary); }
+</style>
+</head>
+<body class="viz-root">
+<main id="app"></main>
+<script id="dados" type="application/json">/*__DADOS__*/null</script>
+<script>
+"use strict";
+const DADOS = JSON.parse(document.getElementById("dados").textContent);
+
+// ---------------------------------------------------------------- utilidades
+const brl = v => v == null ? "—" : v.toLocaleString("pt-BR", {style: "currency", currency: DADOS.moeda || "BRL", maximumFractionDigits: 0});
+const brlK = v => v >= 10000 ? (v / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mil" : v.toLocaleString("pt-BR", {maximumFractionDigits: 0});
+const dataBR = iso => { const [y, m, d] = iso.slice(0, 10).split("-"); return `${d}/${m}/${y}`; };
+const dataCurta = iso => { const [, m, d] = iso.slice(0, 10).split("-"); return `${d}/${m}`; };
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+function el(tag, attrs = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const f of filhos.flat()) if (f != null) e.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  return e;
+}
+const NS = "http://www.w3.org/2000/svg";
+function s(tag, attrs = {}) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+
+// ------------------------------------------------------------ gráfico de linha
+// cfg: {datas:[iso], series:[{nome, cor, valores:[n|null]}], faixa?:{nome, lo:[], hi:[]}}
+function graficoLinha(cfg) {
+  const host = el("div", {class: "chart"});
+  const W = 1000, H = 300, m = {t: 14, r: 92, b: 28, l: 64};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const todos = cfg.series.flatMap(x => x.valores).concat(cfg.faixa ? [...cfg.faixa.lo, ...cfg.faixa.hi] : []).filter(v => v != null);
+  let lo = Math.min(...todos), hi = Math.max(...todos);
+  const pad = (hi - lo) * 0.08 || hi * 0.05; lo -= pad; hi += pad;
+  const passo = (() => { const r = (hi - lo) / 5, p = 10 ** Math.floor(Math.log10(r)), n = r / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; })();
+  lo = Math.floor(lo / passo) * passo; hi = Math.ceil(hi / passo) * passo;
+  const n = cfg.datas.length;
+  const x = i => m.l + (n <= 1 ? iw / 2 : i * iw / (n - 1));
+  const y = v => m.t + ih - (v - lo) / (hi - lo) * ih;
+
+  const svg = s("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.titulo || "gráfico"});
+  for (let v = lo; v <= hi + 1e-9; v += passo) {
+    svg.append(s("line", {x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1}));
+    const t = s("text", {x: m.l - 8, y: y(v) + 4, "text-anchor": "end"}); t.textContent = brlK(v); svg.append(t);
+  }
+  const cada = Math.max(1, Math.ceil(n / 8));
+  cfg.datas.forEach((d, i) => {
+    if (i % cada && i !== n - 1) return;
+    const t = s("text", {x: x(i), y: H - 8, "text-anchor": "middle"}); t.textContent = dataCurta(d); svg.append(t);
+  });
+  if (cfg.faixa) {
+    let dSup = "", dInf = "";
+    cfg.datas.forEach((_, i) => { if (cfg.faixa.hi[i] != null) dSup += `${dSup ? "L" : "M"}${x(i)},${y(cfg.faixa.hi[i])}`; });
+    for (let i = n - 1; i >= 0; i--) if (cfg.faixa.lo[i] != null) dInf += `L${x(i)},${y(cfg.faixa.lo[i])}`;
+    svg.append(s("path", {d: dSup + dInf + "Z", fill: "var(--band)"}));
+  }
+  const fim = [];
+  cfg.series.forEach(se => {
+    let d = "", aberto = false;
+    se.valores.forEach((v, i) => { if (v == null) { aberto = false; return; } d += `${aberto ? "L" : "M"}${x(i)},${y(v)}`; aberto = true; });
+    svg.append(s("path", {d, fill: "none", stroke: se.cor, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+    const ult = se.valores.map((v, i) => [v, i]).filter(p => p[0] != null).pop();
+    if (ult) {
+      svg.append(s("circle", {cx: x(ult[1]), cy: y(ult[0]), r: 4, fill: se.cor, stroke: "var(--surface-1)", "stroke-width": 2}));
+      fim.push({y: y(ult[0]), x: x(ult[1]), nome: se.nome, v: ult[0]});
+    }
+  });
+  // rótulos diretos no fim da linha, afastados para não colidir
+  fim.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < fim.length; i++) if (fim[i].y - fim[i - 1].y < 26) fim[i].y = fim[i - 1].y + 26;
+  fim.forEach(f => {
+    const t1 = s("text", {x: m.l + iw + 10, y: f.y - 1, class: "lbl"}); t1.textContent = brlK(f.v);
+    const t2 = s("text", {x: m.l + iw + 10, y: f.y + 11}); t2.textContent = f.nome;
+    svg.append(t1, t2);
+  });
+  // camada de hover: crosshair + tooltip com todas as séries
+  const cruz = s("line", {y1: m.t, y2: m.t + ih, stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden"});
+  const pontos = cfg.series.map(se => { const c = s("circle", {r: 4, fill: se.cor, stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden"}); svg.append(c); return c; });
+  svg.append(cruz);
+  const alvo = s("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", tabindex: 0});
+  svg.append(alvo);
+  const tip = el("div", {class: "tip"});
+  function mostrar(i) {
+    cruz.setAttribute("x1", x(i)); cruz.setAttribute("x2", x(i)); cruz.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("div", {class: "t", text: dataBR(cfg.datas[i])}));
+    cfg.series.forEach((se, k) => {
+      const v = se.valores[i];
+      pontos[k].setAttribute("visibility", v == null ? "hidden" : "visible");
+      if (v != null) { pontos[k].setAttribute("cx", x(i)); pontos[k].setAttribute("cy", y(v)); }
+      tip.append(el("div", {class: "row"}, el("i", {style: `border-color:${se.cor}`}), el("b", {text: brl(v)}), el("span", {text: se.nome})));
+    });
+    if (cfg.faixa && cfg.faixa.lo[i] != null)
+      tip.append(el("div", {class: "row"}, el("i", {style: "border-color:var(--band);border-top-width:8px"}), el("b", {text: `${brl(cfg.faixa.lo[i])}–${brlK(cfg.faixa.hi[i])}`}), el("span", {text: cfg.faixa.nome})));
+    tip.style.display = "block";
+    const px = x(i) / W * host.clientWidth;
+    tip.style.left = Math.min(px + 14, host.clientWidth - tip.offsetWidth - 4) + "px";
+    tip.style.top = "8px";
+  }
+  function esconder() { cruz.setAttribute("visibility", "hidden"); pontos.forEach(p => p.setAttribute("visibility", "hidden")); tip.style.display = "none"; }
+  let atual = n - 1;
+  alvo.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) / r.width * W;
+    atual = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / iw * (n - 1)))); mostrar(atual);
+  });
+  alvo.addEventListener("pointerleave", esconder);
+  alvo.addEventListener("focus", () => mostrar(atual));
+  alvo.addEventListener("blur", esconder);
+  alvo.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowLeft") atual = Math.max(0, atual - 1); else if (ev.key === "ArrowRight") atual = Math.min(n - 1, atual + 1); else return;
+    ev.preventDefault(); mostrar(atual);
+  });
+  host.append(svg, tip);
+  return host;
+}
+
+function legenda(series, faixa) {
+  return el("div", {class: "legenda"},
+    series.map(se => el("span", {}, el("i", {style: `border-color:${se.cor}`}), se.nome)),
+    faixa ? el("span", {}, el("i", {class: "faixa"}), faixa) : null);
+}
+
+function tabela(colunas, linhas, destaque) {
+  return el("div", {class: "tabela-wrap"}, el("table", {},
+    el("thead", {}, el("tr", {}, colunas.map(c => el("th", {class: c.n ? "n" : null, text: c.t})))),
+    el("tbody", {}, linhas.map((l, i) => el("tr", {class: destaque && destaque(l, i) ? "destaque" : null},
+      colunas.map(c => { const v = c.f(l, i); return el("td", {class: c.n ? "n" : null}, v instanceof Node ? v : (v ?? "—")); }))))));
+}
+
+function cardGrafico(titulo, sub, cfg, linhasTabela) {
+  const tab = el("div", {class: "oculto"}, linhasTabela);
+  const graf = el("div", {}, legenda(cfg.series, cfg.faixa && cfg.faixa.nome), graficoLinha(cfg));
+  const btn = el("button", {text: "Ver tabela", onclick: () => {
+    const mostrandoTab = tab.classList.toggle("oculto") === false;
+    graf.classList.toggle("oculto", mostrandoTab); btn.textContent = mostrandoTab ? "Ver gráfico" : "Ver tabela";
+  }});
+  return el("section", {class: "card span-12"},
+    el("div", {class: "card-head"}, el("div", {}, el("h2", {text: titulo}), el("div", {class: "sub", text: sub})), el("div", {class: "acoes"}, btn)),
+    graf, tab);
+}
+
+// ------------------------------------------------------------------ render
+const ROTULO = {comprar: ["✓", "Comprar agora"], acompanhar: ["◷", "Acompanhar"], esperar: ["Ⅱ", "Esperar"]};
+const NIVEL = {low: "baixo", typical: "normal", high: "alto"};
+
+function render(v) {
+  const app = document.getElementById("app");
+  const c1 = css("--series-1"), c2 = css("--series-2"), c3 = css("--series-3");
+  const rec = v.recomendacao, serie = v.serie, ult = serie[serie.length - 1];
+  const pax = v.passageiros.adultos + (v.passageiros.criancas || 0);
+
+  const sel = DADOS.viagens.length > 1 ? el("select", {"aria-label": "Viagem", onchange: e => render(DADOS.viagens[e.target.value])},
+    DADOS.viagens.map((x, i) => el("option", {value: i, selected: x.id === v.id ? "" : null, text: x.nome}))) : null;
+
+  const tema = el("button", {text: "Tema", title: "Alternar claro/escuro", onclick: () => {
+    const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = escuro ? "light" : "dark"; render(v);
+  }});
+
+  const kids = [el("header", {},
+    el("div", {}, el("h1", {text: v.nome}),
+      el("div", {class: "sub", text: `${v.origem.join("/")} → ${v.destino.join("/")} · ${pax} ${pax > 1 ? "pessoas" : "pessoa"} · ida entre ${dataBR(String(v.janela.ida_mais_cedo))} e ${dataBR(String(v.janela.ida_mais_tarde))} · última coleta ${new Date(v.ultima_coleta).toLocaleString("pt-BR")}`})),
+    el("div", {class: "filtros"}, sel, tema))];
+
+  if (v.fonte === "simulado")
+    kids.push(el("div", {class: "banner"}, el("b", {text: "Dados simulados. "}),
+      "Os preços desta página são fictícios, gerados para demonstrar o sistema. Configure a chave da API para começar a coletar preços reais."));
+
+  const grid = el("div", {class: "grid"});
+  kids.push(grid);
+
+  // --- recomendação
+  if (rec) {
+    const [ic, txt] = ROTULO[rec.decisao];
+    const m = rec.melhor;
+    grid.append(el("section", {class: "card span-7 rec"},
+      el("h2", {text: "Quando comprar"}),
+      el("div", {class: "rec-top"}, el("span", {class: `selo ${rec.decisao}`}, el("span", {class: "ic", text: ic}), txt),
+        el("span", {class: "sub", text: `confiança ${rec.confianca} · ${rec.dias_de_coleta} dias de coleta`})),
+      el("div", {}, "Melhor combinação: ", el("b", {text: `ida ${dataBR(m.ida)}, volta ${dataBR(m.volta)}`}), ` (${m.noites} noites) — voo `,
+        el("b", {text: brl(m.voo.preco)}), ` · ${m.voo.companhia} · ${m.voo.escalas ? m.voo.escalas + " escala(s)" : "direto"}`),
+      rec.decisao !== "comprar" && rec.preco_alvo_voo ? el("div", {class: "nota"}, "Preço-alvo do voo para comprar: ", el("b", {text: brl(rec.preco_alvo_voo)}), " ou menos.") : null,
+      el("ul", {}, rec.motivos.map(t => el("li", {text: t})))));
+  }
+
+  // --- KPIs
+  const totais = serie.map(l => l.total);
+  const menor = Math.min(...totais);
+  const ref7 = serie.length > 7 ? serie[serie.length - 8].total : serie[0].total;
+  const d7 = ult.total - ref7;
+  const kpi = (rot, val, det, cls) => el("div", {class: "kpi"}, el("div", {class: "sub", text: rot}), el("div", {class: "v", text: val}), el("div", {class: `d ${cls || ""}`, text: det}));
+  grid.append(el("section", {class: "card span-5"},
+    el("h2", {text: "Preço total da viagem"}), el("div", {class: "sub", text: "voo + hospedagem (com deslocamento) + gastos diários"}),
+    el("div", {class: "kpis", style: "margin-top:12px"},
+      kpi("Agora", brl(ult.total), `${brl(ult.total / pax)} por pessoa`),
+      kpi("Menor já visto", brl(menor), ult.total === menor ? "é o preço de hoje" : `hoje está ${brl(ult.total - menor)} acima`),
+      kpi("Últimos 7 dias", (d7 > 0 ? "▲ " : d7 < 0 ? "▼ " : "") + brl(Math.abs(d7)), d7 > 0 ? "subiu" : d7 < 0 ? "caiu" : "estável", d7 > 0 ? "delta-up" : d7 < 0 ? "delta-down" : ""),
+      v.orcamento_alvo ? kpi("Orçamento-alvo", brl(v.orcamento_alvo), ult.total <= v.orcamento_alvo ? `✓ ${brl(v.orcamento_alvo - ult.total)} abaixo` : `✗ ${brl(ult.total - v.orcamento_alvo)} acima`, ult.total <= v.orcamento_alvo ? "delta-down" : "delta-up")
+        : kpi("Composição", brl(ult.voo), `voo · hospedagem ${brl(ult.hospedagem)}`))));
+
+  // --- gráfico 1: total ao longo do tempo
+  const datas1 = serie.map(l => l.dia);
+  grid.append(cardGrafico("Evolução do preço total",
+    "Melhor combinação de datas em cada dia de coleta. Passe o mouse para ver os valores.",
+    {titulo: "Evolução do preço total", datas: datas1, series: [
+      {nome: "Total", cor: c1, valores: serie.map(l => l.total)},
+      {nome: "Voo", cor: c2, valores: serie.map(l => l.voo)},
+      {nome: "Hospedagem", cor: c3, valores: serie.map(l => l.hospedagem)}]},
+    tabela([{t: "Dia", f: l => dataBR(l.dia)}, {t: "Datas da viagem", f: l => `${dataCurta(l.ida)} → ${dataCurta(l.volta)}`},
+      {t: "Voo", n: 1, f: l => brl(l.voo)}, {t: "Hospedagem", n: 1, f: l => brl(l.hospedagem)}, {t: "Extras", n: 1, f: l => brl(l.extras)}, {t: "Total", n: 1, f: l => brl(l.total)}],
+      [...serie].reverse())));
+
+  // --- gráfico 2: voo vs faixa típica
+  if (rec && (v.voo_google.length || v.voo_nosso.length)) {
+    const mapa = new Map();
+    v.voo_google.forEach(([d, p]) => mapa.set(d, {g: p}));
+    v.voo_nosso.forEach(([d, p]) => mapa.set(d, {...(mapa.get(d) || {}), n: p}));
+    const datas2 = [...mapa.keys()].sort();
+    const faixa = v.faixa ? {nome: "Faixa típica (Google)", lo: datas2.map(() => v.faixa[0]), hi: datas2.map(() => v.faixa[1])} : null;
+    grid.append(cardGrafico(`Voo de ${dataBR(rec.melhor.ida)} a ${dataBR(rec.melhor.volta)}: histórico`,
+      "Histórico de preço do Google Flights para essas datas + o que o monitor coletou. A faixa cinza é o preço considerado normal.",
+      {titulo: "Histórico do voo", datas: datas2, faixa, series: [
+        {nome: "Histórico Google", cor: c1, valores: datas2.map(d => mapa.get(d).g ?? null)},
+        {nome: "Coleta do monitor", cor: c2, valores: datas2.map(d => mapa.get(d).n ?? null)}]},
+      tabela([{t: "Dia", f: d => dataBR(d)}, {t: "Google", n: 1, f: d => brl(mapa.get(d).g)}, {t: "Monitor", n: 1, f: d => brl(mapa.get(d).n)}], [...datas2].reverse())));
+  }
+
+  // --- combinações de datas
+  grid.append(el("section", {class: "card span-12"},
+    el("h2", {text: "Melhor itinerário: combinações de datas"}),
+    el("div", {class: "sub", text: "Coleta mais recente. A hospedagem é buscada só nas combinações com voo mais barato, para economizar buscas."}),
+    el("div", {style: "margin-top:10px"}, tabela([
+      {t: "Ida", f: c => dataBR(c.ida)}, {t: "Volta", f: c => dataBR(c.volta)}, {t: "Noites", n: 1, f: c => c.noites},
+      {t: "Voo", n: 1, f: c => brl(c.voo)}, {t: "Nível (Google)", f: c => c.nivel ? el("span", {class: `tag ${c.nivel}`, text: NIVEL[c.nivel] || c.nivel}) : "—"},
+      {t: "Menor voo já visto", n: 1, f: c => brl(c.voo_min_visto)}, {t: "Hospedagem", n: 1, f: c => brl(c.hospedagem)},
+      {t: "Total", n: 1, f: c => c.total ? el("b", {text: brl(c.total)}) : "—"}], v.combinacoes, (c, i) => i === 0 && c.total))));
+
+  // --- onde ficar
+  if (v.hospedagens.length) {
+    grid.append(el("section", {class: "card span-12"},
+      el("h2", {text: "Onde ficar"}),
+      el("div", {class: "sub", text: `Ordenado pelo custo efetivo: preço da estadia + deslocamento estimado até ${v.pontos_de_interesse.map(p => p.nome).join(", ") || "os pontos de interesse"}.`}),
+      el("div", {style: "margin-top:10px"}, tabela([
+        {t: "#", n: 1, f: (_, i) => i + 1},
+        {t: "Hospedagem", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
+        {t: "Tipo", f: h => h.tipo}, {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") : "—"},
+        {t: "Diária", n: 1, f: h => brl(h.diaria)}, {t: "Estadia", n: 1, f: h => brl(h.preco_total)},
+        {t: "Distância média", n: 1, f: h => h.dist_km.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " km"},
+        {t: "Deslocamento", n: 1, f: h => brl(h.custo_deslocamento)},
+        {t: "Custo efetivo", n: 1, f: h => el("b", {text: brl(h.custo_efetivo)})},
+        {t: "", f: h => h.mais_barata_no_papel ? el("span", {class: "tag", text: "diária mais barata"}) : ""}],
+        v.hospedagens, (_, i) => i === 0)),
+      el("div", {class: "nota", text: "Dica: reserve com cancelamento grátis assim que achar um bom preço e continue monitorando; se cair, você cancela e reserva de novo."})));
+  }
+
+  kids.push(el("footer", {text: `Gerado em ${new Date(DADOS.gerado_em).toLocaleString("pt-BR")}. A recomendação é uma estimativa baseada em histórico de preços, não uma garantia.`}));
+  app.replaceChildren(...kids);
+}
+
+if (DADOS && DADOS.viagens.length) render(DADOS.viagens[0]);
+else document.getElementById("app").append(el("p", {text: "Nenhum dado coletado ainda. Rode: python coletar.py"}));
+</script>
+</body>
+</html>

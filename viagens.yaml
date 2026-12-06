@@ -1,0 +1,54 @@
+# =============================================================
+#  Monitor de Viagens — configuração
+#  Edite este arquivo com as viagens que você quer acompanhar.
+# =============================================================
+
+moeda: BRL
+idioma: pt-br
+pais: br
+
+viagens:
+  - id: lisboa-2027                 # identificador curto, sem espaços
+    nome: "Lisboa — maio/2027"
+    ativo: true
+
+    # Aeroportos (códigos IATA). Vários aeroportos são buscados juntos.
+    origem: [GRU, VCP]
+    destino: [LIS]
+    cidade_hospedagem: "Lisboa, Portugal"   # texto usado na busca de hospedagem
+
+    datas:
+      ida_mais_cedo: 2027-05-01     # janela em que você aceita viajar
+      ida_mais_tarde: 2027-05-10
+      passo_dias: 3                 # testa uma ida a cada N dias dentro da janela
+      noites: [7, 8]                # durações aceitas
+
+    passageiros:
+      adultos: 2
+      criancas: 0
+
+    voo:
+      classe: economica             # economica | premium | executiva | primeira
+      max_escalas: 1                # 0 = só direto | 1 | 2 | qualquer
+      custo_bagagem_estimado: 0     # some aqui se a tarifa não incluir mala (total do grupo)
+
+    hospedagem:
+      tipos: [hotel, apartamento]   # hotel | pousada | apartamento (aluguel por temporada)
+      nota_minima: 4.0              # escala 0–5 do Google
+      diaria_maxima: 700            # por noite, para o grupo
+      quantas_combinacoes: 2        # busca hospedagem só nas N combinações de data com voo mais barato
+
+    # Onde você pretende passar o tempo — usado para escolher onde ficar.
+    # peso = importância (quantas vezes vai lá, aprox.)
+    pontos_de_interesse:
+      - { nome: "Baixa / Chiado",  lat: 38.7107, lon: -9.1393, peso: 3 }
+      - { nome: "Alfama",          lat: 38.7118, lon: -9.1300, peso: 2 }
+      - { nome: "Belém",           lat: 38.6979, lon: -9.2063, peso: 1 }
+
+    deslocamento:
+      raio_a_pe_km: 1.2             # até essa distância, considera que vai a pé (custo zero)
+      custo_por_km: 2.5             # custo médio de transporte por km (app/táxi), para o grupo
+      viagens_por_dia: 2            # ida e volta até a região de interesse
+
+    custos_extras_diarios: 300      # alimentação, passeios etc. (grupo) — entra no total
+    orcamento_alvo: 14000           # alerta quando o total ficar abaixo disso (opcional)

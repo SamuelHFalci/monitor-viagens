@@ -1,0 +1,1219 @@
+{
+ "gerado_em": "2026-12-06T21:38:09+00:00",
+ "moeda": "BRL",
+ "viagens": [
+  {
+   "id": "lisboa-2027",
+   "nome": "Lisboa — maio/2027",
+   "origem": [
+    "GRU",
+    "VCP"
+   ],
+   "destino": [
+    "LIS"
+   ],
+   "passageiros": {
+    "adultos": 2,
+    "criancas": 0
+   },
+   "janela": {
+    "ida_mais_cedo": "2027-05-01",
+    "ida_mais_tarde": "2027-05-10",
+    "passo_dias": 3,
+    "noites": [
+     7,
+     8
+    ]
+   },
+   "orcamento_alvo": 14000,
+   "fonte": "simulado",
+   "ultima_coleta": "2026-12-06T21:37:59+00:00",
+   "serie": [
+    {
+     "dia": "2026-10-22",
+     "total": 11633.0,
+     "voo": 7583.0,
+     "hospedagem": 1950.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7583.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-10-23",
+     "total": 11675.0,
+     "voo": 7590.0,
+     "hospedagem": 1985.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7590.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-10-24",
+     "total": 11323.0,
+     "voo": 7189.0,
+     "hospedagem": 2034.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7189.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-10-25",
+     "total": 11259.0,
+     "voo": 7125.0,
+     "hospedagem": 2034.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7125.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-10-26",
+     "total": 11551.0,
+     "voo": 7536.0,
+     "hospedagem": 1915.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7536.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-10-27",
+     "total": 11136.0,
+     "voo": 7093.0,
+     "hospedagem": 1943.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7093.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-10-28",
+     "total": 11327.0,
+     "voo": 7284.0,
+     "hospedagem": 1943.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7284.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-10-29",
+     "total": 11458.0,
+     "voo": 7450.0,
+     "hospedagem": 1908.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7450.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-10-30",
+     "total": 11542.0,
+     "voo": 7506.0,
+     "hospedagem": 1936.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7506.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-10-31",
+     "total": 11258.0,
+     "voo": 7222.0,
+     "hospedagem": 1936.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7222.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-11-01",
+     "total": 11328.0,
+     "voo": 7299.0,
+     "hospedagem": 1929.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7299.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-11-02",
+     "total": 11213.0,
+     "voo": 7184.0,
+     "hospedagem": 1929.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7184.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-11-03",
+     "total": 10743.0,
+     "voo": 6763.0,
+     "hospedagem": 1880.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6763.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-11-04",
+     "total": 10833.0,
+     "voo": 6846.0,
+     "hospedagem": 1887.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6846.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-11-05",
+     "total": 10946.0,
+     "voo": 6924.0,
+     "hospedagem": 1922.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6924.0,
+     "ida": "2027-05-01",
+     "volta": "2027-05-08"
+    },
+    {
+     "dia": "2026-11-06",
+     "total": 11039.0,
+     "voo": 7052.0,
+     "hospedagem": 1887.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7052.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-11-07",
+     "total": 11165.0,
+     "voo": 7311.0,
+     "hospedagem": 1754.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7311.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-11-08",
+     "total": 11191.0,
+     "voo": 7218.0,
+     "hospedagem": 1873.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7218.0,
+     "ida": "2027-05-10",
+     "volta": "2027-05-17"
+    },
+    {
+     "dia": "2026-11-09",
+     "total": 11420.0,
+     "voo": 7461.0,
+     "hospedagem": 1859.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7461.0,
+     "ida": "2027-05-10",
+     "volta": "2027-05-17"
+    },
+    {
+     "dia": "2026-11-10",
+     "total": 11743.0,
+     "voo": 7735.0,
+     "hospedagem": 1908.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7735.0,
+     "ida": "2027-05-10",
+     "volta": "2027-05-17"
+    },
+    {
+     "dia": "2026-11-11",
+     "total": 11719.0,
+     "voo": 7739.0,
+     "hospedagem": 1880.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7739.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-12",
+     "total": 11647.0,
+     "voo": 7667.0,
+     "hospedagem": 1880.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7667.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-13",
+     "total": 11304.0,
+     "voo": 7373.0,
+     "hospedagem": 1831.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7373.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-14",
+     "total": 11412.0,
+     "voo": 7537.0,
+     "hospedagem": 1775.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7537.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-15",
+     "total": 11250.0,
+     "voo": 7389.0,
+     "hospedagem": 1761.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7389.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-16",
+     "total": 11225.0,
+     "voo": 7413.0,
+     "hospedagem": 1712.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7413.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-17",
+     "total": 11373.0,
+     "voo": 7568.0,
+     "hospedagem": 1705.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7568.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-18",
+     "total": 10805.0,
+     "voo": 6986.0,
+     "hospedagem": 1719.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6986.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-19",
+     "total": 11135.0,
+     "voo": 7057.0,
+     "hospedagem": 1978.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7057.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-11-20",
+     "total": 11152.0,
+     "voo": 7256.0,
+     "hospedagem": 1796.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7256.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-21",
+     "total": 10641.0,
+     "voo": 6745.0,
+     "hospedagem": 1796.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6745.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-22",
+     "total": 10193.0,
+     "voo": 6318.0,
+     "hospedagem": 1775.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6318.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-23",
+     "total": 10263.0,
+     "voo": 6402.0,
+     "hospedagem": 1761.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6402.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-24",
+     "total": 10633.0,
+     "voo": 6737.0,
+     "hospedagem": 1796.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6737.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-25",
+     "total": 10386.0,
+     "voo": 6476.0,
+     "hospedagem": 1810.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6476.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-26",
+     "total": 10431.0,
+     "voo": 6500.0,
+     "hospedagem": 1831.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6500.0,
+     "ida": "2027-05-04",
+     "volta": "2027-05-11"
+    },
+    {
+     "dia": "2026-11-27",
+     "total": 10525.0,
+     "voo": 6650.0,
+     "hospedagem": 1775.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6650.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-11-28",
+     "total": 10854.0,
+     "voo": 6909.0,
+     "hospedagem": 1845.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6909.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-11-29",
+     "total": 10282.0,
+     "voo": 6379.0,
+     "hospedagem": 1803.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6379.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-11-30",
+     "total": 10291.0,
+     "voo": 6325.0,
+     "hospedagem": 1866.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6325.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-12-01",
+     "total": 10135.0,
+     "voo": 6267.0,
+     "hospedagem": 1768.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6267.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-12-02",
+     "total": 10261.0,
+     "voo": 6372.0,
+     "hospedagem": 1789.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6372.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-12-03",
+     "total": 10149.0,
+     "voo": 6295.0,
+     "hospedagem": 1754.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6295.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-12-04",
+     "total": 10292.0,
+     "voo": 6473.0,
+     "hospedagem": 1719.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 6473.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-12-05",
+     "total": 11067.0,
+     "voo": 7206.0,
+     "hospedagem": 1761.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7206.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    },
+    {
+     "dia": "2026-12-06",
+     "total": 11075.0,
+     "voo": 7235.0,
+     "hospedagem": 1740.0,
+     "extras": 2100.0,
+     "voo_mais_barato": 7235.0,
+     "ida": "2027-05-07",
+     "volta": "2027-05-14"
+    }
+   ],
+   "voo_nosso": [
+    [
+     "2026-10-22",
+     7583.0
+    ],
+    [
+     "2026-10-23",
+     7590.0
+    ],
+    [
+     "2026-10-24",
+     7189.0
+    ],
+    [
+     "2026-10-25",
+     7403.0
+    ],
+    [
+     "2026-10-26",
+     7571.0
+    ],
+    [
+     "2026-10-27",
+     7505.0
+    ],
+    [
+     "2026-10-28",
+     7284.0
+    ],
+    [
+     "2026-10-29",
+     7848.0
+    ],
+    [
+     "2026-10-30",
+     7797.0
+    ],
+    [
+     "2026-10-31",
+     7817.0
+    ],
+    [
+     "2026-11-01",
+     7470.0
+    ],
+    [
+     "2026-11-02",
+     7416.0
+    ],
+    [
+     "2026-11-03",
+     7325.0
+    ],
+    [
+     "2026-11-04",
+     7069.0
+    ],
+    [
+     "2026-11-05",
+     7653.0
+    ],
+    [
+     "2026-11-06",
+     7052.0
+    ],
+    [
+     "2026-11-07",
+     7311.0
+    ],
+    [
+     "2026-11-08",
+     7493.0
+    ],
+    [
+     "2026-11-09",
+     7864.0
+    ],
+    [
+     "2026-11-10",
+     8205.0
+    ],
+    [
+     "2026-11-11",
+     8123.0
+    ],
+    [
+     "2026-11-12",
+     8261.0
+    ],
+    [
+     "2026-11-13",
+     8856.0
+    ],
+    [
+     "2026-11-14",
+     8343.0
+    ],
+    [
+     "2026-11-15",
+     8063.0
+    ],
+    [
+     "2026-11-16",
+     7831.0
+    ],
+    [
+     "2026-11-17",
+     7681.0
+    ],
+    [
+     "2026-11-18",
+     7063.0
+    ],
+    [
+     "2026-11-19",
+     7057.0
+    ],
+    [
+     "2026-11-20",
+     7282.0
+    ],
+    [
+     "2026-11-21",
+     6845.0
+    ],
+    [
+     "2026-11-22",
+     7111.0
+    ],
+    [
+     "2026-11-23",
+     7221.0
+    ],
+    [
+     "2026-11-24",
+     7289.0
+    ],
+    [
+     "2026-11-25",
+     7076.0
+    ],
+    [
+     "2026-11-26",
+     7022.0
+    ],
+    [
+     "2026-11-27",
+     6650.0
+    ],
+    [
+     "2026-11-28",
+     6909.0
+    ],
+    [
+     "2026-11-29",
+     6379.0
+    ],
+    [
+     "2026-11-30",
+     6325.0
+    ],
+    [
+     "2026-12-01",
+     6267.0
+    ],
+    [
+     "2026-12-02",
+     6372.0
+    ],
+    [
+     "2026-12-03",
+     6295.0
+    ],
+    [
+     "2026-12-04",
+     6473.0
+    ],
+    [
+     "2026-12-05",
+     7206.0
+    ],
+    [
+     "2026-12-06",
+     7235.0
+    ]
+   ],
+   "voo_google": [
+    [
+     "2026-10-07",
+     6851.0
+    ],
+    [
+     "2026-10-08",
+     7438.0
+    ],
+    [
+     "2026-10-09",
+     6876.0
+    ],
+    [
+     "2026-10-10",
+     7254.0
+    ],
+    [
+     "2026-10-11",
+     6990.0
+    ],
+    [
+     "2026-10-12",
+     7097.0
+    ],
+    [
+     "2026-10-13",
+     7291.0
+    ],
+    [
+     "2026-10-14",
+     8163.0
+    ],
+    [
+     "2026-10-15",
+     8086.0
+    ],
+    [
+     "2026-10-16",
+     8022.0
+    ],
+    [
+     "2026-10-17",
+     8136.0
+    ],
+    [
+     "2026-10-18",
+     8186.0
+    ],
+    [
+     "2026-10-19",
+     8305.0
+    ],
+    [
+     "2026-10-20",
+     8246.0
+    ],
+    [
+     "2026-10-21",
+     8004.0
+    ],
+    [
+     "2026-10-22",
+     7583.0
+    ],
+    [
+     "2026-10-23",
+     7590.0
+    ],
+    [
+     "2026-10-24",
+     7189.0
+    ],
+    [
+     "2026-10-25",
+     7403.0
+    ],
+    [
+     "2026-10-26",
+     7571.0
+    ],
+    [
+     "2026-10-27",
+     7505.0
+    ],
+    [
+     "2026-10-28",
+     7284.0
+    ],
+    [
+     "2026-10-29",
+     7848.0
+    ],
+    [
+     "2026-10-30",
+     7797.0
+    ],
+    [
+     "2026-10-31",
+     7817.0
+    ],
+    [
+     "2026-11-01",
+     7470.0
+    ],
+    [
+     "2026-11-02",
+     7416.0
+    ],
+    [
+     "2026-11-03",
+     7325.0
+    ],
+    [
+     "2026-11-04",
+     7069.0
+    ],
+    [
+     "2026-11-05",
+     7653.0
+    ],
+    [
+     "2026-11-06",
+     7052.0
+    ],
+    [
+     "2026-11-07",
+     7311.0
+    ],
+    [
+     "2026-11-08",
+     7493.0
+    ],
+    [
+     "2026-11-09",
+     7864.0
+    ],
+    [
+     "2026-11-10",
+     8205.0
+    ],
+    [
+     "2026-11-11",
+     8123.0
+    ],
+    [
+     "2026-11-12",
+     8261.0
+    ],
+    [
+     "2026-11-13",
+     8856.0
+    ],
+    [
+     "2026-11-14",
+     8343.0
+    ],
+    [
+     "2026-11-15",
+     8063.0
+    ],
+    [
+     "2026-11-16",
+     7831.0
+    ],
+    [
+     "2026-11-17",
+     7681.0
+    ],
+    [
+     "2026-11-18",
+     7063.0
+    ],
+    [
+     "2026-11-19",
+     7057.0
+    ],
+    [
+     "2026-11-20",
+     7282.0
+    ],
+    [
+     "2026-11-21",
+     6845.0
+    ],
+    [
+     "2026-11-22",
+     7111.0
+    ],
+    [
+     "2026-11-23",
+     7221.0
+    ],
+    [
+     "2026-11-24",
+     7289.0
+    ],
+    [
+     "2026-11-25",
+     7076.0
+    ],
+    [
+     "2026-11-26",
+     7022.0
+    ],
+    [
+     "2026-11-27",
+     6650.0
+    ],
+    [
+     "2026-11-28",
+     6909.0
+    ],
+    [
+     "2026-11-29",
+     6379.0
+    ],
+    [
+     "2026-11-30",
+     6325.0
+    ],
+    [
+     "2026-12-01",
+     6267.0
+    ],
+    [
+     "2026-12-02",
+     6372.0
+    ],
+    [
+     "2026-12-03",
+     6295.0
+    ],
+    [
+     "2026-12-04",
+     6473.0
+    ],
+    [
+     "2026-12-05",
+     7206.0
+    ]
+   ],
+   "faixa": [
+    7022.0,
+    8063.0
+   ],
+   "recomendacao": {
+    "decisao": "acompanhar",
+    "pontos": 1.0,
+    "confianca": "alta",
+    "dias_de_coleta": 46,
+    "motivos": [
+     "Voo dentro da faixa típica do Google (R$ 7.022–R$ 8.063).",
+     "Faltam 152 dias: ainda é cedo, há tempo para esperar uma queda.",
+     "Preço subindo (+8% nos últimos dias).",
+     "Total (R$ 11.075) dentro do orçamento-alvo (R$ 14.000)."
+    ],
+    "preco_alvo_voo": 7022.0,
+    "percentil": 39.0,
+    "dias_ate_embarque": 152,
+    "tendencia": 0.07734110419784201,
+    "melhor": {
+     "ida": "2027-05-07",
+     "volta": "2027-05-14",
+     "noites": 7,
+     "voo": {
+      "preco": 7235.0,
+      "companhia": "Companhia Simulada B",
+      "escalas": 0,
+      "duracao_min": 640,
+      "resumo": "GRU → LIS",
+      "link": null,
+      "nivel_google": "typical",
+      "faixa_tipica": [
+       7022.0,
+       8063.0
+      ]
+     },
+     "extras": 2100.0,
+     "total": 11075.0
+    }
+   },
+   "combinacoes": [
+    {
+     "ida": "2027-05-07",
+     "volta": "2027-05-14",
+     "noites": 7,
+     "voo": 7235.0,
+     "nivel": "typical",
+     "voo_min_visto": 6267.0,
+     "companhia": "Companhia Simulada B",
+     "escalas": 0,
+     "hospedagem": 1740.0,
+     "hospedagem_nome": "Apartamento Simulado J",
+     "extras": 2100.0,
+     "total": 11075.0
+    },
+    {
+     "ida": "2027-05-07",
+     "volta": "2027-05-15",
+     "noites": 8,
+     "voo": 7307.0,
+     "nivel": "typical",
+     "voo_min_visto": 6329.0,
+     "companhia": "Companhia Simulada A",
+     "escalas": 0,
+     "hospedagem": 1989.0,
+     "hospedagem_nome": "Apartamento Simulado J",
+     "extras": 2400.0,
+     "total": 11696.0
+    },
+    {
+     "ida": "2027-05-10",
+     "volta": "2027-05-17",
+     "noites": 7,
+     "voo": 8094.0,
+     "nivel": "typical",
+     "voo_min_visto": 6669.0,
+     "companhia": "Companhia Simulada A",
+     "escalas": 0,
+     "hospedagem": null,
+     "hospedagem_nome": null,
+     "extras": 2100.0,
+     "total": null
+    },
+    {
+     "ida": "2027-05-10",
+     "volta": "2027-05-18",
+     "noites": 8,
+     "voo": 8175.0,
+     "nivel": "typical",
+     "voo_min_visto": 6736.0,
+     "companhia": "Companhia Simulada B",
+     "escalas": 1,
+     "hospedagem": null,
+     "hospedagem_nome": null,
+     "extras": 2400.0,
+     "total": null
+    },
+    {
+     "ida": "2027-05-04",
+     "volta": "2027-05-11",
+     "noites": 7,
+     "voo": 8201.0,
+     "nivel": "typical",
+     "voo_min_visto": 6318.0,
+     "companhia": "Companhia Simulada B",
+     "escalas": 1,
+     "hospedagem": null,
+     "hospedagem_nome": null,
+     "extras": 2100.0,
+     "total": null
+    },
+    {
+     "ida": "2027-05-04",
+     "volta": "2027-05-12",
+     "noites": 8,
+     "voo": 8283.0,
+     "nivel": "typical",
+     "voo_min_visto": 6382.0,
+     "companhia": "Companhia Simulada B",
+     "escalas": 0,
+     "hospedagem": null,
+     "hospedagem_nome": null,
+     "extras": 2400.0,
+     "total": null
+    },
+    {
+     "ida": "2027-05-01",
+     "volta": "2027-05-08",
+     "noites": 7,
+     "voo": 8755.0,
+     "nivel": "typical",
+     "voo_min_visto": 6763.0,
+     "companhia": "Companhia Simulada B",
+     "escalas": 0,
+     "hospedagem": null,
+     "hospedagem_nome": null,
+     "extras": 2100.0,
+     "total": null
+    },
+    {
+     "ida": "2027-05-01",
+     "volta": "2027-05-09",
+     "noites": 8,
+     "voo": 8843.0,
+     "nivel": "typical",
+     "voo_min_visto": 6831.0,
+     "companhia": "Companhia Simulada A",
+     "escalas": 0,
+     "hospedagem": null,
+     "hospedagem_nome": null,
+     "extras": 2400.0,
+     "total": null
+    }
+   ],
+   "hospedagens": [
+    {
+     "nome": "Apartamento Simulado J",
+     "tipo": "apartamento",
+     "preco_total": 1568.0,
+     "diaria": 224.0,
+     "nota": 4.0,
+     "avaliacoes": 1935,
+     "lat": 38.73453,
+     "lon": -9.10184,
+     "link": null,
+     "dist_km": 4.92,
+     "custo_deslocamento": 172.0,
+     "custo_efetivo": 1740.0,
+     "mais_barata_no_papel": true
+    },
+    {
+     "nome": "Apartamento Simulado D",
+     "tipo": "apartamento",
+     "preco_total": 2058.0,
+     "diaria": 294.0,
+     "nota": 4.1,
+     "avaliacoes": 1438,
+     "lat": 38.68291,
+     "lon": -9.20188,
+     "link": null,
+     "dist_km": 5.75,
+     "custo_deslocamento": 201.0,
+     "custo_efetivo": 2259.0,
+     "mais_barata_no_papel": false
+    },
+    {
+     "nome": "Hotel Simulado M",
+     "tipo": "hotel",
+     "preco_total": 2198.0,
+     "diaria": 314.0,
+     "nota": 4.1,
+     "avaliacoes": 2364,
+     "lat": 38.74866,
+     "lon": -9.17324,
+     "link": null,
+     "dist_km": 5.48,
+     "custo_deslocamento": 192.0,
+     "custo_efetivo": 2390.0,
+     "mais_barata_no_papel": false
+    },
+    {
+     "nome": "Apartamento Simulado H",
+     "tipo": "apartamento",
+     "preco_total": 2471.0,
+     "diaria": 353.0,
+     "nota": 4.1,
+     "avaliacoes": 2120,
+     "lat": 38.69815,
+     "lon": -9.12863,
+     "link": null,
+     "dist_km": 2.47,
+     "custo_deslocamento": 86.0,
+     "custo_efetivo": 2557.0,
+     "mais_barata_no_papel": false
+    },
+    {
+     "nome": "Apartamento Simulado B",
+     "tipo": "apartamento",
+     "preco_total": 2394.0,
+     "diaria": 342.0,
+     "nota": 4.5,
+     "avaliacoes": 752,
+     "lat": 38.74093,
+     "lon": -9.19418,
+     "link": null,
+     "dist_km": 5.88,
+     "custo_deslocamento": 206.0,
+     "custo_efetivo": 2600.0,
+     "mais_barata_no_papel": false
+    },
+    {
+     "nome": "Hotel Simulado I",
+     "tipo": "hotel",
+     "preco_total": 2485.0,
+     "diaria": 355.0,
+     "nota": 4.2,
+     "avaliacoes": 1133,
+     "lat": 38.70927,
+     "lon": -9.09418,
+     "link": null,
+     "dist_km": 4.63,
+     "custo_deslocamento": 162.0,
+     "custo_efetivo": 2647.0,
+     "mais_barata_no_papel": false
+    },
+    {
+     "nome": "Hotel Simulado G",
+     "tipo": "hotel",
+     "preco_total": 2695.0,
+     "diaria": 385.0,
+     "nota": 4.7,
+     "avaliacoes": 2235,
+     "lat": 38.70297,
+     "lon": -9.09404,
+     "link": null,
+     "dist_km": 4.73,
+     "custo_deslocamento": 165.0,
+     "custo_efetivo": 2860.0,
+     "mais_barata_no_papel": false
+    },
+    {
+     "nome": "Hotel Simulado K",
+     "tipo": "hotel",
+     "preco_total": 3052.0,
+     "diaria": 436.0,
+     "nota": 4.4,
+     "avaliacoes": 1476,
+     "lat": 38.66299,
+     "lon": -9.1161,
+     "link": null,
+     "dist_km": 6.15,
+     "custo_deslocamento": 215.0,
+     "custo_efetivo": 3267.0,
+     "mais_barata_no_papel": false
+    }
+   ],
+   "pontos_de_interesse": [
+    {
+     "nome": "Baixa / Chiado",
+     "lat": 38.7107,
+     "lon": -9.1393,
+     "peso": 3
+    },
+    {
+     "nome": "Alfama",
+     "lat": 38.7118,
+     "lon": -9.13,
+     "peso": 2
+    },
+    {
+     "nome": "Belém",
+     "lat": 38.6979,
+     "lon": -9.2063,
+     "peso": 1
+    }
+   ]
+  }
+ ]
+}

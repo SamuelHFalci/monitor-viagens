@@ -1,1 +1,95 @@
-# monitor-viagens
+# Monitor de Viagens
+
+Acompanha o **preço total de uma viagem** (voo + hospedagem + deslocamento + gastos diários) ao longo do tempo e diz:
+
+- **quando comprar** a passagem (comprar agora / acompanhar / esperar, com os motivos);
+- **qual o melhor itinerário** (a combinação de datas mais barata dentro da sua janela);
+- **onde ficar**, pelo *custo efetivo* = estadia + quanto você vai gastar se deslocando até os lugares que quer visitar.
+
+```
+viagens.yaml ──► coletar.py (cron, 1x/dia) ──► dados/*.jsonl ──► gerar_dashboard.py ──► docs/index.html
+                      │                         (histórico)                              (dashboard)
+                      └─► alerta no Telegram (opcional)
+```
+
+## Testar agora (sem API, preços fictícios)
+
+```bash
+pip install -r requirements.txt
+python coletar.py --simulado --historico 45 --limpar   # cria 45 dias de histórico fictício
+python gerar_dashboard.py
+# abra docs/index.html no navegador
+```
+
+## Usar com preços reais
+
+1. Crie uma conta em [serpapi.com](https://serpapi.com) e copie a API key. Ela dá acesso a Google Flights e Google Hotels.
+2. Apague os dados simulados: `rm dados/*.jsonl`
+3. Edite `viagens.yaml` com a sua viagem.
+4. Rode a coleta:
+   ```bash
+   export SERPAPI_KEY=sua_chave
+   python coletar.py && python gerar_dashboard.py
+   ```
+
+### Rodar todo dia, de graça, sem servidor (GitHub Actions)
+
+1. Suba esta pasta para um repositório no GitHub (pode ser privado).
+2. Em **Settings → Secrets and variables → Actions**, crie o secret `SERPAPI_KEY`.
+3. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/docs`.
+   - Em repositório privado, o GitHub Pages exige um plano pago. Sem ele, baixe o `docs/index.html` do repositório e abra no navegador.
+4. Pronto. O workflow `.github/workflows/monitor.yml` roda 1x por dia, grava o histórico em `dados/`, atualiza o dashboard e faz commit. A aba **Actions** tem o botão *Run workflow* para rodar na hora.
+
+Prefere um servidor seu? Use o cron comum:
+```
+17 7 * * *  cd /caminho/monitor-viagens && SERPAPI_KEY=... python3 coletar.py && python3 gerar_dashboard.py
+```
+
+### Alertas no Telegram (opcional)
+
+Crie um bot com o [@BotFather](https://t.me/BotFather), pegue o token e o seu chat id, e defina `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (como secrets no GitHub ou variáveis de ambiente). Você recebe mensagem quando:
+- a recomendação muda para **comprar**;
+- o total atinge o **menor valor já visto**;
+- o total entra no **orçamento-alvo**.
+
+## Quantas buscas de API isso gasta?
+
+Por execução, para cada viagem:
+- **1 busca por combinação de datas** (voo). Combinações = idas testadas × opções de noites. O exemplo testa 4 idas (dias 1, 4, 7 e 10) × 2 durações = 8.
+- **1 busca de hospedagem** por tipo (hotel/pousada = 1, apartamento = 1) × `quantas_combinacoes` (padrão 2) = até 4.
+
+O exemplo gasta **~12 buscas por dia, ~360 por mês**. Para gastar menos, aumente `passo_dias`, reduza as opções de `noites` ou use um tipo só de hospedagem. Confira o limite do seu plano na SerpApi.
+
+## Como a recomendação é calculada
+
+Para a melhor combinação de datas, o sistema soma ou subtrai pontos:
+
+| Sinal | Efeito |
+|---|---|
+| Voo abaixo / acima da faixa típica do Google | +2 / −2 |
+| Mais barato que 80% / mais caro que 70% do histórico | +1,5 / −1 |
+| Faltam ≤ 21 dias / ≤ 45 dias / > 150 dias para embarcar | +2 / +1 / −1 |
+| Preço subindo / caindo mais de 5% nos últimos dias | +1 / −0,5 |
+| Total dentro do orçamento-alvo | +1 |
+
+**≥ 2 pontos → Comprar agora · ≤ −1 → Esperar · entre os dois → Acompanhar.** Também aparece um *preço-alvo* (o menor entre a borda inferior da faixa típica e o 20º percentil do histórico).
+
+A **confiança** depende de quantos dias o monitor já coletou: baixa (< 7), média (< 21), alta (≥ 21). O histórico do próprio Google Flights para as datas (≈ 60 dias) é usado desde o primeiro dia, então o sistema já começa com alguma referência.
+
+> Ninguém prevê preço de passagem com certeza. A recomendação é uma estimativa baseada em histórico.
+
+## Onde ficar: custo efetivo
+
+Para cada hospedagem, o sistema mede a distância até cada ponto de interesse (ponderada pelo `peso`). O que fica além de `raio_a_pe_km` vira custo de transporte: `distância × custo_por_km × viagens_por_dia × noites`. A lista é ordenada por **estadia + deslocamento**, então um lugar barato e longe pode perder para um um pouco mais caro e bem localizado.
+
+## Estrutura
+
+| Arquivo | O que faz |
+|---|---|
+| `viagens.yaml` | suas viagens e preferências |
+| `coletar.py` | coleta, calcula o total, grava histórico e manda alertas |
+| `gerar_dashboard.py` | gera `docs/index.html` a partir do histórico |
+| `monitor/analise.py` | custo efetivo, séries e regras de recomendação |
+| `monitor/provedores/serpapi.py` | preços reais (Google Flights / Hotels via SerpApi) |
+| `monitor/provedores/simulado.py` | preços fictícios para teste |
+| `dashboard/template.html` | o dashboard (HTML/JS puro, sem dependências externas) |

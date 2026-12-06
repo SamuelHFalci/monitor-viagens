@@ -1,0 +1,38 @@
+# Roda a coleta 1x por dia, atualiza o dashboard e salva tudo no repositório.
+# Configure em Settings → Secrets and variables → Actions:
+#   SERPAPI_KEY (obrigatório) · TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (opcionais)
+# E em Settings → Pages: "Deploy from a branch", branch main, pasta /docs.
+name: Monitor de viagens
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 1x por dia, 07:17 em Brasília (UTC-3)
+  workflow_dispatch: {}        # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Coletar preços
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python coletar.py
+      - name: Gerar dashboard
+        run: python gerar_dashboard.py
+      - name: Salvar dados
+        run: |
+          git config user.name "monitor-viagens"
+          git config user.email "monitor-viagens@users.noreply.github.com"
+          git add dados docs
+          git diff --cached --quiet || git commit -m "coleta $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
