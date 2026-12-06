@@ -33,8 +33,9 @@ class Simulado:
     nome = "simulado"
 
     def _preco_voo(self, viagem, combo, dia: dt.date) -> float:
-        pax = viagem["por_familia"]
-        pessoas = (pax.get("adultos", 1) + 0.9 * pax.get("criancas", 0)) * viagem["familias"]
+        pessoas = 0.0
+        for f in viagem["lista_familias"]:
+            pessoas += f["adultos"] + sum(0.9 if i >= 2 else 0.1 for i in f["idades_criancas"])
         rota = "".join(viagem["origem"]) + "".join(viagem["destino"])
         base = 3600 + (_seed(rota) % 1800)
         ida = dt.date.fromisoformat(combo["ida"])
@@ -117,7 +118,14 @@ class Simulado:
                 "lat": round(lat, 5),
                 "lon": round(lon, 5),
                 "link": None,
-                "preco_ai_confirmado": False if ai and tipo == "hotel" else None,
+                "all_inclusive": ("garantido" if i % 3 else "opcional") if ai and tipo == "hotel" else None,
+                "preco_ai_confirmado": (i % 3 != 0) if ai and tipo == "hotel" else None,
                 "comodidades": comod + (["All-inclusive available"] if ai and tipo == "hotel" else []),
             })
-        return [x for x in out if not h.get("nota_minima") or x["nota"] >= h["nota_minima"]]
+        opcoes = [x for x in out if not h.get("nota_minima") or x["nota"] >= h["nota_minima"]]
+        sem_preco = []
+        if h.get("regime") == "all_inclusive":
+            for nome in ("Resort Simulado Sem Preço X", "Resort Simulado Sem Preço Y"):
+                sem_preco.append({"nome": nome, "tipo": "hotel", "nota": 4.4, "avaliacoes": 900,
+                                  "link": None, "all_inclusive": "garantido"})
+        return {"opcoes": opcoes, "sem_preco": sem_preco}

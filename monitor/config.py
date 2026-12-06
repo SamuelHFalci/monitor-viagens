@@ -29,28 +29,49 @@ def carregar(caminho: str | Path = "viagens.yaml") -> dict:
 
 
 def _normalizar_grupo(v: dict):
-    """Aceita `grupo: {familias, por_familia}` ou o formato simples `passageiros`.
+    """Aceita:
+      grupo: {familias: [{nome, adultos, idades_criancas}, ...]}   (cada família com suas idades)
+      grupo: {familias: 3, por_familia: {adultos, criancas, idades_criancas}}
+      passageiros: {adultos, criancas, idades_criancas}             (viagem simples)
 
     Cria:
-      v["familias"]      -> nº de famílias/unidades (voo e quarto são buscados por família)
-      v["por_familia"]   -> {adultos, criancas, idades_criancas}
-      v["passageiros"]   -> totais do grupo
+      v["lista_familias"] -> [{nome, adultos, idades_criancas}]  (idades NA DATA DA VIAGEM)
+      v["familias"]       -> nº de famílias
+      v["por_familia"]    -> a primeira família (usado em textos)
+      v["passageiros"]    -> totais do grupo
     """
     g = v.get("grupo")
-    if g:
-        fam = int(g.get("familias", 1))
-        pf = dict(g.get("por_familia", {"adultos": 1}))
+    lista = []
+    if g and isinstance(g.get("familias"), list):
+        for i, f in enumerate(g["familias"], 1):
+            lista.append({"nome": f.get("nome", f"Família {i}"), "adultos": int(f.get("adultos", 2)),
+                          "idades_criancas": [int(x) for x in f.get("idades_criancas") or []]})
     else:
-        fam = 1
-        pf = dict(v.get("passageiros", {"adultos": 1}))
-    pf.setdefault("adultos", 1)
-    pf.setdefault("criancas", 0)
-    idades = pf.get("idades_criancas") or []
-    pf["idades_criancas"] = (list(idades) + [6] * pf["criancas"])[: pf["criancas"]]
-    v["familias"] = fam
-    v["por_familia"] = pf
-    v["passageiros"] = {"adultos": pf["adultos"] * fam, "criancas": pf["criancas"] * fam,
-                        "idades_criancas": pf["idades_criancas"] * fam}
+        fam = int(g.get("familias", 1)) if g else 1
+        pf = dict((g or {}).get("por_familia") or v.get("passageiros") or {"adultos": 1})
+        n = int(pf.get("criancas", len(pf.get("idades_criancas") or [])))
+        idades = (list(pf.get("idades_criancas") or []) + [6] * n)[:n]
+        for i in range(fam):
+            lista.append({"nome": f"Família {i + 1}" if fam > 1 else "Grupo",
+                          "adultos": int(pf.get("adultos", 1)), "idades_criancas": idades})
+    for f in lista:
+        f["criancas"] = len(f["idades_criancas"])
+    v["lista_familias"] = lista
+    v["familias"] = len(lista)
+    v["por_familia"] = lista[0]
+    todas = [i for f in lista for i in f["idades_criancas"]]
+    v["passageiros"] = {"adultos": sum(f["adultos"] for f in lista), "criancas": len(todas),
+                        "idades_criancas": todas}
+
+
+def composicao_voo(f: dict) -> tuple[int, int, int]:
+    """(adultos, crianças com assento, bebês de colo). Menor de 2 anos vai no colo."""
+    colo = sum(1 for i in f["idades_criancas"] if i < 2)
+    return (f["adultos"], f["criancas"] - colo, colo)
+
+
+def composicao_hotel(f: dict) -> tuple[int, tuple[int, ...]]:
+    return (f["adultos"], tuple(sorted(f["idades_criancas"])))
 
 
 def _data(x) -> dt.date:

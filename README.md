@@ -74,11 +74,19 @@ As companhias aéreas abrem a venda cerca de 330 dias antes do voo. Antes disso,
 
 ## Quantas buscas de API isso gasta?
 
-Por execução, para cada viagem:
-- **1 busca por combinação de datas** (voo). Combinações = idas testadas × opções de noites. A viagem para Aruba testa 8 idas × 1 duração = 8.
-- **1 busca por tipo de hospedagem** (hotel, apartamento, casa_grupo) × `quantas_combinacoes` (padrão 2). Para Aruba, 3 × 2 = 6.
+O plano gratuito da SerpApi tem **250 buscas por mês**. Por execução:
+- **Voo:** 1 busca por combinação de datas × composições de família distintas. Famílias com a mesma composição (adultos, crianças com assento, bebês de colo) compartilham a busca. Para Aruba são 8 combinações × 1 composição = 8.
+- **Hospedagem:** 1 busca por composição distinta (as idades mudam o preço) × `quantas_combinacoes`, só a cada `frequencia_dias`. Para Aruba são 3 × 2 = 6, a cada 6 dias.
 
-A configuração de Aruba gasta **~14 buscas por dia, ~420 por mês**, mas só a partir do momento em que as datas entram à venda. Para gastar menos, aumente `passo_dias`, reduza as opções de `noites` ou use um tipo só de hospedagem. Confira o limite do seu plano na SerpApi.
+Com a coleta a cada 2 dias, a configuração de Aruba gasta **~150 buscas por mês**, a partir de quando as datas entram à venda. O coletor mostra no final quantas buscas usou.
+
+## All inclusive: o que o Google mostra (testado com dados reais em dez/2026)
+
+- O Google marca "All inclusive available" tanto em resorts 100% all inclusive quanto em hotéis onde é só um opcional. O monitor classifica:
+  - **all inclusive** (garantido): o nome ou a descrição diz all inclusive / tudo incluído;
+  - **AI opcional**: só a comodidade diz. O preço costuma ser só do quarto, então precisa ser conferido.
+- Vários resorts all inclusive (Barceló, Divi, Tamarijn...) **não mostram preço no Google**. Eles aparecem numa lista "cotar direto"; registre a cotação em `cotacoes.yaml`.
+- Resorts só para adultos nem sempre são marcados como tal. Use `excluir` no `viagens.yaml`.
 
 ## Como a recomendação é calculada
 

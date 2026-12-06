@@ -35,7 +35,22 @@ def ler_snapshots(viagem_id: str) -> list[dict]:
     return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-def coletar_viagem(viagem: dict, cfg: dict, prov, agora: dt.datetime) -> dict:
+def _hospedagem_recente(anteriores: list[dict], combo: dict, agora: dt.datetime, dias: float):
+    """Hospedagem já coletada para essas datas há menos de `dias` dias (para reaproveitar)."""
+    for s in reversed(anteriores):
+        quando = dt.datetime.fromisoformat(s["coletado_em"])
+        if (agora - quando).total_seconds() > dias * 86400:
+            return None
+        for c in s["combinacoes"]:
+            if c["ida"] == combo["ida"] and c["volta"] == combo["volta"] and c.get("hospedagens"):
+                if c.get("hospedagem_reaproveitada"):
+                    continue  # procura a coleta original
+                return c, s["coletado_em"]
+    return None
+
+
+def coletar_viagem(viagem: dict, cfg: dict, prov, agora: dt.datetime, anteriores: list[dict] | None = None) -> dict:
+    anteriores = anteriores or []
     # no modo simulado ignoramos o horizonte de venda, para a demo ter dados
     combos = config.combinacoes(viagem, hoje=agora.date(), respeitar_horizonte=prov.nome != "simulado")
     if not combos:
@@ -59,12 +74,24 @@ def coletar_viagem(viagem: dict, cfg: dict, prov, agora: dt.datetime) -> dict:
     # 2) hospedagem só nas N combinações com voo mais barato (economiza buscas)
     n = int(viagem["hospedagem"].get("quantas_combinacoes", 2))
     com_voo = sorted([c for c in combos if c["voo"]], key=lambda c: c["voo"]["preco"])
+    # hotel muda de preço mais devagar que voo: reaproveita a última coleta por N dias
+    freq = float(viagem["hospedagem"].get("frequencia_dias", 1))
     for c in com_voo[:n]:
+        recente = _hospedagem_recente(anteriores, c, agora, freq - 0.1) if freq > 1 else None
+        if recente:
+            antigo, quando = recente
+            c["hospedagens"] = antigo["hospedagens"]
+            c["sem_preco"] = antigo.get("sem_preco", [])
+            c["hospedagem_reaproveitada"] = quando
+            continue
         try:
             brutas = prov.buscar_hospedagens(viagem, c, cfg, agora)
         except Exception as e:
             print(f"  ! hospedagem {c['ida']}: {e}", file=sys.stderr)
             brutas = []
+        if isinstance(brutas, dict):
+            c["sem_preco"] = brutas.get("sem_preco", [])
+            brutas = brutas.get("opcoes", [])
         c["hospedagens"] = analise.ranquear_hospedagens(brutas, viagem, c["noites"])
 
     # 3) preço total da viagem
@@ -143,11 +170,13 @@ def main():
         if args.limpar and arquivo(viagem["id"]).exists():
             arquivo(viagem["id"]).unlink()
         print(f"→ {viagem['nome']}")
-        rec_antes = analise.recomendar(viagem, ler_snapshots(viagem["id"]))
+        anteriores = ler_snapshots(viagem["id"])
+        rec_antes = analise.recomendar(viagem, anteriores)
         for t in momentos:
-            snap = coletar_viagem(viagem, cfg, prov, t)
+            snap = coletar_viagem(viagem, cfg, prov, t, anteriores)
             if snap:
                 gravar(snap)
+                anteriores.append(snap)
         snaps = ler_snapshots(viagem["id"])
         rec = analise.recomendar(viagem, snaps)
         if rec:
@@ -156,6 +185,8 @@ def main():
                   f"→ {rec['decisao'].upper()} (confiança {rec['confianca']})")
             if not args.historico:
                 alertar(viagem, rec_antes, rec, snaps)
+    if getattr(prov, "buscas", None) is not None:
+        print(f"buscas de API usadas nesta execução: {prov.buscas}")
 
 
 if __name__ == "__main__":

@@ -271,7 +271,9 @@ function render(v) {
   const kids = [el("header", {},
     el("div", {}, el("h1", {text: v.nome}),
       el("div", {class: "sub", text: `${v.origem.join("/")} → ${v.destino.join("/")} · ${grupoTxt} · ida entre ${dataBR(String(v.janela.ida_mais_cedo))} e ${dataBR(String(v.janela.ida_mais_tarde))}` + (v.ultima_coleta ? ` · última coleta ${new Date(v.ultima_coleta).toLocaleString("pt-BR")}` : "")})),
-    el("div", {class: "filtros"}, sel, tema))];
+    el("div", {class: "filtros"}, sel, tema)),
+    fam > 1 && v.lista_familias ? el("div", {class: "sub", style: "margin:-8px 0 16px", text: v.lista_familias.map(f =>
+      `${f.nome}: ${f.adultos} adultos` + (f.idades_criancas.length ? ` + crianças de ${f.idades_criancas.join(" e ")} anos` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
 
   if (v.fonte === "simulado")
     kids.push(el("div", {class: "banner"}, el("b", {text: "Dados simulados. "}),
@@ -378,7 +380,7 @@ function render(v) {
     const ai = v.regime === "all_inclusive";
     grid.append(el("section", {class: "card span-12"},
       el("h2", {text: ai ? "Onde ficar: resorts all inclusive" : "Onde ficar"}),
-      el("div", {class: "sub", text: "Ordenado pelo custo-benefício: preço da estadia + deslocamento, com desconto para nota alta e para o que vocês pediram (" + (v.preferencias || []).join(", ") + "). Os valores mostrados são os preços reais."}),
+      el("div", {class: "sub", text: "Ordenado pelo custo-benefício: preço da estadia + deslocamento, com desconto para nota alta e para o que vocês pediram (" + (v.preferencias || []).join(", ") + "). Os valores mostrados são os preços reais. Cotado em " + new Date(v.hospedagem_cotada_em).toLocaleDateString("pt-BR") + "."}),
       el("div", {style: "margin-top:10px"}, tabela([
         {t: "#", n: 1, f: (_, i) => i + 1},
         {t: "Hospedagem", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
@@ -390,11 +392,22 @@ function render(v) {
         {t: "Destaques", w: 1, f: h => el("span", {},
           (h.preferencias_atendidas || []).map(p => el("span", {class: "tag low", text: p})), " ",
           h.mais_barata_no_papel ? el("span", {class: "tag", text: "mais barato"}) : null, " ",
-          h.preco_ai_confirmado === false ? el("span", {class: "tag high", text: "confirmar preço AI"}) : null)}],
+          h.all_inclusive === "garantido" ? el("span", {class: "tag low", text: "all inclusive"}) : null, " ",
+          h.preco_ai_confirmado === false ? el("span", {class: "tag high", text: "AI opcional: confirmar preço"}) : null)}],
         v.hospedagens, (_, i) => i === 0)),
-      el("div", {class: "nota", text: (fam > 1 ? "Quartos cotados para uma família (2 adultos + 2 crianças com as idades informadas) e multiplicados. " : "") + (ai ? "\"Confirmar preço AI\": o Google às vezes mostra a tarifa só do quarto; confira se o valor inclui o all inclusive. " : "") + "Reserve com cancelamento grátis e continue monitorando; se o preço cair, cancele e reserve de novo."})));
+      el("div", {class: "nota", text: (fam > 1 ? "Quartos cotados para uma família (2 adultos + 2 crianças com as idades informadas) e multiplicados. " : "") + (ai ? "\"AI opcional\": o hotel oferece all inclusive como opcional e o preço do Google costuma ser só do quarto; confira antes de comparar. " : "") + "Reserve com cancelamento grátis e continue monitorando; se o preço cair, cancele e reserve de novo."})));
   }
 
+  if (v.sem_preco && v.sem_preco.length) {
+    grid.append(el("section", {class: "card span-12"},
+      el("h2", {text: "Resorts sem preço no Google: cotar direto"}),
+      el("div", {class: "sub", text: "Estes resorts aceitam crianças, mas não mostram preço no Google para essas datas (geralmente vendem só no site próprio ou por agência). Cote direto e registre em cotacoes.yaml para entrar na comparação."}),
+      el("div", {style: "margin-top:10px"}, tabela([
+        {t: "Resort", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
+        {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") + (h.avaliacoes ? ` (${h.avaliacoes.toLocaleString("pt-BR")})` : "") : "—"},
+        {t: "All inclusive", f: h => h.all_inclusive === "garantido" ? "sim" : h.all_inclusive === "opcional" ? "opcional" : "—"}],
+        v.sem_preco))));
+  }
   { const c = cardCot(); if (c) grid.append(c); }
   { const o = cardObs(); if (o) grid.append(o); }
 

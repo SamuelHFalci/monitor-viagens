@@ -63,7 +63,8 @@ def pontuar(h: dict, viagem: dict) -> dict:
 
 # termos que o Google usa nas comodidades (inglês e português)
 SINONIMOS = {
-    "kids club": ["kids' club", "kids club", "clube infantil", "clube para crianças", "kid-friendly"],
+    "bom para crianças": ["kid-friendly", "ideal para crianças", "good for kids", "family-friendly"],
+    "kids club": ["kids' club", "kids club", "clube infantil", "clube para crianças"],
     "piscina infantil": ["kids' pool", "children's pool", "piscina infantil", "piscina para crianças", "wading pool"],
     "praia": ["beach access", "beachfront", "acesso à praia", "beira-mar", "pé na areia"],
     "piscina": ["pool", "piscina"],

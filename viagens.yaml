@@ -13,18 +13,20 @@ viagens:
     ativo: true
 
     # Aeroportos (códigos IATA). Vários aeroportos são buscados juntos.
-    origem: [GRU, VCP]               # A CONFIRMAR: de onde saem as famílias?
+    origem: [CNF]                    # Belo Horizonte (Confins); a Copa voa direto CNF → Panamá
     destino: [AUA]
     cidade_hospedagem: "Aruba"
 
-    # Voo e quarto são buscados para UMA família e multiplicados pelo nº de famílias
-    # (o Google Flights aceita no máximo 9 passageiros por busca).
+    # Cada família é cotada separadamente (voo e quarto) e o grupo é a soma.
+    # Famílias com a mesma composição compartilham a busca (economiza API).
+    # IDADES NA DATA DA VIAGEM. Menor de 2 anos vai no colo (tarifa de bebê).
+    # A CONFIRMAR: assumi que as idades informadas (1 a 6) são as de hoje, então
+    # em fev/2028 as crianças terão de 2 a 7; e a divisão entre as famílias é um palpite.
     grupo:
-      familias: 3
-      por_familia:
-        adultos: 2
-        criancas: 2
-        idades_criancas: [4, 4]      # A CONFIRMAR: idades na data da viagem (entre 2 e 6)
+      familias:
+        - { nome: "Família 1", adultos: 2, idades_criancas: [2, 3] }
+        - { nome: "Família 2", adultos: 2, idades_criancas: [4, 5] }
+        - { nome: "Família 3", adultos: 2, idades_criancas: [6, 7] }
 
     datas:
       ida_mais_cedo: 2028-02-05
@@ -38,8 +40,8 @@ viagens:
       classe: economica
       max_escalas: 1
       duracao_max_horas: 14          # com crianças pequenas, descarta viagens muito longas
-      # Brasileiro precisa de visto americano até para conexão nos EUA.
-      # Se todos tiverem visto, apague esta lista (abre mais opções, às vezes mais baratas).
+      # Brasileiro precisa de visto americano até para conexão nos EUA, e as crianças
+      # não têm. Por isso as conexões nos EUA ficam bloqueadas.
       evitar_conexoes: [MIA, FLL, MCO, ATL, JFK, EWR, IAH, CLT, PHL, BOS, DFW, IAD]
       custo_bagagem_estimado: 0      # total do grupo, se a tarifa não incluir mala
 
@@ -47,11 +49,14 @@ viagens:
       regime: all_inclusive          # só resorts all inclusive (e que aceitam crianças)
       tipos: [hotel]                 # 1 quarto família por família (×3)
       nota_minima: 4.0               # escala 0–5 do Google
-      diaria_maxima: 6000            # POR FAMÍLIA, por noite, já com all inclusive (estimativa)
+      # diaria_maxima: 6000          # POR FAMÍLIA, por noite. Deixei sem limite: num teste real de
+                                     # fev/2027 o Riu Palace Aruba saiu ~R$ 19 mil/noite por família.
       quantas_combinacoes: 2         # busca hospedagem nas 2 combinações de data com voo mais barato
+      frequencia_dias: 6             # hotel muda devagar: cota a cada 6 dias (economiza API)
       # Contam a favor no ranking (cada uma vale ~3% de desconto no "custo ajustado"):
-      preferencias: [kids club, piscina infantil, praia]
-      excluir: []                    # nomes de hotéis para ignorar, ex.: ["Riu Palace Antillas"]
+      preferencias: [bom para crianças, praia, kids club, piscina infantil]
+      # Resorts só para adultos que o Google não marca como tal:
+      excluir: ["Riu Palace Antillas", "Secrets"]
 
     # Onde o grupo vai passar o tempo fora do resort (coordenadas aproximadas).
     # Em all inclusive pesa pouco no ranking, mas desempata resorts bem localizados.
@@ -77,10 +82,11 @@ viagens:
 
     observacoes:
       - "Carnaval 2028 cai na terça 29/02. Ida a partir de ~24/02 pega o feriado, que costuma encarecer os voos saindo do Brasil. Aruba também tem o próprio Carnaval nessa época, com hotéis mais cheios."
-      - "Brasileiros precisam de visto americano mesmo só para conexão nos EUA, por isso essas conexões estão bloqueadas. As rotas usuais passam pelo Panamá (Copa) ou por Bogotá (Avianca)."
+      - "As crianças não têm visto americano, e brasileiro precisa dele até para conexão nos EUA. Por isso essas conexões estão bloqueadas. De Confins, a rota usual é pela Copa via Panamá (cerca de 11h30 no teste de dez/2026)."
       - "São 12 lugares no mesmo voo, e a tarifa mais barata pode não ter 12 assentos. Na hora de comprar, as 3 famílias devem comprar juntas, no mesmo momento."
-      - "Crianças a partir de 2 anos ocupam assento e pagam tarifa próxima à de adulto."
+      - "Crianças a partir de 2 anos ocupam assento e pagam tarifa próxima à de adulto; menores de 2 vão no colo, com tarifa de bebê."
       - "Conferir as exigências de entrada perto da viagem: formulário ED card online, passaporte válido para todos (inclusive crianças) e vacina de febre amarela."
-      - "Alguns resorts all inclusive de Aruba são só para adultos. O monitor descarta os que o Google marca assim, mas confira antes de reservar."
+      - "Alguns resorts all inclusive de Aruba são só para adultos (ex.: Riu Palace Antillas, Secrets Baby Beach). Eles estão excluídos, mas confira antes de reservar."
+      - "Vários resorts all inclusive (ex.: Barceló, Divi, Tamarijn) não mostram preço no Google, porque vendem pelo site próprio. Eles aparecem na lista para cotar direto; registre a cotação em cotacoes.yaml."
       - "O Google às vezes mostra a tarifa só do quarto, mesmo em resort all inclusive. Antes de reservar, confirme que o preço inclui o all inclusive para os 4 de cada família."
       - "Hotéis em Aruba cobram impostos e taxa ambiental que nem sempre aparecem no preço do Google. Confira o valor final antes de reservar."

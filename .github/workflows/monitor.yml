@@ -1,4 +1,4 @@
-# Roda a coleta 1x por dia, atualiza o dashboard e salva tudo no repositório.
+# Roda a coleta a cada 2 dias, atualiza o dashboard e salva tudo no repositório.
 # Configure em Settings → Secrets and variables → Actions:
 #   SERPAPI_KEY (obrigatório) · TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (opcionais)
 # E em Settings → Pages: "Deploy from a branch", branch main, pasta /docs.
@@ -6,7 +6,7 @@ name: Monitor de viagens
 
 on:
   schedule:
-    - cron: "17 10 * * *"   # 1x por dia, 07:17 em Brasília (UTC-3)
+    - cron: "17 10 */2 * *"   # a cada 2 dias, 07:17 em Brasília (cabe no plano gratuito da SerpApi)
   workflow_dispatch: {}        # botão "Run workflow" para rodar na hora
 
 permissions:

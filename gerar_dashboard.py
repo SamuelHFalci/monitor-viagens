@@ -52,6 +52,7 @@ def montar_viagem(viagem: dict, cotacoes: list[dict]) -> dict | None:
         "origem": viagem["origem"], "destino": viagem["destino"],
         "passageiros": viagem["passageiros"],
         "familias": viagem["familias"], "por_familia": viagem["por_familia"],
+        "lista_familias": viagem["lista_familias"],
         "janela": viagem["datas"],
         "orcamento_alvo": viagem.get("orcamento_alvo"),
         "observacoes": viagem.get("observacoes", []),
@@ -104,6 +105,7 @@ def montar_viagem(viagem: dict, cotacoes: list[dict]) -> dict | None:
         m = dict(melhor)
         m["voo"] = {k: v for k, v in m["voo"].items() if k != "historico_google"}
         m.pop("hospedagens", None)
+        m.pop("sem_preco", None)
         rec["melhor"] = m
 
     return {
@@ -115,6 +117,8 @@ def montar_viagem(viagem: dict, cotacoes: list[dict]) -> dict | None:
         "recomendacao": rec,
         "combinacoes": combos,
         "hospedagens": hosp,
+        "sem_preco": (melhor or {}).get("sem_preco", []),
+        "hospedagem_cotada_em": (melhor or {}).get("hospedagem_reaproveitada") or ultimo["coletado_em"],
     }
 
 
