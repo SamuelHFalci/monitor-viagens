@@ -19,7 +19,7 @@ from pathlib import Path
 
 import requests
 
-from monitor import analise, config, provedores
+from monitor import analise, avisos, config, provedores
 
 DADOS = Path("dados")
 
@@ -119,31 +119,71 @@ def gravar(snap: dict):
 
 
 # ------------------------------------------------------------- alertas
-def alertar(viagem: dict, antes: dict | None, depois: dict | None, snaps: list[dict]):
-    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not (token and chat and depois):
+ESTADO = DADOS / "estado.json"
+
+
+def _estado() -> dict:
+    try:
+        return json.loads(ESTADO.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _salvar_estado(e: dict):
+    DADOS.mkdir(exist_ok=True)
+    ESTADO.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _resumo(viagem: dict, rec: dict) -> str:
+    m = rec["melhor"]
+    ida = dt.date.fromisoformat(m["ida"]).strftime("%d/%m")
+    volta = dt.date.fromisoformat(m["volta"]).strftime("%d/%m")
+    hotel = m["hospedagens"][0]["nome"]
+    fam = viagem["familias"]
+    linhas = [f"Total {analise._r(m['total'])}" + (f" ({analise._r(m['total'] / fam)} por família)" if fam > 1 else ""),
+              f"Ida {ida} · volta {volta}",
+              f"Voo {analise._r(m['voo']['preco'])} · {m['voo']['companhia']}",
+              f"Hospedagem: {hotel}",
+              f"Recomendação: {rec['decisao'].upper()} (confiança {rec['confianca']})"]
+    return "\n".join(linhas)
+
+
+def alertar(viagem: dict, antes: dict | None, depois: dict | None, snaps: list[dict], estado: dict):
+    """Manda push quando algo importante acontece, e um resumo a cada 7 dias."""
+    if not depois or not avisos.configurado():
         return
-    msgs = []
+    est = estado.setdefault(viagem["id"], {})
+    agora = dt.datetime.now(dt.timezone.utc)
     total = depois["melhor"]["total"]
-    if depois["decisao"] == "comprar" and (not antes or antes["decisao"] != "comprar"):
-        msgs.append("🟢 Recomendação mudou para COMPRAR.")
     anteriores = [l["total"] for l in analise.serie_diaria(snaps[:-1])]
+
+    eventos, prioridade, tags = [], 3, []
+    if not est.get("primeira_coleta"):
+        eventos.append("A coleta de preços começou.")
+        tags.append("airplane")
+    if depois["decisao"] == "comprar" and (not antes or antes["decisao"] != "comprar"):
+        eventos.append("Recomendação mudou para COMPRAR.")
+        prioridade, tags = 5, tags + ["rotating_light"]
     if anteriores and total < min(anteriores):
-        msgs.append(f"📉 Novo menor preço total: {analise._r(total)}.")
+        eventos.append(f"Novo menor preço total: {analise._r(total)}.")
+        prioridade, tags = max(prioridade, 4), tags + ["chart_with_downwards_trend"]
     alvo = viagem.get("orcamento_alvo")
     if alvo and total <= alvo and anteriores and min(anteriores) > alvo:
-        msgs.append(f"🎯 Total entrou no orçamento-alvo ({analise._r(alvo)}).")
-    if not msgs:
+        eventos.append(f"Total entrou no orçamento-alvo ({analise._r(alvo)}).")
+        prioridade, tags = max(prioridade, 4), tags + ["dart"]
+
+    ultimo_resumo = est.get("ultimo_resumo")
+    semanal = not ultimo_resumo or (agora - dt.datetime.fromisoformat(ultimo_resumo)).days >= 7
+
+    if eventos:
+        ok = avisos.enviar(viagem["nome"], "\n".join(eventos) + "\n\n" + _resumo(viagem, depois), prioridade, tags)
+    elif semanal:
+        ok = avisos.enviar(f"Resumo semanal: {viagem['nome']}", _resumo(viagem, depois), 2, ["calendar"])
+    else:
         return
-    m = depois["melhor"]
-    texto = (f"{viagem['nome']}\n" + "\n".join(msgs) +
-             f"\nIda {m['ida']} · volta {m['volta']} · total {analise._r(total)}"
-             f"\nVoo {analise._r(m['voo']['preco'])} · {m['hospedagens'][0]['nome']}")
-    try:
-        requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                      json={"chat_id": chat, "text": texto}, timeout=30)
-    except Exception as e:
-        print(f"  ! telegram: {e}", file=sys.stderr)
+    if ok:
+        est["primeira_coleta"] = est.get("primeira_coleta") or agora.isoformat(timespec="seconds")
+        est["ultimo_resumo"] = agora.isoformat(timespec="seconds")
 
 
 # ---------------------------------------------------------------- main
@@ -154,7 +194,16 @@ def main():
     ap.add_argument("--historico", type=int, default=0,
                     help="(só com --simulado) gera N dias de histórico retroativo")
     ap.add_argument("--limpar", action="store_true", help="apaga os dados antes de coletar")
+    ap.add_argument("--testar-aviso", action="store_true", help="só manda uma notificação de teste")
     args = ap.parse_args()
+
+    if args.testar_aviso:
+        if not avisos.configurado():
+            sys.exit("Nenhum canal de aviso configurado (defina NTFY_TOPIC).")
+        ok = avisos.enviar("Monitor de viagens: teste", "Se você está vendo isto, os avisos estão funcionando.",
+                           3, ["white_check_mark"])
+        print("aviso enviado" if ok else "falha ao enviar aviso")
+        sys.exit(0 if ok else 1)
 
     cfg = config.carregar(args.config)
     prov = provedores.obter("simulado" if args.simulado else "serpapi")
@@ -164,6 +213,7 @@ def main():
     agora = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     momentos = [agora - dt.timedelta(days=k) for k in range(args.historico, 0, -1)] + [agora]
 
+    estado = _estado()
     for viagem in cfg["viagens"]:
         if not viagem.get("ativo", True):
             continue
@@ -183,8 +233,10 @@ def main():
             m = rec["melhor"]
             print(f"  total {analise._r(m['total'])} (ida {m['ida']}, {m['noites']} noites) "
                   f"→ {rec['decisao'].upper()} (confiança {rec['confianca']})")
-            if not args.historico:
-                alertar(viagem, rec_antes, rec, snaps)
+            if not args.historico and not args.simulado:
+                alertar(viagem, rec_antes, rec, snaps, estado)
+    if not args.simulado:
+        _salvar_estado(estado)
     if getattr(prov, "buscas", None) is not None:
         print(f"buscas de API usadas nesta execução: {prov.buscas}")
 

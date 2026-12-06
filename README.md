@@ -45,12 +45,22 @@ Prefere um servidor seu? Use o cron comum:
 17 7 * * *  cd /caminho/monitor-viagens && SERPAPI_KEY=... python3 coletar.py && python3 gerar_dashboard.py
 ```
 
-### Alertas no Telegram (opcional)
+### Avisos no celular (push, via ntfy)
 
-Crie um bot com o [@BotFather](https://t.me/BotFather), pegue o token e o seu chat id, e defina `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (como secrets no GitHub ou variáveis de ambiente). Você recebe mensagem quando:
-- a recomendação muda para **comprar**;
+1. Instale o app **ntfy** (App Store ou Google Play). É gratuito e não precisa de conta.
+2. No app, toque em **+** e assine um tópico com nome difícil de adivinhar (ex.: `viagens-` seguido de letras e números aleatórios). Quem souber o nome recebe os avisos.
+3. No GitHub, em **Settings → Secrets and variables → Actions**, crie o secret `NTFY_TOPIC` com esse nome.
+4. Opcional: na aba *Variables* da mesma tela, crie `DASHBOARD_URL` com o link do dashboard. Tocar na notificação abre o link.
+5. Teste: aba **Actions → Monitor de viagens → Run workflow**, marque *Só mandar uma notificação de teste*.
+
+Você recebe push quando:
+- a coleta começa (primeiro preço real);
+- a recomendação muda para **comprar** (prioridade máxima);
 - o total atinge o **menor valor já visto**;
-- o total entra no **orçamento-alvo**.
+- o total entra no **orçamento-alvo**;
+- e um **resumo semanal**, para saber que está tudo rodando.
+
+Telegram também funciona: defina `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
 
 ## Viagens em grupo
 

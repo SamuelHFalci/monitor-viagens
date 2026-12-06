@@ -83,7 +83,7 @@ class Simulado:
         h = viagem["hospedagem"]
         tipos = [t for t in h.get("tipos", ["hotel"]) if t != "pousada"] or ["hotel"]
         fam = viagem["familias"]
-        teto = float(h.get("diaria_maxima") or 900)   # por família
+        teto = float(h.get("diaria_maxima") or (5000 if h.get("regime") == "all_inclusive" else 900))  # por família
         rnd = random.Random(_seed(viagem["id"], "hospedagens"))
         out = []
         for i in range(15):

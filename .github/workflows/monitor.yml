@@ -1,13 +1,18 @@
 # Roda a coleta a cada 2 dias, atualiza o dashboard e salva tudo no repositório.
 # Configure em Settings → Secrets and variables → Actions:
-#   SERPAPI_KEY (obrigatório) · TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (opcionais)
-# E em Settings → Pages: "Deploy from a branch", branch main, pasta /docs.
+#   Secrets:   SERPAPI_KEY (obrigatório) · NTFY_TOPIC (push no celular, opcional)
+#   Variables: DASHBOARD_URL (link aberto ao tocar na notificação, opcional)
 name: Monitor de viagens
 
 on:
   schedule:
     - cron: "17 10 */2 * *"   # a cada 2 dias, 07:17 em Brasília (cabe no plano gratuito da SerpApi)
-  workflow_dispatch: {}        # botão "Run workflow" para rodar na hora
+  workflow_dispatch:
+    inputs:
+      testar_aviso:
+        description: "Só mandar uma notificação de teste para o celular"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -15,21 +20,31 @@ permissions:
 jobs:
   coletar:
     runs-on: ubuntu-latest
+    env:
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+
+      - name: Testar aviso
+        if: ${{ inputs.testar_aviso }}
+        run: python coletar.py --testar-aviso
+
       - name: Coletar preços
-        env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        if: ${{ !inputs.testar_aviso }}
         run: python coletar.py
       - name: Gerar dashboard
+        if: ${{ !inputs.testar_aviso }}
         run: python gerar_dashboard.py
       - name: Salvar dados
+        if: ${{ !inputs.testar_aviso }}
         run: |
           git config user.name "monitor-viagens"
           git config user.email "monitor-viagens@users.noreply.github.com"
