@@ -33,8 +33,8 @@ class Simulado:
     nome = "simulado"
 
     def _preco_voo(self, viagem, combo, dia: dt.date) -> float:
-        pax = viagem["passageiros"]
-        pessoas = pax.get("adultos", 1) + 0.75 * pax.get("criancas", 0)
+        pax = viagem["por_familia"]
+        pessoas = (pax.get("adultos", 1) + 0.9 * pax.get("criancas", 0)) * viagem["familias"]
         rota = "".join(viagem["origem"]) + "".join(viagem["destino"])
         base = 3600 + (_seed(rota) % 1800)
         ida = dt.date.fromisoformat(combo["ida"])
@@ -62,6 +62,7 @@ class Simulado:
         o, d_ = viagem["origem"][0], viagem["destino"][0]
         return {
             "preco": preco,
+            "preco_por_familia": round(preco / viagem["familias"], 0),
             "companhia": rnd.choice(["Companhia Simulada A", "Companhia Simulada B"]),
             "escalas": escalas,
             "duracao_min": 640 + escalas * 180,
@@ -75,23 +76,36 @@ class Simulado:
     def buscar_hospedagens(self, viagem, combo, cfg, agora=None):
         dia = (agora or dt.datetime.now(dt.timezone.utc)).date()
         pois = viagem.get("pontos_de_interesse") or [{"lat": 0, "lon": 0, "peso": 1}]
-        clat = sum(p["lat"] for p in pois) / len(pois)
-        clon = sum(p["lon"] for p in pois) / len(pois)
-        tipos = viagem["hospedagem"].get("tipos", ["hotel"])
+        pesos = sum(p.get("peso", 1) for p in pois)
+        clat = sum(p["lat"] * p.get("peso", 1) for p in pois) / pesos
+        clon = sum(p["lon"] * p.get("peso", 1) for p in pois) / pesos
+        h = viagem["hospedagem"]
+        tipos = [t for t in h.get("tipos", ["hotel"]) if t != "pousada"] or ["hotel"]
+        fam = viagem["familias"]
+        teto = float(h.get("diaria_maxima") or 900)   # por família
         rnd = random.Random(_seed(viagem["id"], "hospedagens"))
         out = []
-        for i in range(14):
+        for i in range(15):
             tipo = tipos[i % len(tipos)]
-            ang, raio = rnd.uniform(0, 6.28), rnd.uniform(0.002, 0.06)
+            unidades = 1 if tipo == "casa_grupo" else fam
+            ang, raio = rnd.uniform(0, 6.28), rnd.uniform(0.002, 0.05)
             lat = clat + raio * math.sin(ang)
             lon = clon + raio * math.cos(ang) * 1.3
-            dist_fator = 1.35 - min(raio / 0.06, 1) * 0.55   # mais perto = mais caro
+            dist_fator = 1.25 - min(raio / 0.05, 1) * 0.5   # mais perto = mais caro
             nota = round(rnd.uniform(3.9, 4.9), 1)
-            diaria0 = rnd.uniform(280, 560) * dist_fator * (1 + (nota - 4.3) * 0.25)
-            diaria = round(diaria0 * (1 + _ruido(f"h{i}{combo['ida']}", dia) * 0.6), 0)
+            por_fam = rnd.uniform(0.45, 0.85) * teto * dist_fator * (1 + (nota - 4.3) * 0.2)
+            if tipo == "apartamento":
+                por_fam *= 0.8
+            diaria_unid = por_fam * (fam * 0.75 if tipo == "casa_grupo" else 1)
+            diaria_unid = diaria_unid * (1 + _ruido(f"h{i}{combo['ida']}", dia) * 0.6)
+            if diaria_unid > teto * (fam if tipo == "casa_grupo" else 1):
+                continue
+            diaria = round(diaria_unid * unidades, 0)
+            nome = {"hotel": "Resort", "apartamento": "Apartamentos", "casa_grupo": "Villa"}.get(tipo, tipo)
             out.append({
-                "nome": f"{tipo.capitalize()} Simulado {chr(65 + i)}",
+                "nome": f"{nome} Simulado {chr(65 + i)}",
                 "tipo": tipo,
+                "unidades": unidades,
                 "preco_total": diaria * combo["noites"],
                 "diaria": diaria,
                 "nota": nota,
@@ -100,7 +114,4 @@ class Simulado:
                 "lon": round(lon, 5),
                 "link": None,
             })
-        h = viagem["hospedagem"]
-        return [x for x in out
-                if (not h.get("nota_minima") or x["nota"] >= h["nota_minima"])
-                and (not h.get("diaria_maxima") or x["diaria"] <= h["diaria_maxima"])]
+        return [x for x in out if not h.get("nota_minima") or x["nota"] >= h["nota_minima"]]

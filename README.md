@@ -52,13 +52,33 @@ Crie um bot com o [@BotFather](https://t.me/BotFather), pegue o token e o seu ch
 - o total atinge o **menor valor já visto**;
 - o total entra no **orçamento-alvo**.
 
+## Viagens em grupo
+
+Use `grupo` no lugar de `passageiros`:
+
+```yaml
+grupo:
+  familias: 3
+  por_familia: { adultos: 2, criancas: 2, idades_criancas: [4, 4] }
+```
+
+- **Voo:** é buscado para uma família e multiplicado pelo número de famílias. O Google Flights aceita no máximo 9 passageiros por busca, e em grupo cada família costuma pagar a própria passagem.
+- **Hospedagem:** `hotel` = 1 quarto por família, `apartamento` = 1 apartamento por família, `casa_grupo` = um imóvel único para todos. O dashboard compara as três opções pelo custo efetivo.
+- **`evitar_conexoes`:** lista de aeroportos de conexão a evitar (ex.: os dos EUA, para quem não tem visto americano).
+- **`duracao_max_horas`:** descarta voos muito longos.
+- **`observacoes`:** lembretes que aparecem no dashboard.
+
+## Datas que ainda não estão à venda
+
+As companhias aéreas abrem a venda cerca de 330 dias antes do voo. Antes disso, o coletor não faz buscas (não gasta API) e o dashboard mostra a data em que a coleta vai começar. O valor pode ser ajustado em `datas.horizonte_dias`.
+
 ## Quantas buscas de API isso gasta?
 
 Por execução, para cada viagem:
-- **1 busca por combinação de datas** (voo). Combinações = idas testadas × opções de noites. O exemplo testa 4 idas (dias 1, 4, 7 e 10) × 2 durações = 8.
-- **1 busca de hospedagem** por tipo (hotel/pousada = 1, apartamento = 1) × `quantas_combinacoes` (padrão 2) = até 4.
+- **1 busca por combinação de datas** (voo). Combinações = idas testadas × opções de noites. A viagem para Aruba testa 8 idas × 1 duração = 8.
+- **1 busca por tipo de hospedagem** (hotel, apartamento, casa_grupo) × `quantas_combinacoes` (padrão 2). Para Aruba, 3 × 2 = 6.
 
-O exemplo gasta **~12 buscas por dia, ~360 por mês**. Para gastar menos, aumente `passo_dias`, reduza as opções de `noites` ou use um tipo só de hospedagem. Confira o limite do seu plano na SerpApi.
+A configuração de Aruba gasta **~14 buscas por dia, ~420 por mês**, mas só a partir do momento em que as datas entram à venda. Para gastar menos, aumente `passo_dias`, reduza as opções de `noites` ou use um tipo só de hospedagem. Confira o limite do seu plano na SerpApi.
 
 ## Como a recomendação é calculada
 

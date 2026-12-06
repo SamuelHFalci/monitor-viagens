@@ -36,9 +36,14 @@ def ler_snapshots(viagem_id: str) -> list[dict]:
 
 
 def coletar_viagem(viagem: dict, cfg: dict, prov, agora: dt.datetime) -> dict:
-    combos = config.combinacoes(viagem, hoje=agora.date())
+    # no modo simulado ignoramos o horizonte de venda, para a demo ter dados
+    combos = config.combinacoes(viagem, hoje=agora.date(), respeitar_horizonte=prov.nome != "simulado")
     if not combos:
-        print(f"  [{viagem['id']}] nenhuma data futura na janela — nada a coletar")
+        inicio = config.inicio_da_coleta(viagem)
+        if inicio > agora.date():
+            print(f"  [{viagem['id']}] datas ainda não estão à venda; a coleta começa sozinha em {inicio:%d/%m/%Y}")
+        else:
+            print(f"  [{viagem['id']}] nenhuma data futura na janela — nada a coletar")
         return {}
 
     # 1) voos para todas as combinações
@@ -104,7 +109,7 @@ def alertar(viagem: dict, antes: dict | None, depois: dict | None, snaps: list[d
     if not msgs:
         return
     m = depois["melhor"]
-    texto = (f"✈️ {viagem['nome']}\n" + "\n".join(msgs) +
+    texto = (f"{viagem['nome']}\n" + "\n".join(msgs) +
              f"\nIda {m['ida']} · volta {m['volta']} · total {analise._r(total)}"
              f"\nVoo {analise._r(m['voo']['preco'])} · {m['hospedagens'][0]['nome']}")
     try:

@@ -58,7 +58,7 @@ select, button { font: inherit; color: var(--text-primary); background: var(--su
 .selo.comprar { background: var(--good); color: #fff; }
 .selo.acompanhar { background: var(--warning); }
 .selo.esperar { background: var(--serious); }
-.rec ul { margin: 8px 0 0; padding-left: 18px; } .rec li { margin: 3px 0; }
+.rec ul, ul.obs { margin: 8px 0 0; padding-left: 18px; } .rec li, ul.obs li { margin: 4px 0; }
 .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
 .kpi .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
@@ -241,12 +241,22 @@ function cardGrafico(titulo, sub, cfg, linhasTabela) {
 // ------------------------------------------------------------------ render
 const ROTULO = {comprar: ["✓", "Comprar agora"], acompanhar: ["◷", "Acompanhar"], esperar: ["Ⅱ", "Esperar"]};
 const NIVEL = {low: "baixo", typical: "normal", high: "alto"};
+const ACOMOD = {
+  hotel: n => n > 1 ? `${n} quartos de hotel` : "quarto de hotel",
+  pousada: n => n > 1 ? `${n} quartos de pousada` : "pousada",
+  apartamento: n => n > 1 ? `${n} apartamentos` : "apartamento",
+  casa_grupo: () => "1 casa para o grupo",
+};
 
 function render(v) {
   const app = document.getElementById("app");
   const c1 = css("--series-1"), c2 = css("--series-2"), c3 = css("--series-3");
-  const rec = v.recomendacao, serie = v.serie, ult = serie[serie.length - 1];
+  const rec = v.recomendacao, serie = v.serie || [], ult = serie[serie.length - 1];
   const pax = v.passageiros.adultos + (v.passageiros.criancas || 0);
+  const fam = v.familias || 1;
+  const grupoTxt = fam > 1
+    ? `${fam} famílias · ${v.passageiros.adultos} adultos + ${v.passageiros.criancas} crianças`
+    : `${pax} ${pax > 1 ? "pessoas" : "pessoa"}`;
 
   const sel = DADOS.viagens.length > 1 ? el("select", {"aria-label": "Viagem", onchange: e => render(DADOS.viagens[e.target.value])},
     DADOS.viagens.map((x, i) => el("option", {value: i, selected: x.id === v.id ? "" : null, text: x.nome}))) : null;
@@ -258,7 +268,7 @@ function render(v) {
 
   const kids = [el("header", {},
     el("div", {}, el("h1", {text: v.nome}),
-      el("div", {class: "sub", text: `${v.origem.join("/")} → ${v.destino.join("/")} · ${pax} ${pax > 1 ? "pessoas" : "pessoa"} · ida entre ${dataBR(String(v.janela.ida_mais_cedo))} e ${dataBR(String(v.janela.ida_mais_tarde))} · última coleta ${new Date(v.ultima_coleta).toLocaleString("pt-BR")}`})),
+      el("div", {class: "sub", text: `${v.origem.join("/")} → ${v.destino.join("/")} · ${grupoTxt} · ida entre ${dataBR(String(v.janela.ida_mais_cedo))} e ${dataBR(String(v.janela.ida_mais_tarde))}` + (v.ultima_coleta ? ` · última coleta ${new Date(v.ultima_coleta).toLocaleString("pt-BR")}` : "")})),
     el("div", {class: "filtros"}, sel, tema))];
 
   if (v.fonte === "simulado")
@@ -267,6 +277,21 @@ function render(v) {
 
   const grid = el("div", {class: "grid"});
   kids.push(grid);
+  const cardObs = () => v.observacoes && v.observacoes.length ? el("section", {class: "card span-12"},
+    el("h2", {text: "Pontos de atenção"}), el("ul", {class: "obs"}, v.observacoes.map(t => el("li", {text: t})))) : null;
+
+  if (v.sem_dados) {
+    const ini = v.inicio_coleta, futuro = ini > new Date().toISOString().slice(0, 10);
+    grid.append(el("section", {class: "card span-12"},
+      el("h2", {text: futuro ? "Aguardando as datas entrarem à venda" : "Nenhuma coleta ainda"}),
+      el("p", {}, futuro
+        ? ["As companhias aéreas abrem a venda cerca de 330 dias antes do voo. A coleta começa sozinha em ", el("b", {text: dataBR(ini)}), ". Até lá, nenhuma busca de API é gasta."]
+        : "Rode python coletar.py (ou aguarde a próxima execução agendada).")));
+    const o = cardObs(); if (o) grid.append(o);
+    kids.push(el("footer", {text: `Gerado em ${new Date(DADOS.gerado_em).toLocaleString("pt-BR")}.`}));
+    app.replaceChildren(...kids);
+    return;
+  }
 
   // --- recomendação
   if (rec) {
@@ -277,7 +302,7 @@ function render(v) {
       el("div", {class: "rec-top"}, el("span", {class: `selo ${rec.decisao}`}, el("span", {class: "ic", text: ic}), txt),
         el("span", {class: "sub", text: `confiança ${rec.confianca} · ${rec.dias_de_coleta} dias de coleta`})),
       el("div", {}, "Melhor combinação: ", el("b", {text: `ida ${dataBR(m.ida)}, volta ${dataBR(m.volta)}`}), ` (${m.noites} noites) — voo `,
-        el("b", {text: brl(m.voo.preco)}), ` · ${m.voo.companhia} · ${m.voo.escalas ? m.voo.escalas + " escala(s)" : "direto"}`),
+        el("b", {text: brl(m.voo.preco)}), fam > 1 && m.voo.preco_por_familia ? ` (${brl(m.voo.preco_por_familia)} por família)` : "", ` · ${m.voo.companhia} · ${m.voo.escalas ? m.voo.escalas + " escala(s)" : "direto"}` + (m.voo.resumo ? ` · ${m.voo.resumo}` : "")),
       rec.decisao !== "comprar" && rec.preco_alvo_voo ? el("div", {class: "nota"}, "Preço-alvo do voo para comprar: ", el("b", {text: brl(rec.preco_alvo_voo)}), " ou menos.") : null,
       el("ul", {}, rec.motivos.map(t => el("li", {text: t})))));
   }
@@ -291,7 +316,7 @@ function render(v) {
   grid.append(el("section", {class: "card span-5"},
     el("h2", {text: "Preço total da viagem"}), el("div", {class: "sub", text: "voo + hospedagem (com deslocamento) + gastos diários"}),
     el("div", {class: "kpis", style: "margin-top:12px"},
-      kpi("Agora", brl(ult.total), `${brl(ult.total / pax)} por pessoa`),
+      kpi("Agora", brl(ult.total), fam > 1 ? `${brl(ult.total / fam)} por família · ${brl(ult.total / pax)} por pessoa` : `${brl(ult.total / pax)} por pessoa`),
       kpi("Menor já visto", brl(menor), ult.total === menor ? "é o preço de hoje" : `hoje está ${brl(ult.total - menor)} acima`),
       kpi("Últimos 7 dias", (d7 > 0 ? "▲ " : d7 < 0 ? "▼ " : "") + brl(Math.abs(d7)), d7 > 0 ? "subiu" : d7 < 0 ? "caiu" : "estável", d7 > 0 ? "delta-up" : d7 < 0 ? "delta-down" : ""),
       v.orcamento_alvo ? kpi("Orçamento-alvo", brl(v.orcamento_alvo), ult.total <= v.orcamento_alvo ? `✓ ${brl(v.orcamento_alvo - ult.total)} abaixo` : `✗ ${brl(ult.total - v.orcamento_alvo)} acima`, ult.total <= v.orcamento_alvo ? "delta-down" : "delta-up")
@@ -342,15 +367,16 @@ function render(v) {
       el("div", {style: "margin-top:10px"}, tabela([
         {t: "#", n: 1, f: (_, i) => i + 1},
         {t: "Hospedagem", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
-        {t: "Tipo", f: h => h.tipo}, {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") : "—"},
-        {t: "Diária", n: 1, f: h => brl(h.diaria)}, {t: "Estadia", n: 1, f: h => brl(h.preco_total)},
+        {t: "Acomodação", f: h => ACOMOD[h.tipo] ? ACOMOD[h.tipo](h.unidades || 1) : h.tipo}, {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") : "—"},
+        {t: fam > 1 ? "Diária (grupo)" : "Diária", n: 1, f: h => brl(h.diaria)}, {t: "Estadia", n: 1, f: h => brl(h.preco_total)},
         {t: "Distância média", n: 1, f: h => h.dist_km.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " km"},
         {t: "Deslocamento", n: 1, f: h => brl(h.custo_deslocamento)},
         {t: "Custo efetivo", n: 1, f: h => el("b", {text: brl(h.custo_efetivo)})},
         {t: "", f: h => h.mais_barata_no_papel ? el("span", {class: "tag", text: "diária mais barata"}) : ""}],
         v.hospedagens, (_, i) => i === 0)),
-      el("div", {class: "nota", text: "Dica: reserve com cancelamento grátis assim que achar um bom preço e continue monitorando; se cair, você cancela e reserva de novo."})));
+      el("div", {class: "nota", text: (fam > 1 ? "Hotel e apartamento são cotados para uma família e multiplicados; a casa é cotada para o grupo inteiro. " : "") + "Dica: reserve com cancelamento grátis assim que achar um bom preço e continue monitorando; se cair, você cancela e reserva de novo."})));
   }
+  { const o = cardObs(); if (o) grid.append(o); }
 
   kids.push(el("footer", {text: `Gerado em ${new Date(DADOS.gerado_em).toLocaleString("pt-BR")}. A recomendação é uma estimativa baseada em histórico de preços, não uma garantia.`}));
   app.replaceChildren(...kids);

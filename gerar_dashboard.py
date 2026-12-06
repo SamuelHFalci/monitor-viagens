@@ -15,8 +15,19 @@ from monitor import analise, config
 
 def montar_viagem(viagem: dict) -> dict | None:
     snaps = ler_snapshots(viagem["id"])
+    base = {
+        "id": viagem["id"], "nome": viagem["nome"],
+        "origem": viagem["origem"], "destino": viagem["destino"],
+        "passageiros": viagem["passageiros"],
+        "familias": viagem["familias"], "por_familia": viagem["por_familia"],
+        "janela": viagem["datas"],
+        "orcamento_alvo": viagem.get("orcamento_alvo"),
+        "observacoes": viagem.get("observacoes", []),
+        "inicio_coleta": config.inicio_da_coleta(viagem).isoformat(),
+        "pontos_de_interesse": viagem.get("pontos_de_interesse", []),
+    }
     if not snaps:
-        return None
+        return {**base, "sem_dados": True}
     rec = analise.recomendar(viagem, snaps)
     ultimo = snaps[-1]
     melhor = rec["melhor"] if rec else None
@@ -57,12 +68,7 @@ def montar_viagem(viagem: dict) -> dict | None:
         rec["melhor"] = m
 
     return {
-        "id": viagem["id"],
-        "nome": viagem["nome"],
-        "origem": viagem["origem"], "destino": viagem["destino"],
-        "passageiros": viagem["passageiros"],
-        "janela": viagem["datas"],
-        "orcamento_alvo": viagem.get("orcamento_alvo"),
+        **base,
         "fonte": ultimo["fonte"],
         "ultima_coleta": ultimo["coletado_em"],
         "serie": analise.serie_diaria(snaps),
@@ -70,13 +76,12 @@ def montar_viagem(viagem: dict) -> dict | None:
         "recomendacao": rec,
         "combinacoes": combos,
         "hospedagens": hosp,
-        "pontos_de_interesse": viagem.get("pontos_de_interesse", []),
     }
 
 
 def main():
     cfg = config.carregar()
-    viagens = [v for v in (montar_viagem(v) for v in cfg["viagens"] if v.get("ativo", True)) if v]
+    viagens = [montar_viagem(v) for v in cfg["viagens"] if v.get("ativo", True)]
     payload = {"gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                "moeda": cfg["moeda"], "viagens": viagens}
     js = json.dumps(payload, ensure_ascii=False, default=str).replace("</", "<\\/")
