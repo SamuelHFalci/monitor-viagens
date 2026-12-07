@@ -24,12 +24,12 @@ from monitor import analise, avisos, config, provedores
 DADOS = Path("dados")
 
 
-def arquivo(viagem_id: str) -> Path:
-    return DADOS / f"{viagem_id}.jsonl"
+def arquivo(viagem_id: str, estimativa: bool = False) -> Path:
+    return DADOS / f"{viagem_id}{'-estimativa' if estimativa else ''}.jsonl"
 
 
-def ler_snapshots(viagem_id: str) -> list[dict]:
-    f = arquivo(viagem_id)
+def ler_snapshots(viagem_id: str, estimativa: bool = False) -> list[dict]:
+    f = arquivo(viagem_id, estimativa)
     if not f.exists():
         return []
     return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -112,9 +112,55 @@ def coletar_viagem(viagem: dict, cfg: dict, prov, agora: dt.datetime, anteriores
     }
 
 
+def coletar_estimativa(viagem: dict, cfg: dict, prov, agora: dt.datetime) -> dict:
+    """Enquanto as datas reais não estão à venda: estima a viagem com os preços de
+    hoje para as mesmas semanas do ano anterior (que já estão à venda).
+
+    - Voo: o meio da faixa de preço típica do Google para a rota nessas datas
+      (o preço do dia, a poucos meses da data, costuma estar inflado).
+    - Hospedagem: os preços de hoje dos resorts para a semana de referência.
+    Gasta 1 busca de voo + 1 de hotel por composição de família.
+    """
+    ref = config.referencia_estimativa(viagem, agora.date())
+    if not ref:
+        return {}
+    combo = {"ida": ref["ida"], "volta": ref["volta"], "noites": ref["noites"]}
+    try:
+        voo = prov.buscar_voo(viagem, combo, cfg, agora)
+    except Exception as e:
+        print(f"  ! estimativa voo: {e}", file=sys.stderr)
+        voo = None
+    if voo:
+        voo.pop("historico_google", None)
+        voo["preco_hoje_referencia"] = voo["preco"]
+        if voo.get("faixa_tipica"):
+            voo["preco"] = round(sum(voo["faixa_tipica"]) / 2, 0)
+            voo["estimado_por"] = "meio da faixa típica do Google"
+        else:
+            voo["estimado_por"] = "preço de hoje para as datas de referência"
+        voo["preco"] += float(viagem["voo"].get("custo_bagagem_estimado", 0) or 0)
+    try:
+        brutas = prov.buscar_hospedagens(viagem, combo, cfg, agora)
+    except Exception as e:
+        print(f"  ! estimativa hospedagem: {e}", file=sys.stderr)
+        brutas = {"opcoes": [], "sem_preco": []}
+    if isinstance(brutas, list):
+        brutas = {"opcoes": brutas, "sem_preco": []}
+    c = {"ida": ref["ida_alvo"], "volta": ref["volta_alvo"], "noites": ref["noites"],
+         "referencia": {"ida": ref["ida"], "volta": ref["volta"]},
+         "voo": voo,
+         "hospedagens": analise.ranquear_hospedagens(brutas["opcoes"], viagem, ref["noites"]),
+         "sem_preco": brutas["sem_preco"],
+         "extras": float(viagem.get("custos_extras_diarios", 0)) * ref["noites"]}
+    c["total"] = (round(voo["preco"] + c["hospedagens"][0]["custo_efetivo"] + c["extras"], 0)
+                  if voo and c["hospedagens"] else None)
+    return {"viagem": viagem["id"], "coletado_em": agora.isoformat(timespec="seconds"),
+            "fonte": prov.nome, "estimativa": True, "combinacoes": [c]}
+
+
 def gravar(snap: dict):
     DADOS.mkdir(exist_ok=True)
-    with open(arquivo(snap["viagem"]), "a", encoding="utf-8") as f:
+    with open(arquivo(snap["viagem"], snap.get("estimativa", False)), "a", encoding="utf-8") as f:
         f.write(json.dumps(snap, ensure_ascii=False) + "\n")
 
 
@@ -195,6 +241,7 @@ def main():
                     help="(só com --simulado) gera N dias de histórico retroativo")
     ap.add_argument("--limpar", action="store_true", help="apaga os dados antes de coletar")
     ap.add_argument("--testar-aviso", action="store_true", help="só manda uma notificação de teste")
+    ap.add_argument("--estimar-agora", action="store_true", help="faz a estimativa mesmo se a última for recente")
     args = ap.parse_args()
 
     if args.testar_aviso:
@@ -222,11 +269,28 @@ def main():
         print(f"→ {viagem['nome']}")
         anteriores = ler_snapshots(viagem["id"])
         rec_antes = analise.recomendar(viagem, anteriores)
+        coletou_real = False
         for t in momentos:
             snap = coletar_viagem(viagem, cfg, prov, t, anteriores)
             if snap:
                 gravar(snap)
                 anteriores.append(snap)
+                coletou_real = True
+
+        # datas ainda fora de venda: faz a estimativa (no máximo 1x a cada N dias)
+        if not coletou_real and not args.simulado:
+            est = ler_snapshots(viagem["id"], estimativa=True)
+            freq = float(viagem["datas"].get("estimativa_frequencia_dias", 7))
+            ultima = dt.datetime.fromisoformat(est[-1]["coletado_em"]) if est else None
+            if args.estimar_agora or not ultima or (agora - ultima).total_seconds() >= (freq - 0.1) * 86400:
+                snap = coletar_estimativa(viagem, cfg, prov, agora)
+                if snap:
+                    gravar(snap)
+                    c = snap["combinacoes"][0]
+                    print(f"  estimativa (preços de {c['referencia']['ida']}): total "
+                          + (analise._r(c["total"]) if c["total"] else "sem preço suficiente"))
+            else:
+                print(f"  estimativa recente ({ultima:%d/%m}); próxima em até {freq:.0f} dias")
         snaps = ler_snapshots(viagem["id"])
         rec = analise.recomendar(viagem, snaps)
         if rec:

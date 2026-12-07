@@ -244,14 +244,17 @@ class SerpApi:
                 if not aceitavel(p, rotulo) or not p.get("gps_coordinates"):
                     continue
                 chave = p.get("property_token") or p.get("name")
-                total, completo = 0.0, True
+                # preço por família; se o Google não mostrar para alguma, usa a média das outras
+                fam_total, fam_com_preco, soma = 0, 0, 0.0
                 for qtd, lista in por_comp.values():
+                    fam_total += qtd
                     igual = next((x for x in lista if (x.get("property_token") or x.get("name")) == chave), None)
                     v = preco(igual) if igual else None
-                    if v is None:
-                        completo = False
-                        break
-                    total += v * qtd
+                    if v is not None:
+                        fam_com_preco += qtd
+                        soma += v * qtd
+                completo = fam_com_preco > 0
+                total = soma + (soma / fam_com_preco) * (fam_total - fam_com_preco) if completo else 0.0
                 classe_ai = _classificar_ai(p) if ai else None
                 base = {
                     "nome": p.get("name"),
@@ -269,7 +272,8 @@ class SerpApi:
                     "preco_ai_confirmado": (classe_ai == "garantido") if ai else None,
                 }
                 if completo:
-                    opcoes.append({**base, "preco_total": round(total, 0), "diaria": round(total / noites, 0)})
+                    opcoes.append({**base, "preco_total": round(total, 0), "diaria": round(total / noites, 0),
+                                   "familias_com_preco": fam_com_preco, "familias_total": fam_total})
                 elif rotulo == "hotel":
                     sem_preco.append(base)
 

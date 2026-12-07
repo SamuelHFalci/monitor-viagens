@@ -80,9 +80,14 @@ def montar_viagem(viagem: dict, cotacoes: list[dict], snaps: list[dict] | None =
     if not snaps:
         out = {**base, "sem_dados": True}
         if not previa:
-            sim = previa_simulada(viagem)
-            if sim:
-                out["previa"] = montar_viagem(viagem, [], sim)
+            est = ler_snapshots(viagem["id"], estimativa=True)
+            est = [x for x in est if any(c.get("total") for c in x["combinacoes"])]
+            if est:
+                out["estimativa"] = montar_viagem(viagem, cotacoes, est)
+            else:
+                sim = previa_simulada(viagem)
+                if sim:
+                    out["previa"] = montar_viagem(viagem, [], sim)
         return out
     rec = analise.recomendar(viagem, snaps)
     ultimo = snaps[-1]
@@ -138,6 +143,9 @@ def montar_viagem(viagem: dict, cotacoes: list[dict], snaps: list[dict] | None =
         "combinacoes": combos,
         "hospedagens": hosp,
         "sem_preco": (melhor or {}).get("sem_preco", []),
+        "referencia": (melhor or {}).get("referencia"),
+        "voo_estimado_por": ((melhor or {}).get("voo") or {}).get("estimado_por"),
+        "voo_preco_hoje_referencia": ((melhor or {}).get("voo") or {}).get("preco_hoje_referencia"),
         "hospedagem_cotada_em": (melhor or {}).get("hospedagem_reaproveitada") or ultimo["coletado_em"],
     }
 

@@ -110,3 +110,45 @@ def inicio_da_coleta(viagem: dict) -> dt.date:
     n = max(noites) if isinstance(noites, list) else int(noites)
     horizonte = int(d.get("horizonte_dias", HORIZONTE_PADRAO))
     return _data(d["ida_mais_cedo"]) + dt.timedelta(days=n - horizonte)
+
+
+# ------------------------------------------------------------- estimativa
+def pascoa(ano: int) -> dt.date:
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = (h + l - 7 * m + 114) % 31 + 1
+    return dt.date(ano, mes, dia)
+
+
+def carnaval(ano: int) -> dt.date:
+    """Terça-feira de Carnaval."""
+    return pascoa(ano) - dt.timedelta(days=47)
+
+
+def referencia_estimativa(viagem: dict, hoje: dt.date | None = None) -> dict | None:
+    """Datas de um ano antes (mesmo dia da semana), já à venda, para estimar a viagem.
+
+    Usa o meio da janela de ida e foge da semana de Carnaval do ano de referência,
+    que distorceria os preços. Retorna None se a referência já passou.
+    """
+    hoje = hoje or dt.date.today()
+    d = viagem["datas"]
+    inicio, fim = _data(d["ida_mais_cedo"]), _data(d["ida_mais_tarde"])
+    noites = d.get("noites", [7])
+    n = int(noites[0] if isinstance(noites, list) else noites)
+    alvo = inicio + (fim - inicio) / 2
+    ref = alvo - dt.timedelta(days=364)
+    folia = carnaval(ref.year)
+    if abs((ref - folia).days) <= 5 or abs((ref + dt.timedelta(days=n) - folia).days) <= 5:
+        ref = folia + dt.timedelta(days=6)   # começa depois da Quarta de Cinzas + folga
+    if ref <= hoje + dt.timedelta(days=1):
+        return None
+    return {"ida": ref.isoformat(), "volta": (ref + dt.timedelta(days=n)).isoformat(), "noites": n,
+            "ida_alvo": alvo.isoformat(), "volta_alvo": (alvo + dt.timedelta(days=n)).isoformat()}

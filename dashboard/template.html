@@ -96,6 +96,7 @@ td.wrap { white-space: normal; min-width: 180px; }
 a { color: var(--series-1); }
 .nota { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 .oculto { display: none; }
+.banner.est { border-color: var(--series-1); }
 .espera-top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start; justify-content: space-between; }
 .espera-top > div:first-child { flex: 1 1 320px; }
 .espera p { margin: 6px 0 0; max-width: 60ch; }
@@ -260,7 +261,7 @@ function cardGrafico(titulo, sub, cfg, linhasTabela) {
 }
 
 // --------------------------------------------------------- contagem regressiva
-function cardEspera(e) {
+function cardEspera(e, estimando) {
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const d = iso => { const [y, m, dd] = String(iso).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, dd); };
   const dias = a => Math.max(0, Math.round((d(a) - hoje) / 864e5));
@@ -272,7 +273,9 @@ function cardEspera(e) {
   return el("section", {class: "card span-12 espera"},
     el("div", {class: "espera-top"},
       el("div", {}, el("h2", {text: nCol > 0 ? "Aguardando as passagens entrarem à venda" : "A coleta começa na próxima execução"}),
-        el("p", {class: "sub", text: "As companhias aéreas abrem a venda cerca de 330 dias antes do voo. Até lá o monitor não gasta nenhuma busca, e você recebe um aviso no celular quando a coleta começar."})),
+        el("p", {class: "sub", text: "As companhias aéreas abrem a venda cerca de 330 dias antes do voo. " + (estimando
+          ? "Até lá o monitor faz uma estimativa por semana com os preços da mesma época de 2027, e você recebe um aviso no celular quando a coleta de 2028 começar."
+          : "Até lá o monitor não gasta nenhuma busca, e você recebe um aviso no celular quando a coleta começar.")})),
       el("div", {class: "contadores"},
         el("div", {class: "cont"}, el("div", {class: "num", text: nCol.toLocaleString("pt-BR")}), el("div", {class: "sub", text: nCol === 1 ? "dia para a coleta começar" : "dias para a coleta começar"})),
         el("div", {class: "cont"}, el("div", {class: "num", text: nVia.toLocaleString("pt-BR")}), el("div", {class: "sub", text: "dias para a primeira data de ida"})))),
@@ -294,6 +297,7 @@ const ACOMOD = {
 };
 
 function render(v) {
+  if (v.sem_dados && v.estimativa) return render({...v.estimativa, espera: v, modoEstimativa: true, cotacoes: v.cotacoes});
   if (v.sem_dados && v.previa) return render({...v.previa, espera: v, ultima_coleta: null, cotacoes: v.cotacoes});
   const app = document.getElementById("app");
   const c1 = css("--series-1"), c2 = css("--series-2"), c3 = css("--series-3");
@@ -319,7 +323,10 @@ function render(v) {
     fam > 1 && v.lista_familias ? el("div", {class: "sub", style: "margin:-8px 0 16px", text: v.lista_familias.map(f =>
       `${f.nome}: ${f.adultos} adultos` + (f.idades_criancas.length ? ` + crianças de ${f.idades_criancas.join(" e ")} anos` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
 
-  if (v.espera)
+  if (v.modoEstimativa)
+    kids.push(el("div", {class: "banner est"}, el("b", {text: "Estimativa. "}),
+      `Os preços de fevereiro/2028 ainda não existem. Os valores abaixo são reais, mas de hoje para a mesma época de 2027 (${dataBR(v.referencia.ida)} a ${dataBR(v.referencia.volta)}), aplicados às datas de 2028. Servem para ter uma ideia do custo; a coleta de 2028 começa sozinha em ${dataBR(v.espera.inicio_coleta)}.`));
+  else if (v.espera)
     kids.push(el("div", {class: "banner"}, el("b", {text: "Prévia com dados simulados. "}),
       "Ainda não há preços reais: abaixo da contagem você vê como o dashboard vai ficar. Os números são fictícios e serão trocados pelos reais quando a coleta começar."));
   else if (v.fonte === "simulado")
@@ -328,7 +335,7 @@ function render(v) {
 
   const grid = el("div", {class: "grid"});
   kids.push(grid);
-  if (v.espera) grid.append(cardEspera(v.espera));
+  if (v.espera) grid.append(cardEspera(v.espera, v.modoEstimativa));
   const cardObs = () => v.observacoes && v.observacoes.length ? el("section", {class: "card span-12"},
     el("h2", {text: "Pontos de atenção"}), el("ul", {class: "obs"}, v.observacoes.map(t => el("li", {text: t})))) : null;
 
@@ -357,8 +364,22 @@ function render(v) {
     return;
   }
 
+  // --- estimativa (no lugar da recomendação, enquanto não há preços de 2028)
+  if (v.modoEstimativa) {
+    const m = rec.melhor;
+    grid.append(el("section", {class: "card span-7 rec"},
+      el("h2", {text: "Como esta estimativa é feita"}),
+      el("ul", {},
+        el("li", {}, "Voo: ", el("b", {text: brl(m.voo.preco)}), ` para o grupo (${brl(m.voo.preco / fam)} por família), ${v.voo_estimado_por}. ` +
+          (v.voo_preco_hoje_referencia && v.voo_preco_hoje_referencia !== m.voo.preco ? `Hoje, comprando para ${dataBR(v.referencia.ida)}, o mesmo voo sai ${brl(v.voo_preco_hoje_referencia)}: perto da data o preço sobe.` : "Como faltam só 2 meses para essas datas, o valor pode estar acima do que se paga comprando com antecedência."),
+          ` Rota: ${m.voo.companhia} · ${m.voo.resumo || ""}.`),
+        el("li", {}, "Resorts: preços de hoje para a semana de referência, para as 3 famílias com as idades informadas. Reservando com antecedência costuma sair igual ou menos."),
+        el("li", {}, `Gastos no destino: ${brl(m.extras)} (${brl(m.extras / m.noites)} por dia).`),
+        el("li", {}, "A estimativa é atualizada uma vez por semana e não diz quando comprar: isso só faz sentido com os preços de 2028.")),
+      el("div", {class: "nota", text: "A semana de referência foge do Carnaval de 2027, que distorceria os preços."})));
+  }
   // --- recomendação
-  if (rec) {
+  if (rec && !v.modoEstimativa) {
     const [ic, txt] = ROTULO[rec.decisao];
     const m = rec.melhor;
     grid.append(el("section", {class: "card span-7 rec"},
@@ -380,7 +401,7 @@ function render(v) {
   grid.append(el("section", {class: "card span-5"},
     el("h2", {text: "Preço total da viagem"}), el("div", {class: "sub", text: "voo + hospedagem (com deslocamento) + gastos diários"}),
     el("div", {class: "kpis", style: "margin-top:12px"},
-      kpi("Agora", brl(ult.total), fam > 1 ? `${brl(ult.total / fam)} por família · ${brl(ult.total / pax)} por pessoa` : `${brl(ult.total / pax)} por pessoa`),
+      kpi(v.modoEstimativa ? "Estimativa atual" : "Agora", brl(ult.total), fam > 1 ? `${brl(ult.total / fam)} por família · ${brl(ult.total / pax)} por pessoa` : `${brl(ult.total / pax)} por pessoa`),
       kpi("Menor já visto", brl(menor), ult.total === menor ? "é o preço de hoje" : `hoje está ${brl(ult.total - menor)} acima`),
       kpi("Últimos 7 dias", (d7 > 0 ? "▲ " : d7 < 0 ? "▼ " : "") + brl(Math.abs(d7)), d7 > 0 ? "subiu" : d7 < 0 ? "caiu" : "estável", d7 > 0 ? "delta-up" : d7 < 0 ? "delta-down" : ""),
       v.orcamento_alvo ? kpi("Orçamento-alvo", brl(v.orcamento_alvo), ult.total <= v.orcamento_alvo ? `✓ ${brl(v.orcamento_alvo - ult.total)} abaixo` : `✗ ${brl(ult.total - v.orcamento_alvo)} acima`, ult.total <= v.orcamento_alvo ? "delta-down" : "delta-up")
@@ -388,8 +409,8 @@ function render(v) {
 
   // --- gráfico 1: total ao longo do tempo
   const datas1 = serie.map(l => l.dia);
-  grid.append(cardGrafico("Evolução do preço total",
-    "Melhor combinação de datas em cada dia de coleta. Passe o mouse para ver os valores.",
+  grid.append(cardGrafico(v.modoEstimativa ? "Evolução da estimativa" : "Evolução do preço total",
+    v.modoEstimativa ? "Uma estimativa por semana. Passe o mouse para ver os valores." : "Melhor combinação de datas em cada dia de coleta. Passe o mouse para ver os valores.",
     {titulo: "Evolução do preço total", datas: datas1, series: [
       {nome: "Total", cor: c1, valores: serie.map(l => l.total)},
       {nome: "Voo", cor: c2, valores: serie.map(l => l.voo)},
@@ -399,7 +420,7 @@ function render(v) {
       [...serie].reverse())));
 
   // --- gráfico 2: voo vs faixa típica
-  if (rec && (v.voo_google.length || v.voo_nosso.length)) {
+  if (rec && !v.modoEstimativa && (v.voo_google.length || v.voo_nosso.length)) {
     const mapa = new Map();
     v.voo_google.forEach(([d, p]) => mapa.set(d, {g: p}));
     v.voo_nosso.forEach(([d, p]) => mapa.set(d, {...(mapa.get(d) || {}), n: p}));
@@ -414,7 +435,7 @@ function render(v) {
   }
 
   // --- combinações de datas
-  grid.append(el("section", {class: "card span-12"},
+  if (!v.modoEstimativa) grid.append(el("section", {class: "card span-12"},
     el("h2", {text: "Melhor itinerário: combinações de datas"}),
     el("div", {class: "sub", text: "Coleta mais recente. A hospedagem é buscada só nas combinações com voo mais barato, para economizar buscas."}),
     el("div", {style: "margin-top:10px"}, tabela([
@@ -441,7 +462,8 @@ function render(v) {
           (h.preferencias_atendidas || []).map(p => el("span", {class: "tag low", text: p})), " ",
           h.mais_barata_no_papel ? el("span", {class: "tag", text: "mais barato"}) : null, " ",
           h.all_inclusive === "garantido" ? el("span", {class: "tag low", text: "all inclusive"}) : null, " ",
-          h.preco_ai_confirmado === false ? el("span", {class: "tag high", text: "AI opcional: confirmar preço"}) : null)}],
+          h.preco_ai_confirmado === false ? el("span", {class: "tag high", text: "AI opcional: confirmar preço"}) : null, " ",
+          h.familias_com_preco && h.familias_com_preco < h.familias_total ? el("span", {class: "tag", title: "O Google não mostrou preço para todas as famílias; as que faltam foram estimadas pela média", text: `preço de ${h.familias_com_preco} de ${h.familias_total} famílias`}) : null)}],
         v.hospedagens, (_, i) => i === 0)),
       el("div", {class: "nota", text: (fam > 1 ? "Quartos cotados para uma família (2 adultos + 2 crianças com as idades informadas) e multiplicados. " : "") + (ai ? "\"AI opcional\": o hotel oferece all inclusive como opcional e o preço do Google costuma ser só do quarto; confira antes de comparar. " : "") + "Reserve com cancelamento grátis e continue monitorando; se o preço cair, cancele e reserve de novo."})));
   }

@@ -78,9 +78,14 @@ grupo:
 - **`duracao_max_horas`:** descarta voos muito longos.
 - **`observacoes`:** lembretes que aparecem no dashboard.
 
-## Datas que ainda não estão à venda
+## Datas que ainda não estão à venda: estimativa
 
-As companhias aéreas abrem a venda cerca de 330 dias antes do voo. Antes disso, o coletor não faz buscas (não gasta API) e o dashboard mostra a data em que a coleta vai começar. O valor pode ser ajustado em `datas.horizonte_dias`.
+As companhias aéreas abrem a venda cerca de 330 dias antes do voo, e os hotéis também só mostram preço perto disso. Antes, o monitor não consegue o preço real, mas faz uma **estimativa semanal**: busca a mesma época do ano anterior (mesmo dia da semana, fugindo do Carnaval), que já está à venda, e aplica às datas da viagem.
+
+- Voo: meio da faixa de preço típica do Google para a rota; se o Google não informar a faixa, o preço do dia.
+- Resorts: preços do dia para a semana de referência. Se o Google não tiver o preço de alguma família, ela é estimada pela média das outras (o dashboard marca isso).
+- Gasta ~4 buscas por semana e fica em `dados/<viagem>-estimativa.jsonl`, separada dos dados reais.
+- A estimativa não diz quando comprar. Quando as datas reais entram à venda (`datas.horizonte_dias`, padrão 330), a coleta real começa sozinha e o dashboard passa a usá-la.
 
 ## Quantas buscas de API isso gasta?
 
