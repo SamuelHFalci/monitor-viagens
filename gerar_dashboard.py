@@ -45,8 +45,23 @@ def comparar_cotacoes(viagem: dict, snaps: list[dict], cotacoes: list[dict]) -> 
     return out
 
 
-def montar_viagem(viagem: dict, cotacoes: list[dict]) -> dict | None:
-    snaps = ler_snapshots(viagem["id"])
+def previa_simulada(viagem: dict, dias: int = 45) -> list[dict]:
+    """Histórico fictício, só em memória, para mostrar como o dashboard vai ficar."""
+    from coletar import coletar_viagem
+    from monitor.provedores.simulado import Simulado
+    prov, snaps = Simulado(), []
+    agora = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    for k in range(dias, -1, -1):
+        snap = coletar_viagem(viagem, {"moeda": "BRL"}, prov, agora - dt.timedelta(days=k), snaps)
+        if snap:
+            snaps.append(snap)
+    return snaps
+
+
+def montar_viagem(viagem: dict, cotacoes: list[dict], snaps: list[dict] | None = None) -> dict | None:
+    previa = snaps is not None
+    if snaps is None:
+        snaps = ler_snapshots(viagem["id"])
     base = {
         "id": viagem["id"], "nome": viagem["nome"],
         "origem": viagem["origem"], "destino": viagem["destino"],
@@ -63,7 +78,12 @@ def montar_viagem(viagem: dict, cotacoes: list[dict]) -> dict | None:
     base["regime"] = viagem["hospedagem"].get("regime")
     base["preferencias"] = viagem["hospedagem"].get("preferencias") or []
     if not snaps:
-        return {**base, "sem_dados": True}
+        out = {**base, "sem_dados": True}
+        if not previa:
+            sim = previa_simulada(viagem)
+            if sim:
+                out["previa"] = montar_viagem(viagem, [], sim)
+        return out
     rec = analise.recomendar(viagem, snaps)
     ultimo = snaps[-1]
     melhor = rec["melhor"] if rec else None

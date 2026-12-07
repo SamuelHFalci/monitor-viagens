@@ -96,6 +96,25 @@ td.wrap { white-space: normal; min-width: 180px; }
 a { color: var(--series-1); }
 .nota { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 .oculto { display: none; }
+.espera-top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start; justify-content: space-between; }
+.espera-top > div:first-child { flex: 1 1 320px; }
+.espera p { margin: 6px 0 0; max-width: 60ch; }
+.contadores { display: flex; gap: 12px; flex-wrap: wrap; }
+.cont { border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; flex: 1 1 130px; min-width: 0; }
+.contadores { flex: 1 1 300px; max-width: 420px; }
+.cont .num { font-size: clamp(30px, 6vw, 40px); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--series-1); }
+.linha-tempo { position: relative; height: 104px; margin: 18px 8px 0; }
+.trilho { position: absolute; left: 0; right: 0; top: 46px; height: 4px; border-radius: 4px; background: var(--grid); }
+.trilho .feito { height: 100%; border-radius: 4px; background: var(--series-1); }
+.marco { position: absolute; top: 40px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+/* o marco do meio leva os rótulos acima do trilho, para não colidir com as pontas */
+.marco.meio { top: 0; }
+.marco.meio .rot { order: 0; margin: 0; line-height: 18px; }
+.marco.meio .dt { order: 1; line-height: 16px; margin-bottom: 6px; }
+.marco.meio .ponto { order: 2; }
+.marco.ini { transform: none; align-items: flex-start; } .marco.fim { transform: translateX(-100%); align-items: flex-end; }
+.marco .ponto { width: 16px; height: 16px; border-radius: 50%; background: var(--surface-1); border: 3px solid var(--series-1); }
+.marco .rot { font-size: 13px; font-weight: 600; margin-top: 6px; } .marco .dt { font-size: 12px; color: var(--text-secondary); }
 footer { margin-top: 24px; font-size: 12px; color: var(--text-secondary); }
 </style>
 </head>
@@ -240,6 +259,30 @@ function cardGrafico(titulo, sub, cfg, linhasTabela) {
     graf, tab);
 }
 
+// --------------------------------------------------------- contagem regressiva
+function cardEspera(e) {
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const d = iso => { const [y, m, dd] = String(iso).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, dd); };
+  const dias = a => Math.max(0, Math.round((d(a) - hoje) / 864e5));
+  const ini = e.inicio_coleta, ida = String(e.janela.ida_mais_cedo);
+  const total = (d(ida) - hoje) || 1, pos = a => Math.min(100, Math.max(0, (d(a) - hoje) / total * 100));
+  const marco = (pct, rot, data, cls) => el("div", {class: `marco ${cls || ""}`, style: `left:${pct}%`},
+    el("span", {class: "ponto"}), el("span", {class: "rot", text: rot}), el("span", {class: "dt", text: data}));
+  const nCol = dias(ini), nVia = dias(ida);
+  return el("section", {class: "card span-12 espera"},
+    el("div", {class: "espera-top"},
+      el("div", {}, el("h2", {text: nCol > 0 ? "Aguardando as passagens entrarem à venda" : "A coleta começa na próxima execução"}),
+        el("p", {class: "sub", text: "As companhias aéreas abrem a venda cerca de 330 dias antes do voo. Até lá o monitor não gasta nenhuma busca, e você recebe um aviso no celular quando a coleta começar."})),
+      el("div", {class: "contadores"},
+        el("div", {class: "cont"}, el("div", {class: "num", text: nCol.toLocaleString("pt-BR")}), el("div", {class: "sub", text: nCol === 1 ? "dia para a coleta começar" : "dias para a coleta começar"})),
+        el("div", {class: "cont"}, el("div", {class: "num", text: nVia.toLocaleString("pt-BR")}), el("div", {class: "sub", text: "dias para a primeira data de ida"})))),
+    el("div", {class: "linha-tempo", role: "img", "aria-label": `Hoje, início da coleta em ${dataBR(ini)}, ida a partir de ${dataBR(ida)}`},
+      el("div", {class: "trilho"}, el("div", {class: "feito", style: `width:${pos(ini)}%`})),
+      marco(0, "Hoje", dataBR(hoje.toISOString()), "ini"),
+      marco(pos(ini), "Coleta começa", dataBR(ini), "meio"),
+      marco(100, "Viagem", `a partir de ${dataCurta(ida)}`, "fim")));
+}
+
 // ------------------------------------------------------------------ render
 const ROTULO = {comprar: ["✓", "Comprar agora"], acompanhar: ["◷", "Acompanhar"], esperar: ["Ⅱ", "Esperar"]};
 const NIVEL = {low: "baixo", typical: "normal", high: "alto"};
@@ -251,6 +294,7 @@ const ACOMOD = {
 };
 
 function render(v) {
+  if (v.sem_dados && v.previa) return render({...v.previa, espera: v, ultima_coleta: null, cotacoes: v.cotacoes});
   const app = document.getElementById("app");
   const c1 = css("--series-1"), c2 = css("--series-2"), c3 = css("--series-3");
   const rec = v.recomendacao, serie = v.serie || [], ult = serie[serie.length - 1];
@@ -275,12 +319,16 @@ function render(v) {
     fam > 1 && v.lista_familias ? el("div", {class: "sub", style: "margin:-8px 0 16px", text: v.lista_familias.map(f =>
       `${f.nome}: ${f.adultos} adultos` + (f.idades_criancas.length ? ` + crianças de ${f.idades_criancas.join(" e ")} anos` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
 
-  if (v.fonte === "simulado")
+  if (v.espera)
+    kids.push(el("div", {class: "banner"}, el("b", {text: "Prévia com dados simulados. "}),
+      "Ainda não há preços reais: abaixo da contagem você vê como o dashboard vai ficar. Os números são fictícios e serão trocados pelos reais quando a coleta começar."));
+  else if (v.fonte === "simulado")
     kids.push(el("div", {class: "banner"}, el("b", {text: "Dados simulados. "}),
       "Os preços desta página são fictícios, gerados para demonstrar o sistema. Configure a chave da API para começar a coletar preços reais."));
 
   const grid = el("div", {class: "grid"});
   kids.push(grid);
+  if (v.espera) grid.append(cardEspera(v.espera));
   const cardObs = () => v.observacoes && v.observacoes.length ? el("section", {class: "card span-12"},
     el("h2", {text: "Pontos de atenção"}), el("ul", {class: "obs"}, v.observacoes.map(t => el("li", {text: t})))) : null;
 

@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-06T23:21:43+00:00",
+ "gerado_em": "2026-12-07T00:04:58+00:00",
  "moeda": "BRL",
  "viagens": [
   {
@@ -123,7 +123,1428 @@
     "kids club",
     "piscina infantil"
    ],
-   "sem_dados": true
+   "sem_dados": true,
+   "previa": {
+    "id": "aruba-2028",
+    "nome": "Aruba — fevereiro/2028 (3 famílias)",
+    "origem": [
+     "CNF"
+    ],
+    "destino": [
+     "AUA"
+    ],
+    "passageiros": {
+     "adultos": 6,
+     "criancas": 6,
+     "idades_criancas": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "familias": 3,
+    "por_familia": {
+     "nome": "Família 1",
+     "adultos": 2,
+     "idades_criancas": [
+      2,
+      3
+     ],
+     "criancas": 2
+    },
+    "lista_familias": [
+     {
+      "nome": "Família 1",
+      "adultos": 2,
+      "idades_criancas": [
+       2,
+       3
+      ],
+      "criancas": 2
+     },
+     {
+      "nome": "Família 2",
+      "adultos": 2,
+      "idades_criancas": [
+       4,
+       5
+      ],
+      "criancas": 2
+     },
+     {
+      "nome": "Família 3",
+      "adultos": 2,
+      "idades_criancas": [
+       6,
+       7
+      ],
+      "criancas": 2
+     }
+    ],
+    "janela": {
+     "ida_mais_cedo": "2028-02-05",
+     "ida_mais_tarde": "2028-02-26",
+     "passo_dias": 3,
+     "noites": [
+      7
+     ]
+    },
+    "orcamento_alvo": null,
+    "observacoes": [
+     "Carnaval 2028 cai na terça 29/02. Ida a partir de ~24/02 pega o feriado, que costuma encarecer os voos saindo do Brasil. Aruba também tem o próprio Carnaval nessa época, com hotéis mais cheios.",
+     "As crianças não têm visto americano, e brasileiro precisa dele até para conexão nos EUA. Por isso essas conexões estão bloqueadas. De Confins, a rota usual é pela Copa via Panamá (cerca de 11h30 no teste de dez/2026).",
+     "São 12 lugares no mesmo voo, e a tarifa mais barata pode não ter 12 assentos. Na hora de comprar, as 3 famílias devem comprar juntas, no mesmo momento.",
+     "Crianças a partir de 2 anos ocupam assento e pagam tarifa próxima à de adulto; menores de 2 vão no colo, com tarifa de bebê.",
+     "Conferir as exigências de entrada perto da viagem: formulário ED card online, passaporte válido para todos (inclusive crianças) e vacina de febre amarela.",
+     "Alguns resorts all inclusive de Aruba são só para adultos (ex.: Riu Palace Antillas, Secrets Baby Beach). Eles estão excluídos, mas confira antes de reservar.",
+     "Vários resorts all inclusive (ex.: Barceló, Divi, Tamarijn) não mostram preço no Google, porque vendem pelo site próprio. Eles aparecem na lista para cotar direto; registre a cotação em cotacoes.yaml.",
+     "O Google às vezes mostra a tarifa só do quarto, mesmo em resort all inclusive. Antes de reservar, confirme que o preço inclui o all inclusive para os 4 de cada família.",
+     "Hotéis em Aruba cobram impostos e taxa ambiental que nem sempre aparecem no preço do Google. Confira o valor final antes de reservar."
+    ],
+    "inicio_coleta": "2027-03-19",
+    "pontos_de_interesse": [
+     {
+      "nome": "Palm Beach",
+      "lat": 12.577,
+      "lon": -70.044,
+      "peso": 4
+     },
+     {
+      "nome": "Eagle Beach",
+      "lat": 12.556,
+      "lon": -70.058,
+      "peso": 3
+     },
+     {
+      "nome": "Arashi Beach",
+      "lat": 12.608,
+      "lon": -70.053,
+      "peso": 1
+     },
+     {
+      "nome": "Oranjestad (centro)",
+      "lat": 12.519,
+      "lon": -70.037,
+      "peso": 1
+     },
+     {
+      "nome": "Baby Beach (San Nicolas)",
+      "lat": 12.418,
+      "lon": -69.882,
+      "peso": 1
+     }
+    ],
+    "cotacoes": [],
+    "regime": "all_inclusive",
+    "preferencias": [
+     "bom para crianças",
+     "praia",
+     "kids club",
+     "piscina infantil"
+    ],
+    "fonte": "simulado",
+    "ultima_coleta": "2026-12-07T00:04:57+00:00",
+    "serie": [
+     {
+      "dia": "2026-10-23",
+      "total": 90094.0,
+      "voo": 40857.0,
+      "hospedagem": 42237.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 40857.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-10-24",
+      "total": 91513.0,
+      "voo": 42276.0,
+      "hospedagem": 42237.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 42276.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-10-25",
+      "total": 92604.0,
+      "voo": 43367.0,
+      "hospedagem": 42237.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43367.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-10-26",
+      "total": 92799.0,
+      "voo": 43562.0,
+      "hospedagem": 42237.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43562.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-10-27",
+      "total": 95303.0,
+      "voo": 46066.0,
+      "hospedagem": 42237.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46066.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-10-28",
+      "total": 95917.0,
+      "voo": 46680.0,
+      "hospedagem": 42237.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46680.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-10-29",
+      "total": 94726.0,
+      "voo": 46630.0,
+      "hospedagem": 41096.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46064.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-10-30",
+      "total": 93169.0,
+      "voo": 44443.0,
+      "hospedagem": 41726.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44443.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-10-31",
+      "total": 92299.0,
+      "voo": 43573.0,
+      "hospedagem": 41726.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43573.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-11-01",
+      "total": 92043.0,
+      "voo": 43317.0,
+      "hospedagem": 41726.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43317.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-11-02",
+      "total": 89881.0,
+      "voo": 41155.0,
+      "hospedagem": 41726.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 41155.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-11-03",
+      "total": 90812.0,
+      "voo": 42086.0,
+      "hospedagem": 41726.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 42086.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-11-04",
+      "total": 94056.0,
+      "voo": 45330.0,
+      "hospedagem": 41726.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 45040.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-11-05",
+      "total": 93531.0,
+      "voo": 47248.0,
+      "hospedagem": 39283.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46672.0,
+      "ida": "2028-02-26",
+      "volta": "2028-03-04"
+     },
+     {
+      "dia": "2026-11-06",
+      "total": 97897.0,
+      "voo": 45682.0,
+      "hospedagem": 45215.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 45682.0,
+      "ida": "2028-02-23",
+      "volta": "2028-03-01"
+     },
+     {
+      "dia": "2026-11-07",
+      "total": 97375.0,
+      "voo": 45160.0,
+      "hospedagem": 45215.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 45160.0,
+      "ida": "2028-02-23",
+      "volta": "2028-03-01"
+     },
+     {
+      "dia": "2026-11-08",
+      "total": 98820.0,
+      "voo": 46605.0,
+      "hospedagem": 45215.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46605.0,
+      "ida": "2028-02-23",
+      "volta": "2028-03-01"
+     },
+     {
+      "dia": "2026-11-09",
+      "total": 95649.0,
+      "voo": 43434.0,
+      "hospedagem": 45215.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43434.0,
+      "ida": "2028-02-23",
+      "volta": "2028-03-01"
+     },
+     {
+      "dia": "2026-11-10",
+      "total": 95352.0,
+      "voo": 46192.0,
+      "hospedagem": 42160.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44353.0,
+      "ida": "2028-02-17",
+      "volta": "2028-02-24"
+     },
+     {
+      "dia": "2026-11-11",
+      "total": 91536.0,
+      "voo": 42376.0,
+      "hospedagem": 42160.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 42376.0,
+      "ida": "2028-02-17",
+      "volta": "2028-02-24"
+     },
+     {
+      "dia": "2026-11-12",
+      "total": 92807.0,
+      "voo": 43647.0,
+      "hospedagem": 42160.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43647.0,
+      "ida": "2028-02-17",
+      "volta": "2028-02-24"
+     },
+     {
+      "dia": "2026-11-13",
+      "total": 96785.0,
+      "voo": 46498.0,
+      "hospedagem": 43287.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46498.0,
+      "ida": "2028-02-23",
+      "volta": "2028-03-01"
+     },
+     {
+      "dia": "2026-11-14",
+      "total": 98508.0,
+      "voo": 49348.0,
+      "hospedagem": 42160.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 48609.0,
+      "ida": "2028-02-17",
+      "volta": "2028-02-24"
+     },
+     {
+      "dia": "2026-11-15",
+      "total": 97731.0,
+      "voo": 47444.0,
+      "hospedagem": 43287.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 47444.0,
+      "ida": "2028-02-23",
+      "volta": "2028-03-01"
+     },
+     {
+      "dia": "2026-11-16",
+      "total": 95729.0,
+      "voo": 45897.0,
+      "hospedagem": 42832.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 45897.0,
+      "ida": "2028-02-11",
+      "volta": "2028-02-18"
+     },
+     {
+      "dia": "2026-11-17",
+      "total": 96044.0,
+      "voo": 46212.0,
+      "hospedagem": 42832.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46212.0,
+      "ida": "2028-02-11",
+      "volta": "2028-02-18"
+     },
+     {
+      "dia": "2026-11-18",
+      "total": 96013.0,
+      "voo": 46181.0,
+      "hospedagem": 42832.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46181.0,
+      "ida": "2028-02-11",
+      "volta": "2028-02-18"
+     },
+     {
+      "dia": "2026-11-19",
+      "total": 93670.0,
+      "voo": 43838.0,
+      "hospedagem": 42832.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43838.0,
+      "ida": "2028-02-11",
+      "volta": "2028-02-18"
+     },
+     {
+      "dia": "2026-11-20",
+      "total": 92359.0,
+      "voo": 43136.0,
+      "hospedagem": 42223.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43136.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-11-21",
+      "total": 90541.0,
+      "voo": 41318.0,
+      "hospedagem": 42223.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 41318.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-11-22",
+      "total": 92452.0,
+      "voo": 43229.0,
+      "hospedagem": 42223.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43229.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-11-23",
+      "total": 91037.0,
+      "voo": 41814.0,
+      "hospedagem": 42223.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 41814.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-11-24",
+      "total": 92950.0,
+      "voo": 43727.0,
+      "hospedagem": 42223.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 43727.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-11-25",
+      "total": 93679.0,
+      "voo": 44456.0,
+      "hospedagem": 42223.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44456.0,
+      "ida": "2028-02-05",
+      "volta": "2028-02-12"
+     },
+     {
+      "dia": "2026-11-26",
+      "total": 95702.0,
+      "voo": 44477.0,
+      "hospedagem": 44225.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44477.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-11-27",
+      "total": 90863.0,
+      "voo": 39638.0,
+      "hospedagem": 44225.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 39638.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-11-28",
+      "total": 92738.0,
+      "voo": 41583.0,
+      "hospedagem": 44155.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 41583.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-11-29",
+      "total": 89352.0,
+      "voo": 38197.0,
+      "hospedagem": 44155.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 38197.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-11-30",
+      "total": 89543.0,
+      "voo": 38388.0,
+      "hospedagem": 44155.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 38388.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-12-01",
+      "total": 91375.0,
+      "voo": 40220.0,
+      "hospedagem": 44155.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 40220.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-12-02",
+      "total": 92093.0,
+      "voo": 43465.0,
+      "hospedagem": 41628.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 41851.0,
+      "ida": "2028-02-17",
+      "volta": "2028-02-24"
+     },
+     {
+      "dia": "2026-12-03",
+      "total": 95273.0,
+      "voo": 44118.0,
+      "hospedagem": 44155.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44118.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-12-04",
+      "total": 93060.0,
+      "voo": 44992.0,
+      "hospedagem": 41068.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44992.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-12-05",
+      "total": 92891.0,
+      "voo": 44823.0,
+      "hospedagem": 41068.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 44742.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     },
+     {
+      "dia": "2026-12-06",
+      "total": 96418.0,
+      "voo": 47790.0,
+      "hospedagem": 41628.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46937.0,
+      "ida": "2028-02-17",
+      "volta": "2028-02-24"
+     },
+     {
+      "dia": "2026-12-07",
+      "total": 94201.0,
+      "voo": 46133.0,
+      "hospedagem": 41068.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 46133.0,
+      "ida": "2028-02-08",
+      "volta": "2028-02-15"
+     }
+    ],
+    "voo_nosso": [
+     [
+      "2026-10-23",
+      46317.0
+     ],
+     [
+      "2026-10-24",
+      46424.0
+     ],
+     [
+      "2026-10-25",
+      44546.0
+     ],
+     [
+      "2026-10-26",
+      44393.0
+     ],
+     [
+      "2026-10-27",
+      46358.0
+     ],
+     [
+      "2026-10-28",
+      46928.0
+     ],
+     [
+      "2026-10-29",
+      46630.0
+     ],
+     [
+      "2026-10-30",
+      48950.0
+     ],
+     [
+      "2026-10-31",
+      48426.0
+     ],
+     [
+      "2026-11-01",
+      46782.0
+     ],
+     [
+      "2026-11-02",
+      45817.0
+     ],
+     [
+      "2026-11-03",
+      46174.0
+     ],
+     [
+      "2026-11-04",
+      48129.0
+     ],
+     [
+      "2026-11-05",
+      46672.0
+     ],
+     [
+      "2026-11-06",
+      47956.0
+     ],
+     [
+      "2026-11-07",
+      47583.0
+     ],
+     [
+      "2026-11-08",
+      51075.0
+     ],
+     [
+      "2026-11-09",
+      53987.0
+     ],
+     [
+      "2026-11-10",
+      54050.0
+     ],
+     [
+      "2026-11-11",
+      53507.0
+     ],
+     [
+      "2026-11-12",
+      51623.0
+     ],
+     [
+      "2026-11-13",
+      54017.0
+     ],
+     [
+      "2026-11-14",
+      50588.0
+     ],
+     [
+      "2026-11-15",
+      49010.0
+     ],
+     [
+      "2026-11-16",
+      47462.0
+     ],
+     [
+      "2026-11-17",
+      50028.0
+     ],
+     [
+      "2026-11-18",
+      47668.0
+     ],
+     [
+      "2026-11-19",
+      48028.0
+     ],
+     [
+      "2026-11-20",
+      45951.0
+     ],
+     [
+      "2026-11-21",
+      48590.0
+     ],
+     [
+      "2026-11-22",
+      45256.0
+     ],
+     [
+      "2026-11-23",
+      46268.0
+     ],
+     [
+      "2026-11-24",
+      43970.0
+     ],
+     [
+      "2026-11-25",
+      45595.0
+     ],
+     [
+      "2026-11-26",
+      44477.0
+     ],
+     [
+      "2026-11-27",
+      39638.0
+     ],
+     [
+      "2026-11-28",
+      41583.0
+     ],
+     [
+      "2026-11-29",
+      38197.0
+     ],
+     [
+      "2026-11-30",
+      38388.0
+     ],
+     [
+      "2026-12-01",
+      40220.0
+     ],
+     [
+      "2026-12-02",
+      41851.0
+     ],
+     [
+      "2026-12-03",
+      44118.0
+     ],
+     [
+      "2026-12-04",
+      44992.0
+     ],
+     [
+      "2026-12-05",
+      44823.0
+     ],
+     [
+      "2026-12-06",
+      48609.0
+     ],
+     [
+      "2026-12-07",
+      46133.0
+     ]
+    ],
+    "voo_google": [
+     [
+      "2026-10-08",
+      45333.0
+     ],
+     [
+      "2026-10-09",
+      44921.0
+     ],
+     [
+      "2026-10-10",
+      47198.0
+     ],
+     [
+      "2026-10-11",
+      45185.0
+     ],
+     [
+      "2026-10-12",
+      44503.0
+     ],
+     [
+      "2026-10-13",
+      43768.0
+     ],
+     [
+      "2026-10-14",
+      47051.0
+     ],
+     [
+      "2026-10-15",
+      46595.0
+     ],
+     [
+      "2026-10-16",
+      48583.0
+     ],
+     [
+      "2026-10-17",
+      49130.0
+     ],
+     [
+      "2026-10-18",
+      52830.0
+     ],
+     [
+      "2026-10-19",
+      51910.0
+     ],
+     [
+      "2026-10-20",
+      49453.0
+     ],
+     [
+      "2026-10-21",
+      47968.0
+     ],
+     [
+      "2026-10-22",
+      46307.0
+     ],
+     [
+      "2026-10-23",
+      46317.0
+     ],
+     [
+      "2026-10-24",
+      46424.0
+     ],
+     [
+      "2026-10-25",
+      44546.0
+     ],
+     [
+      "2026-10-26",
+      44393.0
+     ],
+     [
+      "2026-10-27",
+      46358.0
+     ],
+     [
+      "2026-10-28",
+      46928.0
+     ],
+     [
+      "2026-10-29",
+      46630.0
+     ],
+     [
+      "2026-10-30",
+      48950.0
+     ],
+     [
+      "2026-10-31",
+      48426.0
+     ],
+     [
+      "2026-11-01",
+      46782.0
+     ],
+     [
+      "2026-11-02",
+      45817.0
+     ],
+     [
+      "2026-11-03",
+      46174.0
+     ],
+     [
+      "2026-11-04",
+      48129.0
+     ],
+     [
+      "2026-11-05",
+      46672.0
+     ],
+     [
+      "2026-11-06",
+      47956.0
+     ],
+     [
+      "2026-11-07",
+      47583.0
+     ],
+     [
+      "2026-11-08",
+      51075.0
+     ],
+     [
+      "2026-11-09",
+      53987.0
+     ],
+     [
+      "2026-11-10",
+      54050.0
+     ],
+     [
+      "2026-11-11",
+      53507.0
+     ],
+     [
+      "2026-11-12",
+      51623.0
+     ],
+     [
+      "2026-11-13",
+      54017.0
+     ],
+     [
+      "2026-11-14",
+      50588.0
+     ],
+     [
+      "2026-11-15",
+      49010.0
+     ],
+     [
+      "2026-11-16",
+      47462.0
+     ],
+     [
+      "2026-11-17",
+      50028.0
+     ],
+     [
+      "2026-11-18",
+      47668.0
+     ],
+     [
+      "2026-11-19",
+      48028.0
+     ],
+     [
+      "2026-11-20",
+      45951.0
+     ],
+     [
+      "2026-11-21",
+      48590.0
+     ],
+     [
+      "2026-11-22",
+      45256.0
+     ],
+     [
+      "2026-11-23",
+      46268.0
+     ],
+     [
+      "2026-11-24",
+      43970.0
+     ],
+     [
+      "2026-11-25",
+      45595.0
+     ],
+     [
+      "2026-11-26",
+      44477.0
+     ],
+     [
+      "2026-11-27",
+      39638.0
+     ],
+     [
+      "2026-11-28",
+      41583.0
+     ],
+     [
+      "2026-11-29",
+      38197.0
+     ],
+     [
+      "2026-11-30",
+      38388.0
+     ],
+     [
+      "2026-12-01",
+      40220.0
+     ],
+     [
+      "2026-12-02",
+      41851.0
+     ],
+     [
+      "2026-12-03",
+      44118.0
+     ],
+     [
+      "2026-12-04",
+      44992.0
+     ],
+     [
+      "2026-12-05",
+      44823.0
+     ],
+     [
+      "2026-12-06",
+      48609.0
+     ]
+    ],
+    "faixa": [
+     44546.0,
+     49130.0
+    ],
+    "recomendacao": {
+     "decisao": "acompanhar",
+     "pontos": 0.0,
+     "confianca": "alta",
+     "dias_de_coleta": 46,
+     "motivos": [
+      "Voo dentro da faixa típica do Google (R$ 44.546–R$ 49.130).",
+      "Faltam 428 dias: ainda é cedo, há tempo para esperar uma queda.",
+      "Preço subindo (+11% nos últimos dias)."
+     ],
+     "preco_alvo_voo": 44546.0,
+     "percentil": 37.0,
+     "dias_ate_embarque": 428,
+     "tendencia": 0.11031911393793178,
+     "melhor": {
+      "ida": "2028-02-08",
+      "volta": "2028-02-15",
+      "noites": 7,
+      "voo": {
+       "preco": 46133.0,
+       "preco_por_familia": 15378.0,
+       "companhia": "Companhia Simulada A",
+       "escalas": 1,
+       "duracao_min": 820,
+       "resumo": "CNF → MAD → AUA",
+       "link": null,
+       "nivel_google": "typical",
+       "faixa_tipica": [
+        44546.0,
+        49130.0
+       ]
+      },
+      "hospedagem_reaproveitada": "2026-12-04T00:04:57+00:00",
+      "extras": 7000.0,
+      "total": 94201.0
+     }
+    },
+    "combinacoes": [
+     {
+      "ida": "2028-02-08",
+      "volta": "2028-02-15",
+      "noites": 7,
+      "voo": 46133.0,
+      "nivel": "typical",
+      "voo_min_visto": 38197.0,
+      "companhia": "Companhia Simulada A",
+      "escalas": 1,
+      "hospedagem": 41068.0,
+      "hospedagem_nome": "Resort All Inclusive Simulado B",
+      "extras": 7000.0,
+      "total": 94201.0
+     },
+     {
+      "ida": "2028-02-05",
+      "volta": "2028-02-12",
+      "noites": 7,
+      "voo": 48307.0,
+      "nivel": "typical",
+      "voo_min_visto": 40857.0,
+      "companhia": "Companhia Simulada B",
+      "escalas": 0,
+      "hospedagem": 43476.0,
+      "hospedagem_nome": "Resort All Inclusive Simulado B",
+      "extras": 7000.0,
+      "total": 98783.0
+     },
+     {
+      "ida": "2028-02-23",
+      "volta": "2028-03-01",
+      "noites": 7,
+      "voo": 48437.0,
+      "nivel": "typical",
+      "voo_min_visto": 43434.0,
+      "companhia": "Companhia Simulada A",
+      "escalas": 1,
+      "hospedagem": null,
+      "hospedagem_nome": null,
+      "extras": 7000.0,
+      "total": null
+     },
+     {
+      "ida": "2028-02-26",
+      "volta": "2028-03-04",
+      "noites": 7,
+      "voo": 49795.0,
+      "nivel": "typical",
+      "voo_min_visto": 41155.0,
+      "companhia": "Companhia Simulada B",
+      "escalas": 0,
+      "hospedagem": null,
+      "hospedagem_nome": null,
+      "extras": 7000.0,
+      "total": null
+     },
+     {
+      "ida": "2028-02-17",
+      "volta": "2028-02-24",
+      "noites": 7,
+      "voo": 49960.0,
+      "nivel": "typical",
+      "voo_min_visto": 42376.0,
+      "companhia": "Companhia Simulada A",
+      "escalas": 1,
+      "hospedagem": null,
+      "hospedagem_nome": null,
+      "extras": 7000.0,
+      "total": null
+     },
+     {
+      "ida": "2028-02-14",
+      "volta": "2028-02-21",
+      "noites": 7,
+      "voo": 50184.0,
+      "nivel": "typical",
+      "voo_min_visto": 45040.0,
+      "companhia": "Companhia Simulada A",
+      "escalas": 1,
+      "hospedagem": null,
+      "hospedagem_nome": null,
+      "extras": 7000.0,
+      "total": null
+     },
+     {
+      "ida": "2028-02-11",
+      "volta": "2028-02-18",
+      "noites": 7,
+      "voo": 54220.0,
+      "nivel": "typical",
+      "voo_min_visto": 43838.0,
+      "companhia": "Companhia Simulada A",
+      "escalas": 0,
+      "hospedagem": null,
+      "hospedagem_nome": null,
+      "extras": 7000.0,
+      "total": null
+     },
+     {
+      "ida": "2028-02-20",
+      "volta": "2028-02-27",
+      "noites": 7,
+      "voo": 56625.0,
+      "nivel": "typical",
+      "voo_min_visto": 45114.0,
+      "companhia": "Companhia Simulada B",
+      "escalas": 1,
+      "hospedagem": null,
+      "hospedagem_nome": null,
+      "extras": 7000.0,
+      "total": null
+     }
+    ],
+    "hospedagens": [
+     {
+      "nome": "Resort All Inclusive Simulado B",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 40922.0,
+      "diaria": 5846.0,
+      "nota": 4.1,
+      "avaliacoes": 1377,
+      "lat": 12.50697,
+      "lon": -70.05671,
+      "link": null,
+      "all_inclusive": "garantido",
+      "preco_ai_confirmado": true,
+      "comodidades": [
+       "Kids' pool",
+       "Beach access",
+       "Pool",
+       "All-inclusive available"
+      ],
+      "dist_km": 8.32,
+      "custo_deslocamento": 146.0,
+      "custo_efetivo": 41068.0,
+      "preferencias_atendidas": [
+       "praia",
+       "piscina infantil"
+      ],
+      "custo_ajustado": 38193.0,
+      "mais_barata_no_papel": true
+     },
+     {
+      "nome": "Resort All Inclusive Simulado J",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 46690.0,
+      "diaria": 6670.0,
+      "nota": 4.1,
+      "avaliacoes": 1274,
+      "lat": 12.56118,
+      "lon": -70.01056,
+      "link": null,
+      "all_inclusive": "opcional",
+      "preco_ai_confirmado": false,
+      "comodidades": [
+       "Kids' club",
+       "Beach access",
+       "Pool",
+       "Free Wi-Fi",
+       "All-inclusive available"
+      ],
+      "dist_km": 6.53,
+      "custo_deslocamento": 114.0,
+      "custo_efetivo": 46804.0,
+      "preferencias_atendidas": [
+       "praia",
+       "kids club"
+      ],
+      "custo_ajustado": 43528.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Resort All Inclusive Simulado N",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 51737.0,
+      "diaria": 7391.0,
+      "nota": 4.6,
+      "avaliacoes": 1341,
+      "lat": 12.56344,
+      "lon": -70.06146,
+      "link": null,
+      "all_inclusive": "garantido",
+      "preco_ai_confirmado": true,
+      "comodidades": [
+       "Kids' club",
+       "Kids' pool",
+       "Free Wi-Fi",
+       "All-inclusive available"
+      ],
+      "dist_km": 4.84,
+      "custo_deslocamento": 85.0,
+      "custo_efetivo": 51822.0,
+      "preferencias_atendidas": [
+       "kids club",
+       "piscina infantil"
+      ],
+      "custo_ajustado": 45603.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Resort All Inclusive Simulado G",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 54705.0,
+      "diaria": 7815.0,
+      "nota": 4.5,
+      "avaliacoes": 2159,
+      "lat": 12.55404,
+      "lon": -70.00792,
+      "link": null,
+      "all_inclusive": "opcional",
+      "preco_ai_confirmado": false,
+      "comodidades": [
+       "Kids' pool",
+       "Beach access",
+       "Pool",
+       "Free Wi-Fi",
+       "All-inclusive available"
+      ],
+      "dist_km": 6.82,
+      "custo_deslocamento": 119.0,
+      "custo_efetivo": 54824.0,
+      "preferencias_atendidas": [
+       "praia",
+       "piscina infantil"
+      ],
+      "custo_ajustado": 48793.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Resort All Inclusive Simulado L",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 55783.0,
+      "diaria": 7969.0,
+      "nota": 4.1,
+      "avaliacoes": 1588,
+      "lat": 12.51413,
+      "lon": -70.04299,
+      "link": null,
+      "all_inclusive": "garantido",
+      "preco_ai_confirmado": true,
+      "comodidades": [
+       "Kids' club",
+       "All-inclusive available"
+      ],
+      "dist_km": 7.46,
+      "custo_deslocamento": 131.0,
+      "custo_efetivo": 55914.0,
+      "preferencias_atendidas": [
+       "kids club"
+      ],
+      "custo_ajustado": 53677.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Resort All Inclusive Simulado F",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 59038.0,
+      "diaria": 8434.0,
+      "nota": 4.1,
+      "avaliacoes": 1944,
+      "lat": 12.54686,
+      "lon": -70.02592,
+      "link": null,
+      "all_inclusive": "garantido",
+      "preco_ai_confirmado": true,
+      "comodidades": [
+       "Kids' pool",
+       "Beach access",
+       "Pool",
+       "Free Wi-Fi",
+       "All-inclusive available"
+      ],
+      "dist_km": 5.83,
+      "custo_deslocamento": 102.0,
+      "custo_efetivo": 59140.0,
+      "preferencias_atendidas": [
+       "praia",
+       "piscina infantil"
+      ],
+      "custo_ajustado": 55000.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Resort All Inclusive Simulado A",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 63196.0,
+      "diaria": 9028.0,
+      "nota": 4.9,
+      "avaliacoes": 1763,
+      "lat": 12.5121,
+      "lon": -70.05679,
+      "link": null,
+      "all_inclusive": "opcional",
+      "preco_ai_confirmado": false,
+      "comodidades": [
+       "Kids' pool",
+       "Free Wi-Fi",
+       "All-inclusive available"
+      ],
+      "dist_km": 7.87,
+      "custo_deslocamento": 138.0,
+      "custo_efetivo": 63334.0,
+      "preferencias_atendidas": [
+       "piscina infantil"
+      ],
+      "custo_ajustado": 55734.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Resort All Inclusive Simulado I",
+      "tipo": "hotel",
+      "unidades": 3,
+      "preco_total": 64491.0,
+      "diaria": 9213.0,
+      "nota": 4.3,
+      "avaliacoes": 1763,
+      "lat": 12.55851,
+      "lon": -70.032,
+      "link": null,
+      "all_inclusive": "garantido",
+      "preco_ai_confirmado": true,
+      "comodidades": [
+       "Kids' club",
+       "Beach access",
+       "Pool",
+       "Free Wi-Fi",
+       "All-inclusive available"
+      ],
+      "dist_km": 5.12,
+      "custo_deslocamento": 90.0,
+      "custo_efetivo": 64581.0,
+      "preferencias_atendidas": [
+       "praia",
+       "kids club"
+      ],
+      "custo_ajustado": 58769.0,
+      "mais_barata_no_papel": false
+     }
+    ],
+    "sem_preco": [
+     {
+      "nome": "Resort Simulado Sem Preço X",
+      "tipo": "hotel",
+      "nota": 4.4,
+      "avaliacoes": 900,
+      "link": null,
+      "all_inclusive": "garantido"
+     },
+     {
+      "nome": "Resort Simulado Sem Preço Y",
+      "tipo": "hotel",
+      "nota": 4.4,
+      "avaliacoes": 900,
+      "link": null,
+      "all_inclusive": "garantido"
+     }
+    ],
+    "hospedagem_cotada_em": "2026-12-04T00:04:57+00:00"
+   }
   }
  ]
 }
