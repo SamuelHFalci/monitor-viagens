@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-19T15:29:01+00:00",
+ "gerado_em": "2026-12-21T19:51:02+00:00",
  "moeda": "BRL",
  "viagens": [
   {
@@ -287,11 +287,11 @@
      "confianca": "baixa",
      "dias_de_coleta": 2,
      "motivos": [
-      "Faltam 423 dias: ainda é cedo, há tempo para esperar uma queda."
+      "Faltam 421 dias: ainda é cedo, há tempo para esperar uma queda."
      ],
      "preco_alvo_voo": 47562.0,
      "percentil": 75.0,
-     "dias_ate_embarque": 423,
+     "dias_ate_embarque": 421,
      "tendencia": null,
      "melhor": {
       "ida": "2028-02-15",
