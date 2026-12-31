@@ -330,7 +330,7 @@ function render(v) {
       el("div", {class: "sub", text: `${v.origem.join("/")} → ${v.destino.join("/")} · ${grupoTxt} · ida entre ${dataBR(String(v.janela.ida_mais_cedo))} e ${dataBR(String(v.janela.ida_mais_tarde))}` + (v.ultima_coleta ? ` · última coleta ${new Date(v.ultima_coleta).toLocaleString("pt-BR")}` : "")})),
     el("div", {class: "filtros"}, sel, tema)),
     v.lista_familias && v.lista_familias.some(f => f.idades_criancas.length) ? el("div", {class: "sub", style: "margin:-8px 0 16px", text: v.lista_familias.map(f =>
-      (fam > 1 ? `${f.nome}: ` : "") + `${f.adultos} adultos` + (f.idades_criancas.length ? ` + ${f.idades_criancas.length > 1 ? "crianças" : "criança"} de ${f.idades_criancas.map(i => i < 2 ? `${i} ano (no colo)` : `${i} anos`).join(" e ")}` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
+      (fam > 1 ? `${f.nome}: ` : "") + `${f.adultos} adultos` + (f.idades_criancas.length ? ` + ${f.idades_criancas.length > 1 ? "crianças" : "criança"} de ${f.idades_criancas.map(i => i === 0 ? "menos de 1 ano (no colo)" : i === 1 ? "1 ano (no colo)" : `${i} anos`).join(" e ")}` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
 
   if (v.modoEstimativa)
     kids.push(el("div", {class: "banner est"}, el("b", {text: "Estimativa. "}),

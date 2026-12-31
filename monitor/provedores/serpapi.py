@@ -188,7 +188,8 @@ class SerpApi:
         }
         if idades:
             params["children"] = len(idades)
-            params["children_ages"] = ",".join(str(i) for i in idades)
+            # o Google Hotels aceita idades de 1 a 17; bebê de meses entra como 1
+            params["children_ages"] = ",".join(str(max(1, i)) for i in idades)
         if temporada:
             params["vacation_rentals"] = "true"
         if rotulo == "casa_grupo":
