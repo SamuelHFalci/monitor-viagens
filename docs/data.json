@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-29T18:04:28+00:00",
+ "gerado_em": "2026-12-31T17:55:38+00:00",
  "moeda": "BRL",
  "viagens": [
   {
@@ -246,7 +246,7 @@
      "piscina infantil"
     ],
     "fonte": "serpapi",
-    "ultima_coleta": "2026-12-23T17:22:45+00:00",
+    "ultima_coleta": "2026-12-31T17:55:29+00:00",
     "serie": [
      {
       "dia": "2026-12-07",
@@ -277,6 +277,16 @@
       "voo_mais_barato": 47409.0,
       "ida": "2028-02-15",
       "volta": "2028-02-22"
+     },
+     {
+      "dia": "2026-12-31",
+      "total": 152131.0,
+      "voo": 38799.0,
+      "hospedagem": 106332.0,
+      "extras": 7000.0,
+      "voo_mais_barato": 38799.0,
+      "ida": "2028-02-15",
+      "volta": "2028-02-22"
      }
     ],
     "voo_nosso": [
@@ -291,6 +301,10 @@
      [
       "2026-12-23",
       47409.0
+     ],
+     [
+      "2026-12-31",
+      38799.0
      ]
     ],
     "voo_google": [],
@@ -299,13 +313,13 @@
      "decisao": "esperar",
      "pontos": -1.0,
      "confianca": "baixa",
-     "dias_de_coleta": 3,
+     "dias_de_coleta": 4,
      "motivos": [
-      "Faltam 413 dias: ainda é cedo, há tempo para esperar uma queda."
+      "Faltam 411 dias: ainda é cedo, há tempo para esperar uma queda."
      ],
-     "preco_alvo_voo": 47409.0,
-     "percentil": 17.0,
-     "dias_ate_embarque": 413,
+     "preco_alvo_voo": 38799.0,
+     "percentil": 12.0,
+     "dias_ate_embarque": 411,
      "tendencia": null,
      "melhor": {
       "ida": "2028-02-15",
@@ -316,8 +330,8 @@
        "volta": "2027-02-23"
       },
       "voo": {
-       "preco": 47409.0,
-       "preco_por_familia": 15803.0,
+       "preco": 38799.0,
+       "preco_por_familia": 12933.0,
        "companhia": "COPA",
        "escalas": 1,
        "duracao_min": 711,
@@ -325,11 +339,11 @@
        "link": "https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhprEgoyMDI3LTAyLTE2KAFgyAZqBwgBEgNDTkZyBwgBEgNBVUGCAQNNSUGCAQNGTEyCAQNNQ0-CAQNBVEyCAQNKRkuCAQNFV1KCAQNJQUiCAQNDTFSCAQNQSEyCAQNCT1OCAQNERleCAQNJQUQaaxIKMjAyNy0wMi0yMygBYMgGagcIARIDQVVBcgcIARIDQ05GggEDTUlBggEDRkxMggEDTUNPggEDQVRMggEDSkZLggEDRVdSggEDSUFIggEDQ0xUggEDUEhMggEDQk9TggEDREZXggEDSUFEQAFAAUACQAJIAXABmAEB&tfu=EgIIAQ",
        "nivel_google": null,
        "faixa_tipica": null,
-       "preco_hoje_referencia": 47409.0,
+       "preco_hoje_referencia": 38799.0,
        "estimado_por": "preço de hoje para as datas de referência"
       },
       "extras": 7000.0,
-      "total": 156775.0
+      "total": 152131.0
      }
     },
     "combinacoes": [
@@ -337,15 +351,15 @@
       "ida": "2028-02-15",
       "volta": "2028-02-22",
       "noites": 7,
-      "voo": 47409.0,
+      "voo": 38799.0,
       "nivel": null,
-      "voo_min_visto": 47409.0,
+      "voo_min_visto": 38799.0,
       "companhia": "COPA",
       "escalas": 1,
-      "hospedagem": 102366.0,
+      "hospedagem": 106332.0,
       "hospedagem_nome": "Eagle Aruba Resort",
       "extras": 7000.0,
-      "total": 156775.0
+      "total": 152131.0
      }
     ],
     "hospedagens": [
@@ -354,7 +368,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.3,
-      "avaliacoes": 3703,
+      "avaliacoes": 3709,
       "lat": 12.551071499999999,
       "lon": -70.05319670000002,
       "link": "https://eaglearuba.com/?utm_source=google&utm_medium=organic&utm_campaign=gmb",
@@ -381,17 +395,17 @@
       "property_token": "ChcI3L_y0NCp-doLGgsvZy8xdnZ5ejN2MBAB",
       "all_inclusive": "opcional",
       "preco_ai_confirmado": false,
-      "preco_total": 102285.0,
-      "diaria": 14612.0,
+      "preco_total": 106251.0,
+      "diaria": 15179.0,
       "familias_com_preco": 3,
       "familias_total": 3,
       "dist_km": 4.85,
       "custo_deslocamento": 81.0,
-      "custo_efetivo": 102366.0,
+      "custo_efetivo": 106332.0,
       "preferencias_atendidas": [
        "bom para crianças"
       ],
-      "custo_ajustado": 96224.0,
+      "custo_ajustado": 99952.0,
       "mais_barata_no_papel": true
      },
      {
@@ -399,7 +413,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.5,
-      "avaliacoes": 5541,
+      "avaliacoes": 5548,
       "lat": 12.5153427,
       "lon": -70.0365265,
       "link": "https://www.marriott.com/en-us/hotels/auabr-renaissance-wind-creek-aruba-resort/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
@@ -425,110 +439,18 @@
       "property_token": "ChoIy73j0abfj8mCARoNL2cvMTFieXNqcDR3ZBAB",
       "all_inclusive": "opcional",
       "preco_ai_confirmado": false,
-      "preco_total": 179256.0,
-      "diaria": 25608.0,
-      "familias_com_preco": 1,
+      "preco_total": 129408.0,
+      "diaria": 18487.0,
+      "familias_com_preco": 3,
       "familias_total": 3,
       "dist_km": 7.37,
       "custo_deslocamento": 128.0,
-      "custo_efetivo": 179384.0,
+      "custo_efetivo": 129536.0,
       "preferencias_atendidas": [
        "bom para crianças",
        "praia"
       ],
-      "custo_ajustado": 159652.0,
-      "mais_barata_no_papel": false
-     },
-     {
-      "nome": "Amsterdam Manor Beach Resort Aruba",
-      "tipo": "hotel",
-      "unidades": 3,
-      "nota": 4.6,
-      "avaliacoes": 1022,
-      "lat": 12.553906699999999,
-      "lon": -70.0544323,
-      "link": "https://www.amsterdammanor.com/?utm_source=GMB&utm_medium=GMB&utm_campaign=GMB&utm_content=GMB&utm_term=GMB",
-      "comodidades": [
-       "Breakfast ($)",
-       "Free Wi-Fi",
-       "Free parking",
-       "Outdoor pool",
-       "Air conditioning",
-       "Pet-friendly",
-       "All inclusive available",
-       "Spa",
-       "Beach access",
-       "Bar",
-       "Restaurant",
-       "Room service",
-       "Kitchen",
-       "Full-service laundry",
-       "Accessible",
-       "Kid-friendly",
-       "Smoke-free property"
-      ],
-      "property_token": "ChcIwY-r3YOi-c0TGgsvZy8xdHMzMDl4dhAB",
-      "all_inclusive": "opcional",
-      "preco_ai_confirmado": false,
-      "preco_total": 189564.0,
-      "diaria": 27081.0,
-      "familias_com_preco": 2,
-      "familias_total": 3,
-      "dist_km": 4.7,
-      "custo_deslocamento": 80.0,
-      "custo_efetivo": 189644.0,
-      "preferencias_atendidas": [
-       "bom para crianças",
-       "praia"
-      ],
-      "custo_ajustado": 166887.0,
-      "mais_barata_no_papel": false
-     },
-     {
-      "nome": "JOIA Aruba by Iberostar",
-      "tipo": "hotel",
-      "unidades": 3,
-      "nota": 4.8,
-      "avaliacoes": 2428,
-      "lat": 12.546312499999999,
-      "lon": -70.0579375,
-      "link": "https://www.iberostar.com/eu/hotels/eagle-beach/joia-aruba-by-iberostar/?utm_source=gmb&utm_medium=organic&utm_campaign=IBSVOL_AME_SEOLOC_GMB_AW_EN_ARU_ARU_ARU_ARB_PULL_NA_NA_NA_NA_NA",
-      "comodidades": [
-       "Breakfast ($)",
-       "Free Wi-Fi",
-       "Free parking",
-       "Pools",
-       "Hot tub",
-       "Air conditioning",
-       "Fitness center",
-       "All inclusive available",
-       "Spa",
-       "Beach access",
-       "Bar",
-       "Restaurant",
-       "Room service",
-       "Kitchen in some rooms",
-       "Golf",
-       "Full-service laundry",
-       "Accessible",
-       "Kid-friendly",
-       "Smoke-free property"
-      ],
-      "property_token": "ChoI5Km7wpmy7qDlARoNL2cvMTF2NGx3MXhydxAB",
-      "all_inclusive": "opcional",
-      "preco_ai_confirmado": false,
-      "preco_total": 247659.0,
-      "diaria": 35380.0,
-      "familias_com_preco": 3,
-      "familias_total": 3,
-      "dist_km": 5.27,
-      "custo_deslocamento": 92.0,
-      "custo_efetivo": 247751.0,
-      "preferencias_atendidas": [
-       "bom para crianças",
-       "praia"
-      ],
-      "custo_ajustado": 213066.0,
+      "custo_ajustado": 115287.0,
       "mais_barata_no_papel": false
      },
      {
@@ -536,7 +458,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.5,
-      "avaliacoes": 3124,
+      "avaliacoes": 3128,
       "lat": 12.571850099999999,
       "lon": -70.04582909999999,
       "link": "https://www.hyatt.com/hyatt-regency/en-US/aruba-hyatt-regency-aruba-resort-spa-and-casino?src=corp_lclb_google_seo_aruba&utm_source=google&utm_medium=organic&utm_campaign=lmr",
@@ -564,18 +486,110 @@
       "property_token": "ChcI65fZnfS1t6iYARoKL20vMGhuOWt4ORAB",
       "all_inclusive": "opcional",
       "preco_ai_confirmado": false,
-      "preco_total": 297597.0,
-      "diaria": 42514.0,
+      "preco_total": 187035.0,
+      "diaria": 26719.0,
       "familias_com_preco": 3,
       "familias_total": 3,
       "dist_km": 4.38,
       "custo_deslocamento": 72.0,
-      "custo_efetivo": 297669.0,
+      "custo_efetivo": 187107.0,
       "preferencias_atendidas": [
        "bom para crianças",
        "praia"
       ],
-      "custo_ajustado": 264925.0,
+      "custo_ajustado": 166525.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "Amsterdam Manor Beach Resort Aruba",
+      "tipo": "hotel",
+      "unidades": 3,
+      "nota": 4.6,
+      "avaliacoes": 1023,
+      "lat": 12.553906699999999,
+      "lon": -70.0544323,
+      "link": "https://www.amsterdammanor.com/?utm_source=GMB&utm_medium=GMB&utm_campaign=GMB&utm_content=GMB&utm_term=GMB",
+      "comodidades": [
+       "Breakfast ($)",
+       "Free Wi-Fi",
+       "Free parking",
+       "Outdoor pool",
+       "Air conditioning",
+       "Pet-friendly",
+       "All inclusive available",
+       "Spa",
+       "Beach access",
+       "Bar",
+       "Restaurant",
+       "Room service",
+       "Kitchen",
+       "Full-service laundry",
+       "Accessible",
+       "Kid-friendly",
+       "Smoke-free property"
+      ],
+      "property_token": "ChcIwY-r3YOi-c0TGgsvZy8xdHMzMDl4dhAB",
+      "all_inclusive": "opcional",
+      "preco_ai_confirmado": false,
+      "preco_total": 191796.0,
+      "diaria": 27399.0,
+      "familias_com_preco": 2,
+      "familias_total": 3,
+      "dist_km": 4.7,
+      "custo_deslocamento": 80.0,
+      "custo_efetivo": 191876.0,
+      "preferencias_atendidas": [
+       "bom para crianças",
+       "praia"
+      ],
+      "custo_ajustado": 168851.0,
+      "mais_barata_no_papel": false
+     },
+     {
+      "nome": "JOIA Aruba by Iberostar",
+      "tipo": "hotel",
+      "unidades": 3,
+      "nota": 4.8,
+      "avaliacoes": 2442,
+      "lat": 12.546312499999999,
+      "lon": -70.0579375,
+      "link": "https://www.iberostar.com/eu/hotels/eagle-beach/joia-aruba-by-iberostar/?utm_source=gmb&utm_medium=organic&utm_campaign=IBSVOL_AME_SEOLOC_GMB_AW_EN_ARU_ARU_ARU_ARB_PULL_NA_NA_NA_NA_NA",
+      "comodidades": [
+       "Breakfast ($)",
+       "Free Wi-Fi",
+       "Free parking",
+       "Pools",
+       "Hot tub",
+       "Air conditioning",
+       "Fitness center",
+       "All inclusive available",
+       "Spa",
+       "Beach access",
+       "Bar",
+       "Restaurant",
+       "Room service",
+       "Kitchen in some rooms",
+       "Golf",
+       "Full-service laundry",
+       "Accessible",
+       "Kid-friendly",
+       "Smoke-free property"
+      ],
+      "property_token": "ChoI5Km7wpmy7qDlARoNL2cvMTF2NGx3MXhydxAB",
+      "all_inclusive": "opcional",
+      "preco_ai_confirmado": false,
+      "preco_total": 252546.0,
+      "diaria": 36078.0,
+      "familias_com_preco": 3,
+      "familias_total": 3,
+      "dist_km": 5.27,
+      "custo_deslocamento": 92.0,
+      "custo_efetivo": 252638.0,
+      "preferencias_atendidas": [
+       "bom para crianças",
+       "praia"
+      ],
+      "custo_ajustado": 217269.0,
       "mais_barata_no_papel": false
      },
      {
@@ -583,7 +597,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.3,
-      "avaliacoes": 5439,
+      "avaliacoes": 5459,
       "lat": 12.566522899999999,
       "lon": -70.04720499999999,
       "link": "https://www.riu.com/en/hotel/aruba/palmbeach/hotel-riu-palace-aruba?utm_source=google&utm_medium=organic&utm_campaign=my_business&utm_content=XAB",
@@ -608,17 +622,17 @@
       "property_token": "ChgIp6SFn4ObvsfBARoLL2cvMXRkM3NrNmMQAQ",
       "all_inclusive": "garantido",
       "preco_ai_confirmado": true,
-      "preco_total": 316351.0,
-      "diaria": 45193.0,
+      "preco_total": 338787.0,
+      "diaria": 48398.0,
       "familias_com_preco": 3,
       "familias_total": 3,
       "dist_km": 4.43,
       "custo_deslocamento": 77.0,
-      "custo_efetivo": 316428.0,
+      "custo_efetivo": 338864.0,
       "preferencias_atendidas": [
        "praia"
       ],
-      "custo_ajustado": 297442.0,
+      "custo_ajustado": 318532.0,
       "mais_barata_no_papel": false
      }
     ],
@@ -628,7 +642,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.5,
-      "avaliacoes": 8828,
+      "avaliacoes": 8878,
       "lat": 12.5706483,
       "lon": -70.0457773,
       "link": "https://www.barcelo.com/en-us/barcelo-aruba/?utm_source=google&utm_medium=organic&utm_campaign=my_business&utm_content=7298",
@@ -642,6 +656,7 @@
        "Fitness center",
        "All inclusive available",
        "Spa",
+       "Beach access",
        "Bar",
        "Restaurant",
        "Room service",
@@ -661,7 +676,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.1,
-      "avaliacoes": 4604,
+      "avaliacoes": 4610,
       "lat": 12.574942499999999,
       "lon": -70.0448913,
       "link": "https://www.ihg.com/holidayinnresorts/hotels/us/en/aruba/auaan/hoteldetail?cm_mmc=GoogleMaps-_-RS-_-AW-_-AUAAN",
@@ -693,7 +708,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.4,
-      "avaliacoes": 2908,
+      "avaliacoes": 2910,
       "lat": 12.5381918,
       "lon": -70.0606287,
       "link": "https://www.diviandtamarijnaruba.com/divi-rooms.htm",
@@ -724,7 +739,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.4,
-      "avaliacoes": 2235,
+      "avaliacoes": 2240,
       "lat": 12.536474,
       "lon": -70.0570132,
       "link": "http://www.diviresorts.com/divi-village-golf-beach-resort-aruba.htm",
@@ -758,7 +773,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.5,
-      "avaliacoes": 2850,
+      "avaliacoes": 2853,
       "lat": 12.5339195,
       "lon": -70.0565998,
       "link": "https://www.diviandtamarijnaruba.com/tamarijn-rooms.htm",
@@ -789,7 +804,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.6,
-      "avaliacoes": 3363,
+      "avaliacoes": 3366,
       "lat": 12.551992199999999,
       "lon": -70.05357049999999,
       "link": "https://www.tophotelreservations.com/now-available/la-cabana-beach-resort-and-casino/?utm_source=yext&utm_medium=organic&utm_campaign=lcbr-yext-listing&utm_content=yext-listing_website_url",
@@ -810,6 +825,7 @@
        "Airport shuttle",
        "Golf",
        "Full-service laundry",
+       "Accessible",
        "Business center",
        "Kid-friendly",
        "Smoke-free property"
@@ -823,7 +839,7 @@
       "tipo": "hotel",
       "unidades": 3,
       "nota": 4.5,
-      "avaliacoes": 1167,
+      "avaliacoes": 1168,
       "lat": 12.5408689,
       "lon": -70.0622029,
       "link": "https://www.manchebo.com/?utm_source=google&utm_medium=organic&utm_campaign=business-listing",
@@ -856,8 +872,8 @@
      "volta": "2027-02-23"
     },
     "voo_estimado_por": "preço de hoje para as datas de referência",
-    "voo_preco_hoje_referencia": 47409.0,
-    "hospedagem_cotada_em": "2026-12-23T17:22:45+00:00"
+    "voo_preco_hoje_referencia": 38799.0,
+    "hospedagem_cotada_em": "2026-12-31T17:55:29+00:00"
    }
   }
  ]
