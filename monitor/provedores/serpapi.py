@@ -218,10 +218,12 @@ class SerpApi:
                 return False
             if com_criancas and _so_adultos(p):
                 return False
-            if ai and rotulo == "hotel":
-                # a busca de resorts também devolve casas de temporada: fora
-                if p.get("type") != "hotel" or not _classificar_ai(p):
-                    return False
+            if rotulo == "hotel" and p.get("type") and p.get("type") != "hotel":
+                # a busca de hotéis também devolve aluguéis de temporada; eles já vêm
+                # (com o preço certo) na busca de apartamentos, se ela estiver ativa
+                return False
+            if ai and rotulo == "hotel" and not _classificar_ai(p):
+                return False
             return True
 
         def preco(p):

@@ -97,6 +97,9 @@ a { color: var(--series-1); }
 .nota { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 .oculto { display: none; }
 .banner.est { border-color: var(--series-1); }
+.passeios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 12px; }
+.passeio { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.passeio h3 { font-size: 14px; margin: 0 0 2px; } .passeio p { margin: 6px 0 0; }
 .espera-top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start; justify-content: space-between; }
 .espera-top > div:first-child { flex: 1 1 320px; }
 .espera p { margin: 6px 0 0; max-width: 60ch; }
@@ -149,7 +152,10 @@ function s(tag, attrs = {}) { const e = document.createElementNS(NS, tag); for (
 // cfg: {datas:[iso], series:[{nome, cor, valores:[n|null]}], faixa?:{nome, lo:[], hi:[]}}
 function graficoLinha(cfg) {
   const host = el("div", {class: "chart"});
-  const W = 1000, H = 300, m = {t: 14, r: 92, b: 28, l: 64};
+  // desenha na largura real disponível, para o texto não encolher no celular
+  const larg = (document.getElementById("app").clientWidth || 1000) - 72;
+  const W = Math.max(300, Math.min(1000, larg)), estreito = W < 600;
+  const H = estreito ? 240 : 300, m = {t: 14, r: estreito ? 70 : 92, b: 28, l: estreito ? 44 : 64};
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const todos = cfg.series.flatMap(x => x.valores).concat(cfg.faixa ? [...cfg.faixa.lo, ...cfg.faixa.hi] : []).filter(v => v != null);
   let lo = Math.min(...todos), hi = Math.max(...todos);
@@ -165,7 +171,7 @@ function graficoLinha(cfg) {
     svg.append(s("line", {x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1}));
     const t = s("text", {x: m.l - 8, y: y(v) + 4, "text-anchor": "end"}); t.textContent = brlK(v); svg.append(t);
   }
-  const cada = Math.max(1, Math.ceil(n / 8));
+  const cada = Math.max(1, Math.ceil(n / (estreito ? 4 : 8)));
   cfg.datas.forEach((d, i) => {
     if (i % cada && i !== n - 1) return;
     const t = s("text", {x: x(i), y: H - 8, "text-anchor": "middle"}); t.textContent = dataCurta(d); svg.append(t);
@@ -296,7 +302,10 @@ const ACOMOD = {
   casa_grupo: () => "1 casa para o grupo",
 };
 
+let vAtual = null, tResize = null;
+window.addEventListener("resize", () => { clearTimeout(tResize); tResize = setTimeout(() => vAtual && render(vAtual), 200); });
 function render(v) {
+  vAtual = v;
   if (v.sem_dados && v.estimativa) return render({...v.estimativa, espera: v, modoEstimativa: true, cotacoes: v.cotacoes});
   if (v.sem_dados && v.previa) return render({...v.previa, espera: v, ultima_coleta: null, cotacoes: v.cotacoes});
   const app = document.getElementById("app");
@@ -320,8 +329,8 @@ function render(v) {
     el("div", {}, el("h1", {text: v.nome}),
       el("div", {class: "sub", text: `${v.origem.join("/")} → ${v.destino.join("/")} · ${grupoTxt} · ida entre ${dataBR(String(v.janela.ida_mais_cedo))} e ${dataBR(String(v.janela.ida_mais_tarde))}` + (v.ultima_coleta ? ` · última coleta ${new Date(v.ultima_coleta).toLocaleString("pt-BR")}` : "")})),
     el("div", {class: "filtros"}, sel, tema)),
-    fam > 1 && v.lista_familias ? el("div", {class: "sub", style: "margin:-8px 0 16px", text: v.lista_familias.map(f =>
-      `${f.nome}: ${f.adultos} adultos` + (f.idades_criancas.length ? ` + crianças de ${f.idades_criancas.join(" e ")} anos` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
+    v.lista_familias && v.lista_familias.some(f => f.idades_criancas.length) ? el("div", {class: "sub", style: "margin:-8px 0 16px", text: v.lista_familias.map(f =>
+      (fam > 1 ? `${f.nome}: ` : "") + `${f.adultos} adultos` + (f.idades_criancas.length ? ` + ${f.idades_criancas.length > 1 ? "crianças" : "criança"} de ${f.idades_criancas.map(i => i < 2 ? `${i} ano (no colo)` : `${i} anos`).join(" e ")}` : "")).join(" · ") + " (idades na data da viagem)"}) : null];
 
   if (v.modoEstimativa)
     kids.push(el("div", {class: "banner est"}, el("b", {text: "Estimativa. "}),
@@ -336,6 +345,13 @@ function render(v) {
   const grid = el("div", {class: "grid"});
   kids.push(grid);
   if (v.espera) grid.append(cardEspera(v.espera, v.modoEstimativa));
+  const cardPasseios = () => v.passeios && v.passeios.length ? el("section", {class: "card span-12"},
+    el("h2", {text: "Passeios"}),
+    el("div", {class: "sub", text: "Os preços dos passeios não são monitorados automaticamente: cote com as operadoras e registre em cotacoes.yaml."}),
+    el("div", {class: "passeios"}, v.passeios.map(p => el("div", {class: "passeio"},
+      el("h3", {text: p.nome}), p.onde ? el("div", {class: "sub", text: p.onde}) : null,
+      p.para_quem ? el("p", {text: p.para_quem}) : null,
+      p.atencao ? el("p", {class: "nota", text: p.atencao}) : null)))) : null;
   const cardObs = () => v.observacoes && v.observacoes.length ? el("section", {class: "card span-12"},
     el("h2", {text: "Pontos de atenção"}), el("ul", {class: "obs"}, v.observacoes.map(t => el("li", {text: t})))) : null;
 
@@ -385,7 +401,7 @@ function render(v) {
     grid.append(el("section", {class: "card span-7 rec"},
       el("h2", {text: "Quando comprar"}),
       el("div", {class: "rec-top"}, el("span", {class: `selo ${rec.decisao}`}, el("span", {class: "ic", text: ic}), txt),
-        el("span", {class: "sub", text: `confiança ${rec.confianca} · ${rec.dias_de_coleta} dias de coleta`})),
+        el("span", {class: "sub", text: `confiança ${rec.confianca} · ${rec.dias_de_coleta} ${rec.dias_de_coleta === 1 ? "dia" : "dias"} de coleta`})),
       el("div", {}, "Melhor combinação: ", el("b", {text: `ida ${dataBR(m.ida)}, volta ${dataBR(m.volta)}`}), ` (${m.noites} noites) — voo `,
         el("b", {text: brl(m.voo.preco)}), fam > 1 && m.voo.preco_por_familia ? ` (${brl(m.voo.preco_por_familia)} por família)` : "", ` · ${m.voo.companhia} · ${m.voo.escalas ? m.voo.escalas + " escala(s)" : "direto"}` + (m.voo.resumo ? ` · ${m.voo.resumo}` : "")),
       rec.decisao !== "comprar" && rec.preco_alvo_voo ? el("div", {class: "nota"}, "Preço-alvo do voo para comprar: ", el("b", {text: brl(rec.preco_alvo_voo)}), " ou menos.") : null,
@@ -453,8 +469,8 @@ function render(v) {
       el("div", {style: "margin-top:10px"}, tabela([
         {t: "#", n: 1, f: (_, i) => i + 1},
         {t: "Hospedagem", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
-        {t: "Acomodação", f: h => ACOMOD[h.tipo] ? ACOMOD[h.tipo](h.unidades || 1) : h.tipo},
-        {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") + (h.avaliacoes ? ` (${h.avaliacoes.toLocaleString("pt-BR")})` : "") : "—"},
+        {t: "Acomodação", f: h => (ACOMOD[h.tipo] ? ACOMOD[h.tipo](h.unidades || 1) : h.tipo) + (fam === 1 && h.tipo === "apartamento" ? " (temporada)" : "")},
+        {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + (h.avaliacoes ? ` (${h.avaliacoes.toLocaleString("pt-BR")})` : "") : "—"},
         {t: fam > 1 ? "Diária (grupo)" : "Diária", n: 1, f: h => brl(h.diaria)},
         {t: "Deslocamento", n: 1, f: h => brl(h.custo_deslocamento)},
         {t: "Custo total", n: 1, f: h => el("b", {text: brl(h.custo_efetivo)})},
@@ -465,20 +481,30 @@ function render(v) {
           h.preco_ai_confirmado === false ? el("span", {class: "tag high", text: "AI opcional: confirmar preço"}) : null, " ",
           h.familias_com_preco && h.familias_com_preco < h.familias_total ? el("span", {class: "tag", title: "O Google não mostrou preço para todas as famílias; as que faltam foram estimadas pela média", text: `preço de ${h.familias_com_preco} de ${h.familias_total} famílias`}) : null)}],
         v.hospedagens, (_, i) => i === 0)),
+      v.link_airbnb && rec ? (() => {
+        const m = rec.melhor, crs = v.lista_familias.flatMap(f => f.idades_criancas);
+        const q = new URLSearchParams({checkin: m.ida, checkout: m.volta, adults: v.passageiros.adultos,
+          children: crs.filter(i => i >= 2).length, infants: crs.filter(i => i < 2).length});
+        const url = `https://www.airbnb.com.br/s/${encodeURIComponent((v.cidade_hospedagem || "").split(",")[0])}/homes?${q}`;
+        return el("div", {class: "nota"}, "O Airbnb não aparece nesta busca (não tem API). ",
+          el("a", {href: url, target: "_blank", rel: "noopener", text: `Ver opções no Airbnb para ${dataBR(m.ida)} a ${dataBR(m.volta)}`}),
+          " e, se achar algo melhor, registre em cotacoes.yaml.");
+      })() : null,
       el("div", {class: "nota", text: (fam > 1 ? "Quartos cotados para uma família (2 adultos + 2 crianças com as idades informadas) e multiplicados. " : "") + (ai ? "\"AI opcional\": o hotel oferece all inclusive como opcional e o preço do Google costuma ser só do quarto; confira antes de comparar. " : "") + "Reserve com cancelamento grátis e continue monitorando; se o preço cair, cancele e reserve de novo."})));
   }
 
   if (v.sem_preco && v.sem_preco.length) {
     grid.append(el("section", {class: "card span-12"},
-      el("h2", {text: "Resorts sem preço no Google: cotar direto"}),
-      el("div", {class: "sub", text: "Estes resorts aceitam crianças, mas não mostram preço no Google para essas datas (geralmente vendem só no site próprio ou por agência). Cote direto e registre em cotacoes.yaml para entrar na comparação."}),
+      el("h2", {text: v.regime === "all_inclusive" ? "Resorts sem preço no Google: cotar direto" : "Hotéis sem preço no Google: cotar direto"}),
+      el("div", {class: "sub", text: (v.regime === "all_inclusive" ? "Estes resorts aceitam crianças, mas não mostram" : "Estes hotéis aparecem na busca, mas não mostram") + " preço no Google para essas datas (geralmente vendem só no site próprio ou por agência). Cote direto e registre em cotacoes.yaml para entrar na comparação."}),
       el("div", {style: "margin-top:10px"}, tabela([
         {t: "Resort", f: h => h.link ? el("a", {href: h.link, target: "_blank", rel: "noopener", text: h.nome}) : h.nome},
-        {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR") + (h.avaliacoes ? ` (${h.avaliacoes.toLocaleString("pt-BR")})` : "") : "—"},
-        {t: "All inclusive", f: h => h.all_inclusive === "garantido" ? "sim" : h.all_inclusive === "opcional" ? "opcional" : "—"}],
+        {t: "Nota", n: 1, f: h => h.nota != null ? h.nota.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + (h.avaliacoes ? ` (${h.avaliacoes.toLocaleString("pt-BR")})` : "") : "—"},
+        ...(v.regime === "all_inclusive" ? [{t: "All inclusive", f: h => h.all_inclusive === "garantido" ? "sim" : h.all_inclusive === "opcional" ? "opcional" : "—"}] : [])],
         v.sem_preco))));
   }
   { const c = cardCot(); if (c) grid.append(c); }
+  { const c = cardPasseios(); if (c) grid.append(c); }
   { const o = cardObs(); if (o) grid.append(o); }
 
   kids.push(el("footer", {text: `Gerado em ${new Date(DADOS.gerado_em).toLocaleString("pt-BR")}. A recomendação é uma estimativa baseada em histórico de preços, não uma garantia.`}));

@@ -53,9 +53,12 @@ def pontuar(h: dict, viagem: dict) -> dict:
     texto = " ".join(h.get("comodidades") or []).lower()
     atendidas = [p for p in prefs if any(t in texto for t in SINONIMOS.get(p, [p]))]
     ajuste = 0.0
-    if h.get("nota") is not None:
+    # nota só conta com avaliações suficientes (nota 5 com 1 avaliação não diz muito)
+    if h.get("nota") is not None and (h.get("avaliacoes") or 0) >= 10:
         ajuste += (h["nota"] - 4.0) * 0.10
     ajuste += 0.03 * len(atendidas)
+    if hosp.get("tipo_preferido") and h.get("tipo") == hosp["tipo_preferido"]:
+        ajuste += 0.05
     ajuste = max(-0.25, min(0.25, ajuste))
     return {**h, "preferencias_atendidas": atendidas,
             "custo_ajustado": round(h["custo_efetivo"] * (1 - ajuste), 0)}
@@ -63,6 +66,10 @@ def pontuar(h: dict, viagem: dict) -> dict:
 
 # termos que o Google usa nas comodidades (inglês e português)
 SINONIMOS = {
+    "aquecimento": ["heating", "aquecimento", "calefacción", "calefaccion", "fireplace", "lareira"],
+    "cozinha": ["kitchen", "cozinha", "cocina"],
+    "berço": ["crib", "berço", "cuna", "cot"],
+    "máquina de lavar": ["washer", "washing machine", "máquina de lavar", "lavarropas", "lavadora", "laundry"],
     "bom para crianças": ["kid-friendly", "ideal para crianças", "good for kids", "family-friendly"],
     "kids club": ["kids' club", "kids club", "clube infantil", "clube para crianças"],
     "piscina infantil": ["kids' pool", "children's pool", "piscina infantil", "piscina para crianças", "wading pool"],

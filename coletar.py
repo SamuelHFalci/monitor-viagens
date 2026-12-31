@@ -80,7 +80,8 @@ def coletar_viagem(viagem: dict, cfg: dict, prov, agora: dt.datetime, anteriores
         recente = _hospedagem_recente(anteriores, c, agora, freq - 0.1) if freq > 1 else None
         if recente:
             antigo, quando = recente
-            c["hospedagens"] = antigo["hospedagens"]
+            c["hospedagens"] = sorted((analise.pontuar(h, viagem) for h in antigo["hospedagens"]),
+                                      key=lambda h: h["custo_ajustado"])
             c["sem_preco"] = antigo.get("sem_preco", [])
             c["hospedagem_reaproveitada"] = quando
             continue

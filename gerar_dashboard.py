@@ -73,6 +73,10 @@ def montar_viagem(viagem: dict, cotacoes: list[dict], snaps: list[dict] | None =
         "observacoes": viagem.get("observacoes", []),
         "inicio_coleta": config.inicio_da_coleta(viagem).isoformat(),
         "pontos_de_interesse": viagem.get("pontos_de_interesse", []),
+        "passeios": viagem.get("passeios", []),
+        "cidade_hospedagem": viagem.get("cidade_hospedagem"),
+        "link_airbnb": bool(viagem["hospedagem"].get("link_airbnb")),
+        "tipo_preferido": viagem["hospedagem"].get("tipo_preferido"),
     }
     base["cotacoes"] = comparar_cotacoes(viagem, snaps, cotacoes)
     base["regime"] = viagem["hospedagem"].get("regime")
@@ -119,9 +123,9 @@ def montar_viagem(viagem: dict, cotacoes: list[dict], snaps: list[dict] | None =
     if melhor:
         mais_barata = min(melhor["hospedagens"], key=lambda h: h["preco_total"])["nome"]
         # compatibilidade com coletas antigas, feitas antes do custo ajustado
-        for h in melhor["hospedagens"]:
-            h.setdefault("custo_ajustado", h["custo_efetivo"])
-            h.setdefault("preferencias_atendidas", [])
+        # recalcula o ranking com as regras atuais (coletas antigas usavam outras)
+        melhor["hospedagens"] = sorted((analise.pontuar(h, viagem) for h in melhor["hospedagens"]),
+                                       key=lambda h: h["custo_ajustado"])
         for h in melhor["hospedagens"]:
             hosp.append({**h, "mais_barata_no_papel": h["nome"] == mais_barata})
 

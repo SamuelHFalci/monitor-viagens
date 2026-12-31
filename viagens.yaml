@@ -8,6 +8,98 @@ idioma: pt-br
 pais: br
 
 viagens:
+  - id: ushuaia-2027
+    nome: "Ushuaia — neve em julho/2027"
+    ativo: true
+
+    origem: [CNF]                    # Belo Horizonte (Confins)
+    destino: [USH]
+    cidade_hospedagem: "Ushuaia, Argentina"
+
+    # Idades NA DATA DA VIAGEM. O bebê (11 meses em dez/2026) terá ~1 ano e meio:
+    # menor de 2 anos vai no colo, com tarifa de bebê.
+    grupo:
+      familias:
+        - { nome: "Família", adultos: 2, idades_criancas: [5, 1] }   # criança de 5 anos e o bebê
+
+    datas:
+      ida_mais_cedo: 2027-07-15
+      ida_mais_tarde: 2027-07-21
+      passo_dias: 2                  # testa ida nos dias 15, 17, 19 e 21
+      noites: [7]                    # A CONFIRMAR: quantas noites?
+
+    voo:
+      classe: economica
+      max_escalas: 2                 # de BH quase sempre tem 2 conexões (ex.: São Paulo e Buenos Aires)
+      duracao_max_horas: 18          # com bebê, descarta viagens muito longas
+      custo_bagagem_estimado: 0      # roupa de neve ocupa espaço: confira se a tarifa inclui mala
+
+    hospedagem:
+      tipos: [apartamento, hotel]    # apartamento = aluguel por temporada (Airbnb, Booking, Vrbo...)
+      tipo_preferido: apartamento    # ganha ~5% de vantagem no ranking
+      nota_minima: 4.0
+      quantas_combinacoes: 2
+      frequencia_dias: 6
+      # Contam a favor no ranking (~3% cada):
+      preferencias: [aquecimento, cozinha, berço, máquina de lavar]
+      link_airbnb: true              # o Airbnb não tem API: o dashboard mostra um link pronto para a busca
+
+    # Coordenadas aproximadas. peso = quantas vezes vão lá (aprox.)
+    pontos_de_interesse:
+      - { nome: "Centro (Av. San Martín)",            lat: -54.8070, lon: -68.3040, peso: 3 }
+      - { nome: "Vale de Tierra Mayor (trenós)",      lat: -54.7330, lon: -68.0650, peso: 2 }
+      - { nome: "Cerro Castor (neve e esqui)",        lat: -54.7210, lon: -68.0010, peso: 2 }
+      - { nome: "Glaciar Martial",                    lat: -54.7830, lon: -68.4010, peso: 1 }
+      - { nome: "Trem do Fim do Mundo / Parque Nacional", lat: -54.8270, lon: -68.4880, peso: 1 }
+
+    deslocamento:
+      raio_a_pe_km: 0.6              # frio e bebê: pouca caminhada
+      custo_por_km: 3.0              # táxi/remis (estimativa); muitos passeios já incluem transporte
+      viagens_por_dia: 1
+
+    # Estimativa em R$ por dia para a família: alimentação ~R$ 550 + passeios ~R$ 450
+    # (a média dos passeios abaixo distribuída pelos dias). Ajuste quando cotar.
+    custos_extras_diarios: 1000
+    orcamento_alvo:                  # A DEFINIR
+
+    passeios:
+      - nome: "Trenó puxado por cães"
+        onde: "Vale de Tierra Mayor / Vale de Lobos (~20 km do centro)"
+        para_quem: "O mais esperado pelas crianças. Em geral a criança vai sentada no trenó com um adulto."
+        atencao: "Confirme com a operadora a idade mínima e se o bebê pode ir; muitos centros invernais têm área de neve para brincar enquanto um adulto espera."
+      - nome: "Área de neve e esqui infantil no Cerro Castor"
+        onde: "Cerro Castor (~26 km do centro)"
+        para_quem: "Escolinha de esqui e área para brincar na neve; com 5 anos a criança costuma poder fazer aula infantil."
+        atencao: "Nas férias de inverno da Argentina a estação lota; reserve aula e aluguel de equipamento com antecedência."
+      - nome: "Escorregar na neve (culipatín) no Glaciar Martial"
+        onde: "Glaciar Martial (~7 km do centro)"
+        para_quem: "Programa simples e barato, ótimo para crianças pequenas."
+        atencao: "Leve trenó ou boia de plástico; é perto da cidade, dá para fazer em meio período."
+      - nome: "Trem do Fim do Mundo + Parque Nacional"
+        onde: "Estação a ~8 km do centro"
+        para_quem: "Vagões aquecidos e paisagem de neve sem esforço: bom com bebê."
+        atencao: "Compre com antecedência em julho."
+      - nome: "Visita a canil de huskies"
+        onde: "Centros invernais do Vale de Tierra Mayor"
+        para_quem: "Brincar com os cachorros, ótimo complemento ao trenó."
+        atencao: "Às vezes vem junto com o passeio de trenó."
+      - nome: "Navegação pelo Canal Beagle"
+        onde: "Porto, no centro"
+        para_quem: "Lobos-marinhos e o farol Les Éclaireurs; barcos com cabine aquecida."
+        atencao: "Os pinguins NÃO estão em Ushuaia em julho (voltam na primavera); o passeio da pinguinera não acontece no inverno."
+      - nome: "Museu Marítimo e do Presídio"
+        onde: "Centro"
+        para_quem: "Programa coberto para dia de tempo ruim."
+
+    observacoes:
+      - "Em julho o dia é curto: o sol nasce por volta das 10h e se põe por volta das 17h. Planeje um passeio grande por dia."
+      - "Faz em torno de 0 °C, com mínimas negativas. Roupa de neve para a criança e macacão térmico para o bebê; dá para alugar roupa de neve em Ushuaia."
+      - "Julho é férias de inverno no Brasil e na Argentina. Voos, hospedagem e passeios ficam disputados: vale reservar cedo, com cancelamento grátis."
+      - "O bebê terá menos de 2 anos e vai no colo. Peça o berço-moisés (bassinet) à companhia aérea e confirme berço na hospedagem."
+      - "Voos internacionais costumam chegar em Ezeiza (EZE) e os voos para Ushuaia saem do Aeroparque (AEP): se o itinerário exigir trocar de aeroporto em Buenos Aires, conte ~1h30 de carro entre eles. Prefira conexões dentro do mesmo aeroporto."
+      - "Para entrar na Argentina, brasileiros podem usar RG emitido há menos de 10 anos ou passaporte. Crianças também precisam de documento; confira as regras atuais antes de viajar."
+      - "Os preços dos passeios não são monitorados (não há fonte automática); cote direto com as operadoras e registre em cotacoes.yaml."
+
   - id: aruba-2028
     nome: "Aruba — fevereiro/2028 (3 famílias)"
     ativo: true
