@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T21:00:01+00:00",
+ "gerado_em": "2027-01-01T18:16:12+00:00",
  "moeda": "BRL",
  "viagens": [
   {
@@ -146,10 +146,20 @@
     "máquina de lavar"
    ],
    "fonte": "serpapi",
-   "ultima_coleta": "2026-12-31T20:59:22+00:00",
+   "ultima_coleta": "2027-01-01T18:15:48+00:00",
    "serie": [
     {
      "dia": "2026-12-31",
+     "total": 19634.0,
+     "voo": 12617.0,
+     "hospedagem": 2017.0,
+     "extras": 5000.0,
+     "voo_mais_barato": 12617.0,
+     "ida": "2027-07-18",
+     "volta": "2027-07-23"
+    },
+    {
+     "dia": "2027-01-01",
      "total": 19634.0,
      "voo": 12617.0,
      "hospedagem": 2017.0,
@@ -163,6 +173,10 @@
     [
      "2026-12-31",
      12617.0
+    ],
+    [
+     "2027-01-01",
+     12617.0
     ]
    ],
    "voo_google": [],
@@ -171,14 +185,14 @@
     "decisao": "acompanhar",
     "pontos": 0.0,
     "confianca": "baixa",
-    "dias_de_coleta": 1,
+    "dias_de_coleta": 2,
     "motivos": [
-     "Faltam 199 dias: ainda é cedo, há tempo para esperar uma queda.",
+     "Faltam 198 dias: ainda é cedo, há tempo para esperar uma queda.",
      "Total (R$ 19.634) dentro do orçamento-alvo (R$ 20.000)."
     ],
     "preco_alvo_voo": 12617.0,
     "percentil": 50.0,
-    "dias_ate_embarque": 199,
+    "dias_ate_embarque": 198,
     "tendencia": null,
     "melhor": {
      "ida": "2027-07-18",
@@ -189,12 +203,13 @@
       "preco_por_familia": 12617.0,
       "companhia": "Aerolineas Argentinas, Gol",
       "escalas": 2,
-      "duracao_min": 965,
+      "duracao_min": 870,
       "resumo": "CNF → GIG → AEP → USH · sai 05:35",
       "link": "https://www.google.com/travel/flights?hl=pt-br&gl=br&curr=BRL&tfs=CBwQAhojEgoyMDI3LTA3LTE4KAJguAhqBwgBEgNDTkZyBwgBEgNVU0gaIxIKMjAyNy0wNy0yMygCYLgIagcIARIDVVNIcgcIARIDQ05GQAFAAUACQANIAXABmAEB&tfu=EgIIAQ",
       "nivel_google": null,
       "faixa_tipica": null
      },
+     "hospedagem_reaproveitada": "2026-12-31T20:59:22+00:00",
      "extras": 5000.0,
      "total": 19634.0
     }
@@ -218,19 +233,19 @@
      "ida": "2027-07-17",
      "volta": "2027-07-22",
      "noites": 5,
-     "voo": 12984.0,
+     "voo": 12632.0,
      "nivel": null,
-     "voo_min_visto": 12984.0,
+     "voo_min_visto": 12632.0,
      "companhia": "Aerolineas Argentinas, Gol",
      "escalas": 2,
      "hospedagem": 2017.0,
      "hospedagem_nome": "Mundo Alojamiento",
      "extras": 5000.0,
-     "total": 20001.0
+     "total": 19649.0
     },
     {
-     "ida": "2027-07-20",
-     "volta": "2027-07-25",
+     "ida": "2027-07-15",
+     "volta": "2027-07-20",
      "noites": 5,
      "voo": 13480.0,
      "nivel": null,
@@ -257,12 +272,12 @@
      "total": null
     },
     {
-     "ida": "2027-07-15",
-     "volta": "2027-07-20",
+     "ida": "2027-07-20",
+     "volta": "2027-07-25",
      "noites": 5,
-     "voo": 14682.0,
+     "voo": 13853.0,
      "nivel": null,
-     "voo_min_visto": 14682.0,
+     "voo_min_visto": 13480.0,
      "companhia": "Aerolineas Argentinas, Gol",
      "escalas": 2,
      "hospedagem": null,
@@ -274,11 +289,11 @@
      "ida": "2027-07-21",
      "volta": "2027-07-26",
      "noites": 5,
-     "voo": 17189.0,
+     "voo": 13853.0,
      "nivel": null,
-     "voo_min_visto": 17189.0,
-     "companhia": "LATAM",
-     "escalas": 1,
+     "voo_min_visto": 13853.0,
+     "companhia": "Aerolineas Argentinas, LATAM",
+     "escalas": 2,
      "hospedagem": null,
      "hospedagem_nome": null,
      "extras": 5000.0,
@@ -288,11 +303,11 @@
      "ida": "2027-07-19",
      "volta": "2027-07-24",
      "noites": 5,
-     "voo": 19897.0,
+     "voo": 14956.0,
      "nivel": null,
-     "voo_min_visto": 19897.0,
-     "companhia": "LATAM",
-     "escalas": 1,
+     "voo_min_visto": 14956.0,
+     "companhia": "Aerolineas Argentinas, Gol",
+     "escalas": 2,
      "hospedagem": null,
      "hospedagem_nome": null,
      "extras": 5000.0,
@@ -967,11 +982,11 @@
      "confianca": "baixa",
      "dias_de_coleta": 4,
      "motivos": [
-      "Faltam 411 dias: ainda é cedo, há tempo para esperar uma queda."
+      "Faltam 410 dias: ainda é cedo, há tempo para esperar uma queda."
      ],
      "preco_alvo_voo": 38799.0,
      "percentil": 12.0,
-     "dias_ate_embarque": 411,
+     "dias_ate_embarque": 410,
      "tendencia": null,
      "melhor": {
       "ida": "2028-02-15",
